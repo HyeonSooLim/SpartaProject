@@ -1,0 +1,24 @@
+﻿[
+  {
+    "PassiveType": 0,
+    "UnlockCost": 10.0,
+    "BaseLevelCost": 15.0,
+    "CostGrowth": 2.0,
+    "ValuePerLevel": 1.0,
+    "MaxLevel": 5,
+    "IconAddress": "Assets/AddressableResources/Icons/Passive_SlotAdd.png",
+    "Description": "최대 동료 슬롯 +1 (기본 3 → 최대 8)",
+    "PassiveId": 4001
+  },
+  {
+    "PassiveType": 1,
+    "UnlockCost": 5.0,
+    "BaseLevelCost": 5.0,
+    "CostGrowth": 1.3,
+    "ValuePerLevel": 5.0,
+    "MaxLevel": 50,
+    "IconAddress": "Assets/AddressableResources/Icons/Passive_FlatDmg.png",
+    "Description": "모든 공격에 고정 추가 피해 +5 (레벨당)",
+    "PassiveId": 4002
+  }
+]

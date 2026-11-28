@@ -1,0 +1,26 @@
+﻿[
+  {
+    "Name": "슬라임",
+    "PrefabAddress": "Assets/AddressableResources/Prefabs/Monsters/Slime_01.prefab",
+    "BaseHp": 30.0,
+    "GoldReward": 5.0,
+    "Scale": 1.0,
+    "Id": 3001
+  },
+  {
+    "Name": "고블린",
+    "PrefabAddress": "Assets/AddressableResources/Prefabs/Monsters/Goblin_01.prefab",
+    "BaseHp": 65.0,
+    "GoldReward": 12.0,
+    "Scale": 1.05,
+    "Id": 3002
+  },
+  {
+    "Name": "오크 전사",
+    "PrefabAddress": "Assets/AddressableResources/Prefabs/Monsters/Orc_01.prefab",
+    "BaseHp": 140.0,
+    "GoldReward": 28.0,
+    "Scale": 1.2,
+    "Id": 3003
+  }
+]

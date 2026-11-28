@@ -1,0 +1,19 @@
+{
+    "name": "SpartaGame.Combat",
+    "rootNamespace": "SpartaGame.Combat",
+    "references": [
+        "GameArch.Core",
+        "SpartaGame.Data",
+        "SpartaGame.Core",
+        "SpartaGame.Pool"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

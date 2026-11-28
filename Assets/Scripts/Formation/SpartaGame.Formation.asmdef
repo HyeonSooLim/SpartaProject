@@ -1,0 +1,20 @@
+{
+    "name": "SpartaGame.Formation",
+    "rootNamespace": "SpartaGame.Formation",
+    "references": [
+        "GameArch.Core",
+        "SpartaGame.Data",
+        "SpartaGame.Core",
+        "SpartaGame.Pool",
+        "SpartaGame.Combat"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

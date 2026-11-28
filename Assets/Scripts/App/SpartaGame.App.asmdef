@@ -1,0 +1,25 @@
+{
+    "name": "SpartaGame.App",
+    "rootNamespace": "SpartaGame.App",
+    "references": [
+        "GameArch.Core",
+        "UniTask",
+        "SpartaGame.Data",
+        "SpartaGame.Core",
+        "SpartaGame.Pool",
+        "SpartaGame.Progression",
+        "SpartaGame.Combat",
+        "SpartaGame.Stage",
+        "SpartaGame.Formation",
+        "SpartaGame.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

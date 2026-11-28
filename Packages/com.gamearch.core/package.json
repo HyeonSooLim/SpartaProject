@@ -1,0 +1,23 @@
+{
+  "name": "com.gamearch.core",
+  "version": "1.0.0",
+  "displayName": "GameArch Core",
+  "description": "Reusable Unity game architecture: EventBus, DeviceRepository, Addressables ResourcePool, Lightweight MessagePack/JSON Data Layer, and Editor Automation Tools.",
+  "unity": "6000.0",
+  "keywords": [
+    "architecture",
+    "eventbus",
+    "addressables",
+    "messagepack",
+    "excel",
+    "tools"
+  ],
+  "samples": [
+    {
+      "displayName": "Basic Architecture Setup",
+      "description": "Sample Data records, DataManager, and GameEvents to copy into your project.",
+      "path": "Samples~/BasicSetup"
+    }
+  ],
+  "_fingerprint": "e7953e46c1753e854fe6fecaa67f326b73628724"
+}

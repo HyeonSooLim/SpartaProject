@@ -1,0 +1,46 @@
+{
+  "name": "GameArch.Core.Editor",
+  "rootNamespace": "GameArch.Editor",
+  "references": [
+    "GameArch.Core",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor",
+    "Unity.ResourceManager",
+    "UniTask",
+    "UniTask.Addressables",
+    "MessagePack",
+    "MessagePack.Annotations"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.addressables",
+      "expression": "",
+      "define": "GAMEARCH_ADDRESSABLES"
+    },
+    {
+      "name": "com.cysharp.unitask",
+      "expression": "",
+      "define": "GAMEARCH_UNITASK"
+    },
+    {
+      "name": "com.unity.nuget.newtonsoft-json",
+      "expression": "",
+      "define": "GAMEARCH_NEWTONSOFT_JSON"
+    },
+    {
+      "name": "com.neuecc.messagepack",
+      "expression": "",
+      "define": "GAMEARCH_MESSAGEPACK"
+    }
+  ],
+  "noEngineReferences": false
+}

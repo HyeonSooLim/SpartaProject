@@ -1,0 +1,135 @@
+using GameArch.Data;
+using Newtonsoft.Json;
+
+namespace SpartaGame.Data
+{
+    [DataTable("CompanionData")]
+    public record CompanionData(
+        int Id,
+        string Name,
+        CompanionRole Role,
+        string PrefabAddress,
+        string IconAddress,
+        string EffectAddress,
+        double BaseDamage,
+        double DamagePerLevel,
+        float Cooldown,
+        float AttackRange,
+        float AoeRadius,
+        AttackType AttackType,
+        int UniquePassiveId,
+        bool IsDefault) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int Id { get; } = Id;
+
+        [JsonIgnore]
+        public int Key => Id;
+    }
+
+    [DataTable("MonsterData")]
+    public record MonsterData(
+        int Id,
+        string Name,
+        string PrefabAddress,
+        double BaseHp,
+        double GoldReward,
+        float Scale) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int Id { get; } = Id;
+
+        [JsonIgnore]
+        public int Key => Id;
+    }
+
+    [DataTable("StageData")]
+    public record StageData(
+        int StageId,
+        int WorldIndex,
+        int StageIndex,
+        int PatternId,
+        int MonsterId,
+        double HpMultiplier,
+        double GoldMultiplier,
+        int NextStageId) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int StageId { get; } = StageId;
+
+        [JsonIgnore]
+        public int Key => StageId;
+
+        [JsonIgnore]
+        public string DisplayName => $"{WorldIndex}-{StageIndex}";
+    }
+
+    [DataTable("StagePatternData")]
+    public record StagePatternData(
+        int PatternId,
+        int SlotIndex,
+        float OffsetX,
+        float OffsetY,
+        int MonsterOverrideId) : IDataKey<int>
+    {
+        [TablePrimaryKey(0)]
+        public int PatternId { get; } = PatternId;
+
+        [TablePrimaryKey(1)]
+        public int SlotIndex { get; } = SlotIndex;
+
+        [JsonIgnore]
+        public int Key => PatternId;
+    }
+
+    [DataTable("CompanionPassiveData")]
+    public record CompanionPassiveData(
+        int PassiveId,
+        int CompanionId,
+        CompanionPassiveType PassiveType,
+        double UnlockCost,
+        double BaseLevelCost,
+        double CostGrowth,
+        double ValuePerLevel,
+        int MaxLevel,
+        string IconAddress,
+        string Description) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int PassiveId { get; } = PassiveId;
+
+        [JsonIgnore]
+        public int Key => PassiveId;
+    }
+
+    [DataTable("PlayerPassiveData")]
+    public record PlayerPassiveData(
+        int PassiveId,
+        PlayerPassiveType PassiveType,
+        double UnlockCost,
+        double BaseLevelCost,
+        double CostGrowth,
+        double ValuePerLevel,
+        int MaxLevel,
+        string IconAddress,
+        string Description) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int PassiveId { get; } = PassiveId;
+
+        [JsonIgnore]
+        public int Key => PassiveId;
+    }
+
+    [DataTable("SlotUnlockCostData")]
+    public record SlotUnlockCostData(
+        int SlotNumber,
+        double GoldCost) : IDataKey<int>
+    {
+        [TablePrimaryKey]
+        public int SlotNumber { get; } = SlotNumber;
+
+        [JsonIgnore]
+        public int Key => SlotNumber;
+    }
+}

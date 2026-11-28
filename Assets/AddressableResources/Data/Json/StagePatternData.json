@@ -1,0 +1,156 @@
+﻿[
+  {
+    "OffsetX": -1.5,
+    "OffsetY": 2.5,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 0
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 2.5,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 1
+  },
+  {
+    "OffsetX": 1.5,
+    "OffsetY": 2.5,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 2
+  },
+  {
+    "OffsetX": -1.5,
+    "OffsetY": 3.8,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 3
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 3.8,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 4
+  },
+  {
+    "OffsetX": 1.5,
+    "OffsetY": 3.8,
+    "MonsterOverrideId": 0,
+    "PatternId": 1,
+    "SlotIndex": 5
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 2.2,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 0
+  },
+  {
+    "OffsetX": -1.2,
+    "OffsetY": 3.0,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 1
+  },
+  {
+    "OffsetX": 1.2,
+    "OffsetY": 3.0,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 2
+  },
+  {
+    "OffsetX": -2.4,
+    "OffsetY": 3.8,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 3
+  },
+  {
+    "OffsetX": 2.4,
+    "OffsetY": 3.8,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 4
+  },
+  {
+    "OffsetX": -1.2,
+    "OffsetY": 4.4,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 5
+  },
+  {
+    "OffsetX": 1.2,
+    "OffsetY": 4.4,
+    "MonsterOverrideId": 0,
+    "PatternId": 2,
+    "SlotIndex": 6
+  },
+  {
+    "OffsetX": -1.6,
+    "OffsetY": 2.2,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 0
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 2.2,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 1
+  },
+  {
+    "OffsetX": 1.6,
+    "OffsetY": 2.2,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 2
+  },
+  {
+    "OffsetX": -1.6,
+    "OffsetY": 3.4,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 3
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 3.4,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 4
+  },
+  {
+    "OffsetX": 1.6,
+    "OffsetY": 3.4,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 5
+  },
+  {
+    "OffsetX": -1.6,
+    "OffsetY": 4.6,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 6
+  },
+  {
+    "OffsetX": 0.0,
+    "OffsetY": 4.6,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 7
+  },
+  {
+    "OffsetX": 1.6,
+    "OffsetY": 4.6,
+    "MonsterOverrideId": 0,
+    "PatternId": 3,
+    "SlotIndex": 8
+  }
+]

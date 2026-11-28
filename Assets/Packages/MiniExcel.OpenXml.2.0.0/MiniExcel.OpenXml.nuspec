@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>MiniExcel.OpenXml</id>
+    <version>2.0.0</version>
+    <title>MiniExcel.OpenXml</title>
+    <authors>Wei Lin, Michele Bastione, PING-HSIU SHIH, Amos(izanhzh), eynarhaji, Mini-Software team</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mini-software/MiniExcel</projectUrl>
+    <description>Lightweight, fast and simple .NET processing tool for importing, exporting and templating spreadsheets.</description>
+    <releaseNotes>https://github.com/mini-software/MiniExcel/tree/master/docs</releaseNotes>
+    <copyright>Mini-Software, 2021 onwards</copyright>
+    <tags>excel xlsx csv micro-helper mini openxml helper</tags>
+    <repository type="Github" url="https://github.com/mini-software/MiniExcel" branch="refs/heads/master" commit="574d751b0cba92e909312b95fcbb8402da6edd90" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="MiniExcel.Core" version="2.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net11.0">
+        <dependency id="MiniExcel.Core" version="2.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="MiniExcel.Core" version="2.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="MiniExcel.Core" version="2.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="MiniExcel.Core" version="2.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Bcl.AsyncInterfaces" version="11.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Bcl.Memory" version="11.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

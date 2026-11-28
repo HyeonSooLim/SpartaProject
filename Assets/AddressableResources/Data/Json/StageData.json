@@ -1,0 +1,52 @@
+﻿[
+  {
+    "WorldIndex": 1,
+    "StageIndex": 1,
+    "PatternId": 1,
+    "MonsterId": 3001,
+    "HpMultiplier": 1.0,
+    "GoldMultiplier": 1.0,
+    "NextStageId": 102,
+    "StageId": 101
+  },
+  {
+    "WorldIndex": 1,
+    "StageIndex": 2,
+    "PatternId": 2,
+    "MonsterId": 3002,
+    "HpMultiplier": 1.2,
+    "GoldMultiplier": 1.25,
+    "NextStageId": 103,
+    "StageId": 102
+  },
+  {
+    "WorldIndex": 1,
+    "StageIndex": 3,
+    "PatternId": 3,
+    "MonsterId": 3003,
+    "HpMultiplier": 1.5,
+    "GoldMultiplier": 1.6,
+    "NextStageId": 104,
+    "StageId": 103
+  },
+  {
+    "WorldIndex": 1,
+    "StageIndex": 4,
+    "PatternId": 3,
+    "MonsterId": 3003,
+    "HpMultiplier": 2.2,
+    "GoldMultiplier": 2.2,
+    "NextStageId": 105,
+    "StageId": 104
+  },
+  {
+    "WorldIndex": 1,
+    "StageIndex": 5,
+    "PatternId": 3,
+    "MonsterId": 3003,
+    "HpMultiplier": 3.2,
+    "GoldMultiplier": 3.0,
+    "NextStageId": 105,
+    "StageId": 105
+  }
+]

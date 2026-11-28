@@ -1,0 +1,30 @@
+﻿[
+  {
+    "GoldCost": 50.0,
+    "SlotNumber": 2
+  },
+  {
+    "GoldCost": 200.0,
+    "SlotNumber": 3
+  },
+  {
+    "GoldCost": 800.0,
+    "SlotNumber": 4
+  },
+  {
+    "GoldCost": 3200.0,
+    "SlotNumber": 5
+  },
+  {
+    "GoldCost": 12000.0,
+    "SlotNumber": 6
+  },
+  {
+    "GoldCost": 45000.0,
+    "SlotNumber": 7
+  },
+  {
+    "GoldCost": 180000.0,
+    "SlotNumber": 8
+  }
+]

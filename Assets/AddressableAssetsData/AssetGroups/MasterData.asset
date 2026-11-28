@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: MasterData
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: MasterData
+  m_GUID: c99713067ea8cac4cad44a0df4815f28
+  m_SerializeEntries:
+  - m_GUID: 0d69b2060587d7b4680ba54fb617bef8
+    m_Address: Assets/AddressableResources/Data/Json/PlayerPassiveData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1c0d0837365646344811540ae2729398
+    m_Address: Assets/AddressableResources/Data/Json/SlotUnlockCostData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 27421cf431f273f48a9311c7d9c0b429
+    m_Address: Assets/AddressableResources/Data/Json/CompanionPassiveData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 75bd8e57f3848c04f9be1e4cef6a5191
+    m_Address: Assets/AddressableResources/Data/Json/MonsterData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7760bd89d150181409e66ab0f0e9d6b5
+    m_Address: Assets/AddressableResources/Data/Json/StagePatternData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a3469bfcdf9adf8468dd00d85be98141
+    m_Address: Assets/AddressableResources/Data/Json/CompanionData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db58ec448baa71b4e9ece61e4ff1381e
+    m_Address: Assets/AddressableResources/Data/Json/StageData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8211398f347103d439c3c92ed8d5487d, type: 2}
+    - {fileID: 11400000, guid: bb1b44d6db5c28c4db89ec1c47056ca2, type: 2}
+    m_SchemaDisplayOrder:
+    - MasterData_BundledAssetGroupSchema
+    - MasterData_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

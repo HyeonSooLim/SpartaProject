@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Prefabs
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Prefabs
+  m_GUID: c565f8af8e868be4083eff47424880a8
+  m_SerializeEntries:
+  - m_GUID: 6cddc5d805823e24d86c702b62e1cd8d
+    m_Address: Assets/AddressableResources/Prefabs/Effects/Fireball_Explosion.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 87d83a3b5aa5eb24ca87ba10b62cf017
+    m_Address: Assets/AddressableResources/Prefabs/Monsters/Slime_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9ff4feb0c46cb7a4abcd01e3d12bca09
+    m_Address: Assets/AddressableResources/Prefabs/Effects/Slash_Heavy.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d13c657d0d44f1c49ab7ce33799b149a
+    m_Address: Assets/AddressableResources/Prefabs/Effects/Spear_Pierce.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db78568be40e61540b0392a9de01da7d
+    m_Address: Assets/AddressableResources/Prefabs/Effects/Slash_Basic.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1dbe3a485066d3448f7bc2bea3fbdef
+    m_Address: Assets/AddressableResources/Prefabs/Monsters/Goblin_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e8785e2f8dca0354c9ca7ae102ccaa83
+    m_Address: Assets/AddressableResources/Prefabs/Monsters/Orc_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f304f76d62d11714d8b35256d9b2275a
+    m_Address: Assets/AddressableResources/Prefabs/Effects/Arrow_Shot.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d49bb22f0d99f5a498f85b41d5896229, type: 2}
+    - {fileID: 11400000, guid: 0e8b2d11d71d1b142a31e195c5ad0283, type: 2}
+    m_SchemaDisplayOrder:
+    - Prefabs_BundledAssetGroupSchema
+    - Prefabs_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ee63437d0820db4993b436b19e1d53f, type: 3}
+  m_Name: GameBalanceConfigSO
+  m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Data.GameBalanceConfigSO
+  initialMaxCompanionSlots: 3
+  maxGridCompanionSlots: 8
+  playerFixedGridPos: {x: 1, y: 1}
+  recruitOfferCount: 2
+  startStageId: 101
+  rebirthUnlockStageId: 103
+  rebirthGoldDivisor: 100
+  rebirthPointMultiplier: 1
+  companionLevelUpBaseCost: 10
+  companionLevelUpCostGrowth: 1.35
+  minAttackCooldown: 0.15
+  offlineMaxSeconds: 14400
+  offlineEfficiencyRatio: 0.5
+  offlineGoldPerDpsPerSecond: 0.25

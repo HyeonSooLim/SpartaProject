@@ -1,0 +1,18 @@
+{
+    "name": "SpartaGame.Pool",
+    "rootNamespace": "SpartaGame.Pool",
+    "references": [
+        "GameArch.Core",
+        "UniTask",
+        "SpartaGame.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

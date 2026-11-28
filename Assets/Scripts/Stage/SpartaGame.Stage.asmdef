@@ -1,0 +1,21 @@
+{
+    "name": "SpartaGame.Stage",
+    "rootNamespace": "SpartaGame.Stage",
+    "references": [
+        "GameArch.Core",
+        "UniTask",
+        "SpartaGame.Data",
+        "SpartaGame.Core",
+        "SpartaGame.Pool",
+        "SpartaGame.Combat"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
