@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 973f870c0209410418981887a7ca0a2d
+    m_Address: Assets/AddressableResources/Prefabs/Monsters/Froggy_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9ff4feb0c46cb7a4abcd01e3d12bca09
     m_Address: Assets/AddressableResources/Prefabs/Effects/Slash_Heavy.prefab
     m_ReadOnly: 0
@@ -39,6 +45,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: da74c481ce5ce674da0e16168b4e92c8
+    m_Address: Assets/AddressableResources/Prefabs/Monsters/Orc_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: db78568be40e61540b0392a9de01da7d
     m_Address: Assets/AddressableResources/Prefabs/Effects/Slash_Basic.prefab
     m_ReadOnly: 0
@@ -47,12 +59,6 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: e1dbe3a485066d3448f7bc2bea3fbdef
     m_Address: Assets/AddressableResources/Prefabs/Monsters/Goblin_01.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: e8785e2f8dca0354c9ca7ae102ccaa83
-    m_Address: Assets/AddressableResources/Prefabs/Monsters/Orc_01.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -17,14 +17,17 @@ namespace SpartaGame.UI
             public int TotalPassiveLevel;
         }
 
+        /// <summary>
+        /// 동료 패시브 상세 행에 바인딩할 표시 데이터.
+        /// </summary>
         public struct PassiveRowDisplayData
         {
             public string TypeTitle;
             public string Description;
-            public bool IsUnlocked;
-            public bool CanUnlockNow;
-            public int Level;
-            public int MaxLevel;
+            public string ProgressText;
+            public bool IsCompleted;
+            public bool CanPurchaseNow;
+            public bool IsUnlockOnly;
             public double Cost;
             public bool CanAfford;
         }

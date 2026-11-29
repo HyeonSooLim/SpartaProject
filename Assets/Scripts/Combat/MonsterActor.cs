@@ -13,8 +13,10 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class MonsterActor : MonoBehaviour, IPoolable, ITickable
     {
+        private static readonly int HitHash = Animator.StringToHash("Hit");
         [SerializeField] private SpriteRenderer bodyRenderer;
         [SerializeField] private Transform hpFillTransform;
+        [SerializeField] private Animator animator;
 
         private Color _baseColor = Color.white;
         private float _hitFlashTimer;
@@ -35,6 +37,8 @@ namespace SpartaGame.Combat
                 _baseColor = bodyRenderer.color;
             if (hpFillTransform != null)
                 _hpFillInitialScale = hpFillTransform.localScale;
+            if (animator == null)
+                animator = GetComponent<Animator>();
         }
 
         public void OnRent()
@@ -81,6 +85,7 @@ namespace SpartaGame.Combat
                 bodyRenderer.color = Color.white;
 
             UpdateHpVisual();
+            animator.SetTrigger(HitHash);
 
             var dmgEvt = EventPool<MonsterDamagedEvent>.GetEvent();
             dmgEvt.MonsterId = MonsterId;

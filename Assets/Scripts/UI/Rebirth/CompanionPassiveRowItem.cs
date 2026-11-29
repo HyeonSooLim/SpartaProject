@@ -24,6 +24,9 @@ namespace SpartaGame.UI
                 actionButton.onClick.AddListener(() => _onActionClicked?.Invoke(_boundIndex));
         }
 
+        /// <summary>
+        /// 순차 강화 노드 데이터를 행 UI(제목, 설명, 변화량, 버튼 상태)에 바인딩함.
+        /// </summary>
         public void Bind(int index, CompanionPassiveView.PassiveRowDisplayData data, Action<int> onActionClicked)
         {
             _boundIndex = index;
@@ -31,19 +34,28 @@ namespace SpartaGame.UI
 
             if (typeTitleText != null) typeTitleText.text = data.TypeTitle;
             if (descriptionText != null) descriptionText.text = data.Description;
+            if (levelText != null) levelText.text = data.ProgressText;
 
-            if (!data.IsUnlocked)
+            if (data.IsCompleted)
             {
-                if (levelText != null) levelText.text = data.CanUnlockNow ? "개방 가능" : "상위 개방 필요";
-                if (actionButtonText != null) actionButtonText.text = $"개방\n{data.Cost:N0}";
-                if (actionButton != null) actionButton.interactable = data.CanUnlockNow && data.CanAfford;
+                if (actionButtonText != null)
+                    actionButtonText.text = data.IsUnlockOnly ? "개방 완료" : "완료";
+                if (actionButton != null)
+                    actionButton.interactable = false;
+            }
+            else if (data.CanPurchaseNow)
+            {
+                if (actionButtonText != null)
+                    actionButtonText.text = data.IsUnlockOnly ? $"개방\n{data.Cost:N0}" : $"강화\n{data.Cost:N0}";
+                if (actionButton != null)
+                    actionButton.interactable = data.CanAfford;
             }
             else
             {
-                bool isMax = data.Level >= data.MaxLevel;
-                if (levelText != null) levelText.text = $"Lv. {data.Level} / {data.MaxLevel}";
-                if (actionButtonText != null) actionButtonText.text = isMax ? "MAX" : $"강화\n{data.Cost:N0}";
-                if (actionButton != null) actionButton.interactable = !isMax && data.CanAfford;
+                if (actionButtonText != null)
+                    actionButtonText.text = $"잠금\n{data.Cost:N0}";
+                if (actionButton != null)
+                    actionButton.interactable = false;
             }
         }
     }

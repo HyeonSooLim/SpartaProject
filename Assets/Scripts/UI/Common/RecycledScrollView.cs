@@ -128,9 +128,14 @@ namespace SpartaGame.UI
             scrollRect.scrollSensitivity = scrollSensitivity;
         }
 
+        /// <summary>
+        /// 전체 항목 수를 갱신하고 필요한 경우에만 콘텐츠 크기와 스크롤 위치를 재조정한 뒤 보이는 셀을 바인딩함.
+        /// </summary>
         public void SetItemCount(int totalCount, bool resetScrollPosition = false)
         {
-            _totalCount = Mathf.Max(0, totalCount);
+            int newCount = Mathf.Max(0, totalCount);
+            bool countChanged = newCount != _totalCount;
+            _totalCount = newCount;
 
             if (emptyView != null)
                 emptyView.SetActive(_totalCount == 0);
@@ -138,14 +143,14 @@ namespace SpartaGame.UI
             if (!_isInitialized || scrollRect == null || scrollRect.content == null)
                 return;
 
-            UpdateContentSize();
+            if (countChanged || resetScrollPosition || (_totalCount > 0 && _activeCells.Count == 0))
+                UpdateContentSize();
 
             if (resetScrollPosition)
                 scrollRect.verticalNormalizedPosition = 1f;
-            else
+            else if (countChanged && !_isDragging)
                 ClampScrollPosition();
 
-            RecycleAllActive();
             UpdateVisibleCells(forceRebind: true);
             CheckEdgeEvents();
         }

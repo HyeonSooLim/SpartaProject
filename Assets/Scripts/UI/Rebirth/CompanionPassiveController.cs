@@ -90,6 +90,9 @@ namespace SpartaGame.UI
             _view.RenderGrid(_currentRebirthPoints, _gridBuffer, hasNext, unlockCost, _currentRebirthPoints >= unlockCost);
         }
 
+        /// <summary>
+        /// 선택된 동료의 시트 순서 기반 순차 패시브 목록과 변화량 텍스트를 갱신해 상세 뷰에 전달함.
+        /// </summary>
         public void RefreshDetail()
         {
             if (_disposed || _view == null || _passiveManager == null || _selectedCompanionId <= 0) return;
@@ -98,33 +101,79 @@ namespace SpartaGame.UI
             var passives = _passiveManager.GetOrderedPassivesForCompanion(_selectedCompanionId);
             _rowBuffer.Clear();
 
+            double prevAtkSpd = 1.0;
+            double prevDmg = 1.0;
+            int uniqueCount = 0;
+            int unique2Count = 0;
+
             for (int i = 0; i < passives.Count; i++)
             {
                 var p = passives[i];
                 var state = _passiveManager.GetCompanionPassiveState(p.PassiveId);
-                bool canUnlockNow = _passiveManager.CanUnlockCompanionPassive(_selectedCompanionId, p.PassiveId);
-                double cost = state.IsUnlocked
-                    ? _passiveManager.GetCompanionPassiveUpgradeCost(p, state.Level)
-                    : p.UnlockCost;
+                bool isCompleted = state.IsUnlocked;
+                bool canPurchaseNow = _passiveManager.CanUnlockCompanionPassive(_selectedCompanionId, p.PassiveId);
 
                 string typeTitle = p.PassiveType switch
                 {
                     CompanionPassiveType.Unique => "[고유 패시브]",
                     CompanionPassiveType.AttackSpeed => "[공통] 공격 속도",
                     CompanionPassiveType.Damage => "[공통] 피해량",
+                    CompanionPassiveType.Unique2 => "[2차 고유 패시브]",
                     _ => "패시브"
                 };
+
+                string progressText;
+                switch (p.PassiveType)
+                {
+                    case CompanionPassiveType.AttackSpeed:
+                        progressText = $"x{prevAtkSpd:0.##} -> x{p.EffectValue:0.##}";
+                        prevAtkSpd = p.EffectValue;
+                        break;
+
+                    case CompanionPassiveType.Damage:
+                        progressText = $"x{prevDmg:0.##} -> x{p.EffectValue:0.##}";
+                        prevDmg = p.EffectValue;
+                        break;
+
+                    case CompanionPassiveType.Unique:
+                        if (p.IsUnlockOnly)
+                        {
+                            progressText = isCompleted ? "개방 완료" : "개방";
+                        }
+                        else
+                        {
+                            progressText = $"레벨 {1 + uniqueCount} -> {2 + uniqueCount}";
+                            uniqueCount++;
+                        }
+                        break;
+
+                    case CompanionPassiveType.Unique2:
+                        if (p.IsUnlockOnly)
+                        {
+                            progressText = isCompleted ? "개방 완료" : "개방";
+                        }
+                        else
+                        {
+                            progressText = $"레벨 {1 + unique2Count} -> {2 + unique2Count}";
+                            unique2Count++;
+                        }
+                        break;
+
+                    default:
+                        progressText = isCompleted ? "완료" : "강화";
+                        break;
+                }
 
                 _rowBuffer.Add(new CompanionPassiveView.PassiveRowDisplayData
                 {
                     TypeTitle = typeTitle,
                     Description = p.Description,
-                    IsUnlocked = state.IsUnlocked,
-                    CanUnlockNow = canUnlockNow,
-                    Level = state.Level,
-                    MaxLevel = p.MaxLevel,
-                    Cost = cost,
-                    CanAfford = _currentRebirthPoints >= cost
+                    ProgressText = progressText,
+                    IsCompleted = isCompleted,
+                    CanPurchaseNow = canPurchaseNow,
+                    IsUnlockOnly = p.IsUnlockOnly,
+                    Cost = p.Cost,
+                    CanAfford = _currentRebirthPoints >= p.Cost
                 });
             }
 

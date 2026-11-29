@@ -82,16 +82,17 @@ namespace SpartaGame.Data
         public int Key => PatternId;
     }
 
+    /// <summary>
+    /// 시트 행 순서대로 1회씩 순차 개방·강화하는 동료 패시브 노드 마스터 데이터.
+    /// </summary>
     [DataTable("CompanionPassiveData")]
     public record CompanionPassiveData(
         int PassiveId,
         int CompanionId,
         CompanionPassiveType PassiveType,
-        double UnlockCost,
-        double BaseLevelCost,
-        double CostGrowth,
-        double ValuePerLevel,
-        int MaxLevel,
+        double Cost,
+        double EffectValue,
+        bool IsUnlockOnly,
         string IconAddress,
         string Description) : IDataKey<int>
     {

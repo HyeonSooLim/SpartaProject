@@ -1,7 +1,7 @@
 ﻿[
   {
-    "Name": "슬라임",
-    "PrefabAddress": "Assets/AddressableResources/Prefabs/Monsters/Slime_01.prefab",
+    "Name": "개구리",
+    "PrefabAddress": "Assets/AddressableResources/Prefabs/Monsters/Froggy_01.prefab",
     "BaseHp": 30.0,
     "GoldReward": 5.0,
     "Scale": 1.0,

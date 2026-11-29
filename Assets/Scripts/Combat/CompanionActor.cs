@@ -9,7 +9,7 @@ namespace SpartaGame.Combat
 {
     /// <summary>
     /// 3x3 진형 그리드에 배치되어 몬스터를 자동 공격하는 동료(또는 용사) 액터.
-    /// 이펙트를 직접 생성하지 않고 EventBus로 CompanionAttackedEvent를 발행함.
+    /// 역할별 공격 로직은 ICompanionAttackStrategy에 위임하고 EventBus로 CompanionAttackedEvent를 발행함.
     /// </summary>
     public sealed class CompanionActor : MonoBehaviour, ITickable
     {
@@ -20,6 +20,9 @@ namespace SpartaGame.Combat
         private float _cooldownTimer;
         private Vector3 _baseScale = Vector3.one;
         private float _attackPunchTimer;
+        private readonly List<MonsterActor> _targetBuffer = new(16);
+        private ICompanionAttackStrategy _attackStrategy;
+        private Action<Vector3, float> _cachedBroadcastAttack;
 
         public CompanionData Data { get; private set; }
         public int Level { get; private set; } = 1;
@@ -43,13 +46,27 @@ namespace SpartaGame.Combat
         public double AttackSpeedBonusRatio { get; set; }
         public double PlayerFlatDamageBonus { get; set; }
 
+        /// <summary>
+        /// 동료별 1차 고유(Unique) 패시브 보너스 수치.
+        /// </summary>
+        public double UniquePassiveBonus { get; set; }
+
+        /// <summary>
+        /// 동료별 2차 고유(Unique2) 패시브 보너스 수치.
+        /// </summary>
+        public double Unique2PassiveBonus { get; set; }
+
         private void Awake()
         {
             _baseScale = transform.localScale;
+            _cachedBroadcastAttack = BroadcastAttackEvent;
             if (animator == null)
                 animator = GetComponentInChildren<Animator>();
         }
 
+        /// <summary>
+        /// 동료 데이터, 진형 좌표, 공격 전략 및 밸런스 설정으로 액터를 초기화함.
+        /// </summary>
         public void Initialize(
             CompanionData data,
             int level,
@@ -66,6 +83,8 @@ namespace SpartaGame.Combat
             GridCol = gridCol;
             _balanceConfig = balanceConfig;
             _getAliveMonsters = getAliveMonsters;
+            _attackStrategy = data != null ? CompanionAttackStrategyFactory.Get(data.Role) : null;
+            _cachedBroadcastAttack ??= BroadcastAttackEvent;
             _cooldownTimer = 0.25f;
         }
 
@@ -85,10 +104,22 @@ namespace SpartaGame.Combat
             transform.position = worldPos;
         }
 
+        /// <summary>
+        /// 현재 스탯과 고유 패시브 배율이 반영된 초당 기대 피해량(DPS)을 반환함.
+        /// </summary>
         public double GetCurrentDps()
         {
             float minCd = _balanceConfig != null ? _balanceConfig.minAttackCooldown : 0.15f;
-            return DamageCalculator.CalculateDps(Data, Level, CompanionDamageBonusRatio, PlayerFlatDamageBonus, AttackSpeedBonusRatio, minCd, UpgradeTier);
+            return DamageCalculator.CalculateDps(
+                Data,
+                Level,
+                CompanionDamageBonusRatio,
+                PlayerFlatDamageBonus,
+                AttackSpeedBonusRatio,
+                minCd,
+                UpgradeTier,
+                UniquePassiveBonus,
+                Unique2PassiveBonus);
         }
 
         public void OnTick(float deltaTime)
@@ -112,20 +143,22 @@ namespace SpartaGame.Combat
             var monsters = _getAliveMonsters();
             if (monsters == null || monsters.Count == 0) return;
 
-            MonsterActor primary = FindNearestTarget(monsters);
+            MonsterActor primary = FindNearestTarget(monsters, out bool isInRange);
             if (primary == null) return;
 
-            PerformAttack(primary, monsters);
+            PerformAttack(primary, isInRange, monsters);
 
             float minCd = _balanceConfig != null ? _balanceConfig.minAttackCooldown : 0.15f;
             _cooldownTimer = DamageCalculator.CalculateCooldown(Data, AttackSpeedBonusRatio, minCd);
         }
 
-        private MonsterActor FindNearestTarget(IReadOnlyList<MonsterActor> monsters)
+        /// <summary>
+        /// 가장 가까운 생존 몬스터를 탐색하고 사거리 내 포함 여부를 반환함.
+        /// </summary>
+        private MonsterActor FindNearestTarget(IReadOnlyList<MonsterActor> monsters, out bool isInRange)
         {
             MonsterActor nearest = null;
             float bestSqrDist = float.MaxValue;
-            float maxRangeSqr = Data.AttackRange * Data.AttackRange;
             Vector3 myPos = transform.position;
 
             for (int i = 0; i < monsters.Count; i++)
@@ -134,62 +167,57 @@ namespace SpartaGame.Combat
                 if (m == null || !m.IsAlive) continue;
 
                 float sqrDist = (m.transform.position - myPos).sqrMagnitude;
-                if (sqrDist <= maxRangeSqr && sqrDist < bestSqrDist)
+                if (sqrDist < bestSqrDist)
                 {
                     bestSqrDist = sqrDist;
                     nearest = m;
                 }
             }
 
-            if (nearest == null)
-            {
-                for (int i = 0; i < monsters.Count; i++)
-                {
-                    var m = monsters[i];
-                    if (m == null || !m.IsAlive) continue;
-
-                    float sqrDist = (m.transform.position - myPos).sqrMagnitude;
-                    if (sqrDist < bestSqrDist)
-                    {
-                        bestSqrDist = sqrDist;
-                        nearest = m;
-                    }
-                }
-            }
-
+            isInRange = nearest != null && bestSqrDist <= Data.AttackRange * Data.AttackRange;
             return nearest;
         }
 
-        private void PerformAttack(MonsterActor primary, IReadOnlyList<MonsterActor> allMonsters)
+        /// <summary>
+        /// 사거리 페널티를 반영한 공격 컨텍스트를 구성해 주입된 역할 공격 전략에 실행을 위임함.
+        /// </summary>
+        private void PerformAttack(MonsterActor primary, bool isInRange, IReadOnlyList<MonsterActor> allMonsters)
         {
-            double damage = DamageCalculator.CalculateDamage(Data, Level, CompanionDamageBonusRatio, PlayerFlatDamageBonus, UpgradeTier);
-            Vector3 targetPos = primary.transform.position;
+            double baseDamage = DamageCalculator.CalculateDamage(
+                Data,
+                Level,
+                CompanionDamageBonusRatio,
+                PlayerFlatDamageBonus,
+                UpgradeTier);
+            float outOfRangeMult = _balanceConfig != null ? _balanceConfig.outOfRangeDamageMultiplier : 0.5f;
+            int basePierce = _balanceConfig != null ? _balanceConfig.basePierceTargetCount : 2;
+            double primaryDamage = isInRange ? baseDamage : baseDamage * outOfRangeMult;
 
             _attackPunchTimer = 0.12f;
-            BroadcastAttackEvent(targetPos);
 
-            if ((Data.AttackType == AttackType.AoE || Data.AttackType == AttackType.Pierce) && Data.AoeRadius > 0f)
-            {
-                float aoeSqr = Data.AoeRadius * Data.AoeRadius;
-                var targets = new List<MonsterActor>();
-                for (int i = 0; i < allMonsters.Count; i++)
-                {
-                    var m = allMonsters[i];
-                    if (m == null || !m.IsAlive) continue;
-                    if ((m.transform.position - targetPos).sqrMagnitude <= aoeSqr)
-                        targets.Add(m);
-                }
+            var strategy = _attackStrategy ?? CompanionAttackStrategyFactory.Get(Data.Role);
+            var ctx = new CompanionAttackContext(
+                Data,
+                primary,
+                allMonsters,
+                _targetBuffer,
+                transform.position,
+                baseDamage,
+                primaryDamage,
+                outOfRangeMult,
+                basePierce,
+                Math.Max(0.0, UniquePassiveBonus),
+                Math.Max(0.0, Unique2PassiveBonus),
+                _cachedBroadcastAttack ?? BroadcastAttackEvent,
+                animator);
+            strategy.Execute(in ctx);
 
-                for (int i = 0; i < targets.Count; i++)
-                    targets[i].TakeDamage(damage);
-            }
-            else
-            {
-                primary.TakeDamage(damage);
-            }
         }
 
-        private void BroadcastAttackEvent(Vector3 targetPos)
+        /// <summary>
+        /// 동료 공격 연출 및 이펙트 재생을 위한 이벤트를 발행함.
+        /// </summary>
+        private void BroadcastAttackEvent(Vector3 targetPos, float aoeRadius)
         {
             var evt = EventPool<CompanionAttackedEvent>.GetEvent();
             evt.CompanionId = Data.Id;
@@ -197,7 +225,7 @@ namespace SpartaGame.Combat
             evt.StartPosition = transform.position;
             evt.TargetPosition = targetPos;
             evt.EffectAddress = Data.EffectAddress;
-            evt.AoeRadius = Data.AoeRadius;
+            evt.AoeRadius = aoeRadius;
             EventManager.Broadcast(evt);
             EventPool<CompanionAttackedEvent>.ReturnEvent(evt);
         }

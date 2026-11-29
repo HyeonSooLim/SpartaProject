@@ -231,7 +231,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6991849013916550155, guid: 21ad0db33ce445678f46ff78cff9260f, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 0.85, b: 0.85, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -239,7 +239,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1172341370904453148
 MonoBehaviour:
@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Library: []
-  m_SpriteLibraryAsset: {fileID: 11400000, guid: c99b53f4034e42e786ad851e1a7c145b, type: 2}
+  m_SpriteLibraryAsset: {fileID: 0}
 --- !u!114 &6066882327189709093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,24 +343,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteCollection: {fileID: 11400000, guid: 29f49e465a594f99b5b90d21e02e50ed, type: 2}
-  Body: Human
-  Head: Human
+  Body: Human#FFFFFF/0:0:0
+  Head: Human#FFFFFF/0:0:0
   Ears: 
-  Eyes: Human
+  Eyes: Human#FFFFFF/0:0:0
   Mouth: 
-  Hair: Hair2
-  Armor: 
-  Helmet: 
-  Weapon: ShortDagger
+  Hair: 
+  Armor: FireWarriorArmor#FFFFFF/0:0:0
+  Helmet: FireWarriorHelment#FFFFFF/0:0:0
+  Weapon: BastardSword#FFFFFF/0:0:0
   WeaponSecondary: 
   Firearm: 
-  Shield: 
+  Shield: RoyalGreatShield#FFFFFF/0:0:0
   Cape: 
   Back: 
   Mask: 
   Horns: 
-  Arms: Human
-  Legs: Human
+  Arms: 
+  Legs: 
   RebuildOnStart: 1
   Character: {fileID: 7490439785887115588}
 --- !u!114 &8076645296195309141
@@ -409,7 +409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c19fd3f6d1db044abba17a74f05982b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Combat.CompanionActor
-  animator: {fileID: 0}
+  animator: {fileID: 6200804473646037141}
 --- !u!1 &8626179746954286659
 GameObject:
   m_ObjectHideFlags: 0

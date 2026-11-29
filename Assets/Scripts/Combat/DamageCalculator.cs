@@ -32,6 +32,9 @@ namespace SpartaGame.Combat
             return Math.Max(minCooldown, data.Cooldown / speedMultiplier);
         }
 
+        /// <summary>
+        /// 동료의 공격력, 공격 속도, 역할별 공격 전략의 고유 패시브 기대 배율을 반영한 초당 기대 피해량(DPS)을 계산함.
+        /// </summary>
         public static double CalculateDps(
             CompanionData data,
             int level,
@@ -39,9 +42,19 @@ namespace SpartaGame.Combat
             double playerFlatDamageBonus = 0.0,
             double attackSpeedBonusRatio = 0.0,
             float minCooldown = 0.15f,
-            int upgradeTier = 0)
+            int upgradeTier = 0,
+            double uniquePassiveBonus = 0.0,
+            double unique2PassiveBonus = 0.0)
         {
             double damage = CalculateDamage(data, level, companionDamageBonusRatio, playerFlatDamageBonus, upgradeTier);
+            if (data != null)
+            {
+                double expectedMult = CompanionAttackStrategyFactory
+                    .Get(data.Role)
+                    .GetExpectedDpsMultiplier(uniquePassiveBonus, unique2PassiveBonus);
+                damage *= expectedMult;
+            }
+
             float cooldown = CalculateCooldown(data, attackSpeedBonusRatio, minCooldown);
             return cooldown > 0f ? damage / cooldown : 0.0;
         }

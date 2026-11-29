@@ -25,11 +25,15 @@ namespace SpartaGame.Data
         Pierce = 3
     }
 
+    /// <summary>
+    /// 동료 패시브 노드 유형 (고유1, 공격 속도, 피해량, 고유2).
+    /// </summary>
     public enum CompanionPassiveType
     {
         Unique = 0,
         AttackSpeed = 1,
-        Damage = 2
+        Damage = 2,
+        Unique2 = 3
     }
 
     public enum PlayerPassiveType

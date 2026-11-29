@@ -12,19 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ee63437d0820db4993b436b19e1d53f, type: 3}
   m_Name: GameBalanceConfigSO
   m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Data.GameBalanceConfigSO
+  defaultCompanionId: 1001
   initialMaxCompanionSlots: 3
   maxGridCompanionSlots: 8
   playerFixedGridPos: {x: 1, y: 1}
-  recruitOfferCount: 3
+  recruitOfferCount: 2
   startStageId: 101
   rebirthUnlockStageId: 103
   rebirthGoldDivisor: 100
-  rebirthPointMultiplier: 1
+  rebirthPointMultiplier: 100
   companionLevelUpBaseCost: 1
   companionLevelUpCostGrowth: 1.35
   minAttackCooldown: 0.15
   upgradeExpPerTier: 10
   maxUpgradeTier: 5
+  outOfRangeDamageMultiplier: 0.5
+  basePierceTargetCount: 2
   offlineMaxSeconds: 14400
   offlineEfficiencyRatio: 0.5
   offlineGoldPerDpsPerSecond: 0.25

@@ -195,11 +195,11 @@ namespace SpartaGame.Progression
             return false;
         }
 
-        public double GetCompanionPassiveUpgradeCost(CompanionPassiveData data, int currentLevel)
-        {
-            if (data == null) return 0.0;
-            return Math.Ceiling(data.BaseLevelCost * Math.Pow(data.CostGrowth, Math.Max(0, currentLevel)));
-        }
+        /// <summary>
+        /// 지정한 동료 패시브 노드의 1회 강화(또는 개방) 비용을 반환함.
+        /// </summary>
+        public double GetCompanionPassiveCost(CompanionPassiveData data)
+            => data != null ? data.Cost : 0.0;
 
         /// <summary>
         /// 지정한 동료의 정렬된 패시브 목록에서 패시브 ID에 해당하는 데이터를 찾음.
@@ -215,47 +215,39 @@ namespace SpartaGame.Progression
             return null;
         }
 
+        /// <summary>
+        /// 시트 순서상 현재 차례인 동료 패시브 노드를 1회 완료(개방/강화)하고 능력치를 반영함.
+        /// </summary>
         public bool TryUnlockOrUpgradeCompanionPassive(int companionId, int passiveId)
         {
             var data = FindCompanionPassiveData(companionId, passiveId);
-            if (data == null)
+            if (data == null || !CanUnlockCompanionPassive(companionId, passiveId))
+                return false;
+
+            if (!_currencyManager.TrySpendRebirthPoints(data.Cost))
                 return false;
 
             var state = GetCompanionPassiveState(passiveId);
-            if (!state.IsUnlocked)
-            {
-                if (!CanUnlockCompanionPassive(companionId, passiveId))
-                    return false;
+            state.IsUnlocked = true;
+            state.Level = 1;
 
-                if (!_currencyManager.TrySpendRebirthPoints(data.UnlockCost))
-                    return false;
-
-                state.IsUnlocked = true;
-                state.Level = 0;
-                ApplyAllPassives();
-                BroadcastPassiveEvent(false, passiveId, true, state.Level);
-                return true;
-            }
-
-            if (state.Level >= data.MaxLevel)
-                return false;
-
-            double cost = GetCompanionPassiveUpgradeCost(data, state.Level);
-            if (!_currencyManager.TrySpendRebirthPoints(cost))
-                return false;
-
-            state.Level++;
             ApplyAllPassives();
             BroadcastPassiveEvent(false, passiveId, true, state.Level);
             return true;
         }
 
+        /// <summary>
+        /// 해당 동료의 완료된 패시브 노드 수를 반환함.
+        /// </summary>
         public int GetCompanionTotalPassiveLevel(int companionId)
         {
             int total = 0;
             var list = GetOrderedPassivesForCompanion(companionId);
             for (int i = 0; i < list.Count; i++)
-                total += GetCompanionPassiveState(list[i].PassiveId).Level;
+            {
+                if (GetCompanionPassiveState(list[i].PassiveId).IsUnlocked)
+                    total++;
+            }
             return total;
         }
 
@@ -289,17 +281,35 @@ namespace SpartaGame.Progression
             return bonus;
         }
 
+        /// <summary>
+        /// 완료된 공격 피해량 패시브의 최종 목표 배율을 추가 피해 비율로 변환해 반환함.
+        /// </summary>
         public double GetCompanionDamageBonusRatio(int companionId)
-            => GetCompanionPassiveBonus(companionId, CompanionPassiveType.Damage);
-
-        public double GetCompanionAttackSpeedBonusRatio(int companionId)
-            => GetCompanionPassiveBonus(companionId, CompanionPassiveType.AttackSpeed);
+        {
+            double targetMult = GetLastCompletedPassiveValue(companionId, CompanionPassiveType.Damage, 1.0);
+            return Math.Max(0.0, targetMult - 1.0);
+        }
 
         /// <summary>
-        /// 지정한 동료의 고유(Unique) 패시브 누적 보너스 값을 반환함.
+        /// 완료된 공격 속도 패시브의 최종 목표 배율을 추가 공속 비율로 변환해 반환함.
+        /// </summary>
+        public double GetCompanionAttackSpeedBonusRatio(int companionId)
+        {
+            double targetMult = GetLastCompletedPassiveValue(companionId, CompanionPassiveType.AttackSpeed, 1.0);
+            return Math.Max(0.0, targetMult - 1.0);
+        }
+
+        /// <summary>
+        /// 지정한 동료의 완료된 1차 고유(Unique) 패시브 최종 목표 수치를 반환함.
         /// </summary>
         public double GetCompanionUniquePassiveBonus(int companionId)
-            => GetCompanionPassiveBonus(companionId, CompanionPassiveType.Unique);
+            => GetLastCompletedPassiveValue(companionId, CompanionPassiveType.Unique, 0.0);
+
+        /// <summary>
+        /// 지정한 동료의 완료된 2차 고유(Unique2) 패시브 최종 목표 수치를 반환함.
+        /// </summary>
+        public double GetCompanionUnique2PassiveBonus(int companionId)
+            => GetLastCompletedPassiveValue(companionId, CompanionPassiveType.Unique2, 0.0);
 
         public void ApplyAllPassives()
         {
@@ -317,12 +327,16 @@ namespace SpartaGame.Progression
                 actor.CompanionDamageBonusRatio = GetCompanionDamageBonusRatio(actor.Data.Id);
                 actor.AttackSpeedBonusRatio = GetCompanionAttackSpeedBonusRatio(actor.Data.Id);
                 actor.UniquePassiveBonus = GetCompanionUniquePassiveBonus(actor.Data.Id);
+                actor.Unique2PassiveBonus = GetCompanionUnique2PassiveBonus(actor.Data.Id);
             }
         }
 
-        private double GetCompanionPassiveBonus(int companionId, CompanionPassiveType type)
+        /// <summary>
+        /// 시트 순서상 완료된 지정 타입 패시브 중 가장 마지막 노드의 목표 수치를 반환함.
+        /// </summary>
+        private double GetLastCompletedPassiveValue(int companionId, CompanionPassiveType type, double defaultValue)
         {
-            double sum = 0.0;
+            double result = defaultValue;
             var list = GetOrderedPassivesForCompanion(companionId);
             for (int i = 0; i < list.Count; i++)
             {
@@ -331,9 +345,9 @@ namespace SpartaGame.Progression
 
                 var state = GetCompanionPassiveState(data.PassiveId);
                 if (state.IsUnlocked)
-                    sum += state.Level * data.ValuePerLevel;
+                    result = data.EffectValue;
             }
-            return sum;
+            return result;
         }
 
         private void BuildOrderedCaches()
