@@ -24,7 +24,6 @@ namespace SpartaGame.Progression
 
         private readonly List<PlayerPassiveData> _orderedPlayerPassives = new();
         private readonly List<CompanionData> _orderedCompanions = new();
-        private readonly Dictionary<int, List<CompanionPassiveData>> _orderedCompanionPassives = new();
 
         private bool _disposed;
 
@@ -35,7 +34,8 @@ namespace SpartaGame.Progression
             CurrencyManager currencyManager,
             FormationManager formationManager,
             UpgradeManager upgradeManager,
-            int baseCompanionSlots = 3)
+            int baseCompanionSlots = 3,
+            int defaultCompanionId = 1001)
         {
             _dataManager = dataManager;
             _currencyManager = currencyManager;
@@ -44,7 +44,7 @@ namespace SpartaGame.Progression
             BaseCompanionSlots = Math.Max(1, baseCompanionSlots);
 
             BuildOrderedCaches();
-            InitializeDefaultStates();
+            InitializeDefaultStates(defaultCompanionId);
 
             EventManager.AddListener<CompanionRecruitedEvent>(OnCompanionRecruited);
         }
@@ -55,11 +55,14 @@ namespace SpartaGame.Progression
         public IReadOnlyList<PlayerPassiveData> GetOrderedPlayerPassives() => _orderedPlayerPassives;
         public IReadOnlyList<CompanionData> GetOrderedCompanions() => _orderedCompanions;
 
+        /// <summary>
+        /// 지정한 동료의 패시브 데이터 목록을 데이터 매니저에서 직접 조회해 반환함.
+        /// </summary>
         public IReadOnlyList<CompanionPassiveData> GetOrderedPassivesForCompanion(int companionId)
         {
-            return _orderedCompanionPassives.TryGetValue(companionId, out var list)
-                ? list
-                : Array.Empty<CompanionPassiveData>();
+            return _dataManager.CompanionPassives.TryGet(companionId, out var list)
+                    ? list
+                    : System.Array.Empty<CompanionPassiveData>();
         }
 
         public PassiveUpgradeState GetPlayerPassiveState(int passiveId)
@@ -198,9 +201,24 @@ namespace SpartaGame.Progression
             return Math.Ceiling(data.BaseLevelCost * Math.Pow(data.CostGrowth, Math.Max(0, currentLevel)));
         }
 
+        /// <summary>
+        /// 지정한 동료의 정렬된 패시브 목록에서 패시브 ID에 해당하는 데이터를 찾음.
+        /// </summary>
+        private CompanionPassiveData FindCompanionPassiveData(int companionId, int passiveId)
+        {
+            var ordered = GetOrderedPassivesForCompanion(companionId);
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                if (ordered[i].PassiveId == passiveId)
+                    return ordered[i];
+            }
+            return null;
+        }
+
         public bool TryUnlockOrUpgradeCompanionPassive(int companionId, int passiveId)
         {
-            if (!_dataManager.CompanionPassives.TryGet(passiveId, out var data))
+            var data = FindCompanionPassiveData(companionId, passiveId);
+            if (data == null)
                 return false;
 
             var state = GetCompanionPassiveState(passiveId);
@@ -277,6 +295,12 @@ namespace SpartaGame.Progression
         public double GetCompanionAttackSpeedBonusRatio(int companionId)
             => GetCompanionPassiveBonus(companionId, CompanionPassiveType.AttackSpeed);
 
+        /// <summary>
+        /// 지정한 동료의 고유(Unique) 패시브 누적 보너스 값을 반환함.
+        /// </summary>
+        public double GetCompanionUniquePassiveBonus(int companionId)
+            => GetCompanionPassiveBonus(companionId, CompanionPassiveType.Unique);
+
         public void ApplyAllPassives()
         {
             _upgradeManager?.SetBonusCompanionSlots(GetBonusCompanionSlots());
@@ -292,6 +316,7 @@ namespace SpartaGame.Progression
                 actor.PlayerFlatDamageBonus = flatBonus;
                 actor.CompanionDamageBonusRatio = GetCompanionDamageBonusRatio(actor.Data.Id);
                 actor.AttackSpeedBonusRatio = GetCompanionAttackSpeedBonusRatio(actor.Data.Id);
+                actor.UniquePassiveBonus = GetCompanionUniquePassiveBonus(actor.Data.Id);
             }
         }
 
@@ -322,25 +347,14 @@ namespace SpartaGame.Progression
             foreach (var c in _dataManager.Companions.Values)
                 _orderedCompanions.Add(c);
             _orderedCompanions.Sort((a, b) => a.Id.CompareTo(b.Id));
-
-            _orderedCompanionPassives.Clear();
-            for (int i = 0; i < _orderedCompanions.Count; i++)
-            {
-                int compId = _orderedCompanions[i].Id;
-                var list = new List<CompanionPassiveData>(_dataManager.GetCompanionPassives(compId));
-                list.Sort((a, b) =>
-                {
-                    int typeCmp = a.PassiveType.CompareTo(b.PassiveType);
-                    return typeCmp != 0 ? typeCmp : a.PassiveId.CompareTo(b.PassiveId);
-                });
-                _orderedCompanionPassives[compId] = list;
-            }
         }
 
-        private void InitializeDefaultStates()
+        /// <summary>
+        /// 기본 영웅 ID를 초기 패시브 해금 동료 목록에 등록함.
+        /// </summary>
+        private void InitializeDefaultStates(int defaultCompanionId)
         {
-            var defaultComp = _dataManager.DefaultCompanion;
-            if (defaultComp != null)
+            if (_dataManager.Companions.TryGet(defaultCompanionId, out var defaultComp))
                 _unlockedCompanionsForPassive.Add(defaultComp.Id);
         }
 

@@ -79,6 +79,7 @@ namespace SpartaGame.App
 
             int rebirthStageId = balanceConfig != null ? balanceConfig.rebirthUnlockStageId : 103;
             int baseSlots = balanceConfig != null ? balanceConfig.initialMaxCompanionSlots : 3;
+            int defaultCompanionId = balanceConfig != null ? balanceConfig.defaultCompanionId : 1001;
 
             StageManager = new StageManager(DataManager, ObjectPool, stageAnchor, rebirthStageId);
             FormationManager = new FormationManager(
@@ -88,7 +89,7 @@ namespace SpartaGame.App
                 formationCellSpacing,
                 () => StageManager?.ActiveMonsters);
             UpgradeManager = new UpgradeManager(DataManager, balanceConfig, CurrencyManager, FormationManager);
-            PassiveManager = new PassiveManager(DataManager, CurrencyManager, FormationManager, UpgradeManager, baseSlots);
+            PassiveManager = new PassiveManager(DataManager, CurrencyManager, FormationManager, UpgradeManager, baseSlots, defaultCompanionId);
             RebirthManager = new RebirthManager(
                 DataManager,
                 balanceConfig,
@@ -98,7 +99,8 @@ namespace SpartaGame.App
                 () => StageManager != null ? StageManager.CurrentStageId : 101,
                 stageId => StageManager?.LoadStage(stageId));
 
-            FormationManager.SpawnDefaultCompanion(DataManager.DefaultCompanion, level: 1);
+            if (DataManager.Companions.TryGet(defaultCompanionId, out var defaultCompanion))
+                FormationManager.SpawnDefaultCompanion(defaultCompanion, level: 1);
             PassiveManager.ApplyAllPassives();
 
             int startStageId = balanceConfig != null ? balanceConfig.startStageId : 101;

@@ -99,7 +99,7 @@ namespace SpartaGame.Data
         public int PassiveId { get; } = PassiveId;
 
         [JsonIgnore]
-        public int Key => PassiveId;
+        public int Key => CompanionId;
     }
 
     [DataTable("PlayerPassiveData")]

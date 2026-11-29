@@ -15,14 +15,16 @@ MonoBehaviour:
   initialMaxCompanionSlots: 3
   maxGridCompanionSlots: 8
   playerFixedGridPos: {x: 1, y: 1}
-  recruitOfferCount: 2
+  recruitOfferCount: 3
   startStageId: 101
   rebirthUnlockStageId: 103
   rebirthGoldDivisor: 100
   rebirthPointMultiplier: 1
-  companionLevelUpBaseCost: 10
+  companionLevelUpBaseCost: 1
   companionLevelUpCostGrowth: 1.35
   minAttackCooldown: 0.15
+  upgradeExpPerTier: 10
+  maxUpgradeTier: 5
   offlineMaxSeconds: 14400
   offlineEfficiencyRatio: 0.5
   offlineGoldPerDpsPerSecond: 0.25

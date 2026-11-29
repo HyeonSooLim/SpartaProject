@@ -7,6 +7,9 @@ namespace SpartaGame.Data
     public sealed class GameBalanceConfigSO : ScriptableObject
     {
         [Header("Formation & Slots")]
+        [Tooltip("게임 시작 및 환생 시 기본 배치되는 영웅 동료 ID (1001 = 초보 용사)")]
+        public int defaultCompanionId = 1001;
+
         [Tooltip("초기 해금 가능한 동료 슬롯 수")]
         public int initialMaxCompanionSlots = 3;
 
@@ -41,6 +44,14 @@ namespace SpartaGame.Data
 
         [Tooltip("최대 강화 등급(하늘색 네모 칸 수)")]
         public int maxUpgradeTier = 5;
+
+        [Header("Combat")]
+        [Tooltip("사거리 밖 몬스터를 공격할 때 적용되는 피해량 배율 (0.5 = 50% 피해)")]
+        [Range(0.1f, 1.0f)]
+        public float outOfRangeDamageMultiplier = 0.5f;
+
+        [Tooltip("창술사 관통 공격의 기본 최대 관통 대상 수")]
+        public int basePierceTargetCount = 2;
 
         [Header("Offline Reward")]
         [Tooltip("오프라인 보상 최대 누적 시간(초) - 기본 4시간 (14400초)")]

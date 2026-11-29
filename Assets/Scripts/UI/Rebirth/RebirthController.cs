@@ -97,6 +97,7 @@ namespace SpartaGame.UI
 
                 _displayBuffer.Add(new RebirthView.PlayerPassiveDisplayData
                 {
+                    PassiveId = data.PassiveId,
                     IsUnlocked = state.IsUnlocked,
                     Title = title,
                     Description = data.Description,
@@ -130,11 +131,9 @@ namespace SpartaGame.UI
 
         private void HandleCancelConfirm() => _view.HideConfirm();
 
-        private void HandleUpgradePassive(int index)
+        private void HandleUpgradePassive(int passiveId)
         {
-            var ordered = _passiveManager.GetOrderedPlayerPassives();
-            if (index < 0 || index >= ordered.Count) return;
-            _passiveManager.TryUpgradePlayerPassive(ordered[index].PassiveId);
+            _passiveManager.TryUpgradePlayerPassive(passiveId);
         }
 
         private void HandleUnlockNextPassive() => _passiveManager.TryUnlockNextPlayerPassive();

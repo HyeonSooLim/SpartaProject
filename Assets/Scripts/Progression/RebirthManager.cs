@@ -69,7 +69,9 @@ namespace SpartaGame.Progression
 
             _currencyManager.ResetRunCurrenciesForRebirth();
             _formationManager.ClearAllCompanions();
-            _formationManager.SpawnDefaultCompanion(_dataManager.DefaultCompanion, level: 1);
+            int defaultCompanionId = _balanceConfig != null ? _balanceConfig.defaultCompanionId : 1001;
+            if (_dataManager.Companions.TryGet(defaultCompanionId, out var defaultCompanion))
+                _formationManager.SpawnDefaultCompanion(defaultCompanion, level: 1);
             _passiveManager.ApplyAllPassives();
 
             int startStageId = _balanceConfig != null ? _balanceConfig.startStageId : 101;
