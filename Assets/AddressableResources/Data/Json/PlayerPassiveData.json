@@ -1,8 +1,8 @@
 ﻿[
   {
     "PassiveType": 0,
-    "UnlockCost": 10.0,
-    "BaseLevelCost": 15.0,
+    "UnlockCost": 5.0,
+    "BaseLevelCost": 7.0,
     "CostGrowth": 2.0,
     "ValuePerLevel": 1.0,
     "MaxLevel": 5,
@@ -12,8 +12,8 @@
   },
   {
     "PassiveType": 1,
-    "UnlockCost": 5.0,
-    "BaseLevelCost": 5.0,
+    "UnlockCost": 2.0,
+    "BaseLevelCost": 3.0,
     "CostGrowth": 1.3,
     "ValuePerLevel": 5.0,
     "MaxLevel": 50,
