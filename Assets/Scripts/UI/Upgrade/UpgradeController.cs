@@ -17,6 +17,7 @@ namespace SpartaGame.UI
         private readonly UpgradeView _view;
         private readonly UpgradeManager _upgradeManager;
         private readonly Action _openRecruitAction;
+        private readonly Func<string, Sprite> _loadSprite;
         private readonly List<UpgradeView.RowDisplayData> _rowBuffer = new(8);
         private readonly List<float> _cooldownBuffer = new(8);
         private double _currentGold;
@@ -25,11 +26,13 @@ namespace SpartaGame.UI
         public UpgradeController(
             UpgradeView view,
             UpgradeManager upgradeManager,
-            Action openRecruitAction)
+            Action openRecruitAction,
+            Func<string, Sprite> loadSprite = null)
         {
             _view = view;
             _upgradeManager = upgradeManager;
             _openRecruitAction = openRecruitAction;
+            _loadSprite = loadSprite;
 
             if (_view != null)
             {
@@ -76,7 +79,8 @@ namespace SpartaGame.UI
                     Dps = actor.GetCurrentDps(),
                     LevelUpCost = cost,
                     CanAfford = _currentGold >= cost,
-                    RoleColor = GetRoleColor(actor.Data.Role)
+                    RoleColor = GetRoleColor(actor.Data.Role),
+                    Icon = _loadSprite?.Invoke(actor.Data.IconAddress)
                 });
             }
 

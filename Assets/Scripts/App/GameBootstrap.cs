@@ -109,6 +109,7 @@ namespace SpartaGame.App
             if (uiRoot != null)
             {
                 uiRoot.Initialize(
+                    ObjectPool,
                     FormationManager,
                     UpgradeManager,
                     PassiveManager,

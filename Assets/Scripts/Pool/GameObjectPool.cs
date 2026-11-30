@@ -25,6 +25,7 @@ namespace SpartaGame.Pool
         private readonly Transform _poolRoot;
         private readonly Dictionary<string, PoolBucket> _buckets = new(StringComparer.Ordinal);
         private readonly Dictionary<int, string> _activeInstances = new();
+        private readonly Dictionary<string, Sprite> _spriteCache = new(StringComparer.Ordinal);
         private bool _disposed;
 
         public int ActiveCount => _activeInstances.Count;
@@ -98,6 +99,42 @@ namespace SpartaGame.Pool
             return comp;
         }
 
+        /// <summary>
+        /// RectTransform 앵커·오프셋·스케일을 보존한 채 Addressables UI 프리팹을 풀에서 대여함.
+        /// </summary>
+        public T RentUI<T>(string address, Transform parent) where T : Component
+        {
+            if (_disposed || string.IsNullOrEmpty(address)) return null;
+
+            var bucket = GetOrCreateBucket(address);
+            if (bucket == null || bucket.Prefab == null) return null;
+
+            GameObject instance = null;
+            while (bucket.Inactive.Count > 0 && instance == null)
+            {
+                instance = bucket.Inactive.Pop();
+            }
+
+            if (instance == null)
+            {
+                instance = Object.Instantiate(bucket.Prefab, parent, false);
+            }
+            else
+            {
+                instance.transform.SetParent(parent, false);
+                instance.SetActive(bucket.Prefab.activeSelf);
+            }
+
+            _activeInstances[instance.GetInstanceID()] = address;
+            NotifyPoolableRent(instance);
+            RegisterTickables(instance);
+
+            var comp = instance.GetComponent<T>();
+            if (comp == null)
+                comp = instance.AddComponent<T>();
+            return comp;
+        }
+
         public void Prewarm(string address, int count)
         {
             if (_disposed || string.IsNullOrEmpty(address) || count <= 0) return;
@@ -140,6 +177,25 @@ namespace SpartaGame.Pool
             bucket.Inactive.Push(instance);
         }
 
+        /// <summary>
+        /// Addressables 주소에 해당하는 Sprite 에셋을 1회만 로드하여 캐싱하고 반환함.
+        /// </summary>
+        public Sprite LoadSprite(string address)
+        {
+            if (_disposed || string.IsNullOrEmpty(address)) return null;
+            if (_spriteCache.TryGetValue(address, out var cached)) return cached;
+
+            var sprite = _resourcePool.Load<Sprite>(address, suppressErrorLog: true);
+            if (sprite == null)
+            {
+                Debug.LogWarning($"[GameObjectPool] Failed to load sprite for address: {address}");
+                return null;
+            }
+
+            _spriteCache[address] = sprite;
+            return sprite;
+        }
+
         public void ReleaseBucket(string address)
         {
             if (string.IsNullOrEmpty(address) || !_buckets.TryGetValue(address, out var bucket))
@@ -173,6 +229,12 @@ namespace SpartaGame.Pool
 
             _buckets.Clear();
             _activeInstances.Clear();
+
+            foreach (var address in _spriteCache.Keys)
+            {
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
+            }
+            _spriteCache.Clear();
 
             if (_poolRoot != null)
                 Object.Destroy(_poolRoot.gameObject);

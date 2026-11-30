@@ -17,12 +17,14 @@ namespace SpartaGame.UI
             public bool IsSelected;
             public bool HasCompanion;
             public string Label;
+            public Sprite Icon;
         }
 
         [SerializeField] private GameObject modalRoot;
         [SerializeField] private Button[] cellButtons; // 9칸 (row * 3 + col)
         [SerializeField] private TMP_Text[] cellLabels;
         [SerializeField] private Image[] cellBackgrounds;
+        [SerializeField] private Image[] cellIcons;
         [SerializeField] private TMP_Text hintText;
         [SerializeField] private Button closeButton;
 
@@ -90,6 +92,18 @@ namespace SpartaGame.UI
                         cellBackgrounds[i].color = s_ColorOccupied;
                     else
                         cellBackgrounds[i].color = s_ColorEmpty;
+                }
+
+                if (cellIcons != null && i < cellIcons.Length && cellIcons[i] != null)
+                {
+                    bool showIcon = d.HasCompanion && d.Icon != null;
+                    cellIcons[i].enabled = showIcon;
+                    if (showIcon)
+                    {
+                        cellIcons[i].sprite = d.Icon;
+                        cellIcons[i].preserveAspect = true;
+                        cellIcons[i].color = Color.white;
+                    }
                 }
             }
         }

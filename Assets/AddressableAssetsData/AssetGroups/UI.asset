@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: UI
+  m_GUID: 0108f54e28a83314589acf3333b3cb95
+  m_SerializeEntries:
+  - m_GUID: 16be705739eb2114eb755a1dbe47670e
+    m_Address: Assets/AddressableResources/Prefabs/UI/HUDRoot.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3367b3d8b0aea2a40af94bf22bc72de2
+    m_Address: Assets/AddressableResources/Prefabs/UI/CompanionPickModal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7837bc9a701f7e942808d32baa967c8e
+    m_Address: Assets/AddressableResources/Prefabs/UI/FormationModal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a585607192d7fc1428004411d4b517a9
+    m_Address: Assets/AddressableResources/Prefabs/UI/CompanionPassiveModal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b45378323235918489c1863d5cb63024
+    m_Address: Assets/AddressableResources/Prefabs/UI/UpgradePanel.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c365d4e35a0b0e746baa12f7bbdfa823
+    m_Address: Assets/AddressableResources/Prefabs/UI/RebirthModal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e1371af880e1add4795034c57db2f9a7, type: 2}
+    - {fileID: 11400000, guid: 17e7d96e06e46f1479fa4116fe25de9b, type: 2}
+    m_SchemaDisplayOrder:
+    - UI_BundledAssetGroupSchema
+    - UI_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

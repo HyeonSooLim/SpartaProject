@@ -4,6 +4,7 @@ using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Progression;
+using UnityEngine;
 
 namespace SpartaGame.UI
 {
@@ -15,6 +16,7 @@ namespace SpartaGame.UI
     {
         private readonly CompanionPassiveView _view;
         private readonly PassiveManager _passiveManager;
+        private readonly Func<string, Sprite> _loadSprite;
 
         private readonly List<CompanionPassiveView.GridCellDisplayData> _gridBuffer = new(8);
         private readonly List<CompanionPassiveView.PassiveRowDisplayData> _rowBuffer = new(4);
@@ -22,10 +24,14 @@ namespace SpartaGame.UI
         private int _selectedCompanionId = -1;
         private bool _disposed;
 
-        public CompanionPassiveController(CompanionPassiveView view, PassiveManager passiveManager)
+        public CompanionPassiveController(
+            CompanionPassiveView view,
+            PassiveManager passiveManager,
+            Func<string, Sprite> loadSprite = null)
         {
             _view = view;
             _passiveManager = passiveManager;
+            _loadSprite = loadSprite;
 
             if (_view != null)
             {
@@ -79,7 +85,8 @@ namespace SpartaGame.UI
                 {
                     IsUnlocked = unlocked,
                     Name = c.Name,
-                    TotalPassiveLevel = unlocked ? _passiveManager.GetCompanionTotalPassiveLevel(c.Id) : 0
+                    TotalPassiveLevel = unlocked ? _passiveManager.GetCompanionTotalPassiveLevel(c.Id) : 0,
+                    Icon = _loadSprite?.Invoke(c.IconAddress)
                 });
             }
 

@@ -21,6 +21,7 @@ namespace SpartaGame.UI
             public double LevelUpCost;
             public bool CanAfford;
             public Color RoleColor;
+            public Sprite Icon;
         }
 
         [SerializeField] private RecycledScrollView scrollView;

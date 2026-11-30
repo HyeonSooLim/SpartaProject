@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Formation;
+using UnityEngine;
 
 namespace SpartaGame.UI
 {
@@ -13,6 +14,7 @@ namespace SpartaGame.UI
     {
         private readonly FormationView _view;
         private readonly FormationManager _formationManager;
+        private readonly Func<string, Sprite> _loadSprite;
         private readonly List<FormationView.CellDisplayData> _cellBuffer = new(9);
 
         private int _selectedRow = -1;
@@ -20,10 +22,14 @@ namespace SpartaGame.UI
         private string _statusHint = "칸을 터치해 동료를 이동하거나 교체하세요 (중앙 용사 고정)";
         private bool _disposed;
 
-        public FormationController(FormationView view, FormationManager formationManager)
+        public FormationController(
+            FormationView view,
+            FormationManager formationManager,
+            Func<string, Sprite> loadSprite = null)
         {
             _view = view;
             _formationManager = formationManager;
+            _loadSprite = loadSprite;
 
             if (_view != null)
             {
@@ -80,7 +86,8 @@ namespace SpartaGame.UI
                         IsFixedCenter = isFixed,
                         IsSelected = isSelected,
                         HasCompanion = actor != null,
-                        Label = label
+                        Label = label,
+                        Icon = actor?.Data != null ? _loadSprite?.Invoke(actor.Data.IconAddress) : null
                     });
                 }
             }

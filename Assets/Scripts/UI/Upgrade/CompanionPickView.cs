@@ -18,6 +18,7 @@ namespace SpartaGame.UI
             public float Cooldown;
             public float Range;
             public float AoeRadius;
+            public Sprite Icon;
         }
 
         [SerializeField] private GameObject modalRoot;

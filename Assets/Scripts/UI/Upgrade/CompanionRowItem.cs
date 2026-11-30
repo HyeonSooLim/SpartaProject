@@ -67,7 +67,12 @@ namespace SpartaGame.UI
 
             SetActiveMode(RowKind.Companion);
 
-            if (iconImage != null) iconImage.color = data.RoleColor;
+            if (iconImage != null)
+            {
+                iconImage.sprite = data.Icon;
+                iconImage.preserveAspect = true;
+                iconImage.color = data.Icon != null ? Color.white : data.RoleColor;
+            }
             if (nameText != null) nameText.text = data.Name;
             if (cooldownFillImage != null) cooldownFillImage.fillAmount = data.CooldownProgress;
             if (dpsText != null) dpsText.text = $"DPS {data.Dps:F1}/초";

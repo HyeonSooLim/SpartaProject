@@ -64,8 +64,10 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 9be95090e64163f42b04fa3e5f348c33, type: 2}
   - {fileID: 11400000, guid: 3fadfe25c5d347a40b59eb3ec2defead, type: 2}
   - {fileID: 11400000, guid: 49243e6cbd3029045bec03e44bb66288, type: 2}
+  - {fileID: 11400000, guid: 0f60d1542cbf5ca4084aff535f5e9dbe, type: 2}
   - {fileID: 11400000, guid: ef163c950c0c10f4893a20919befd1b5, type: 2}
   - {fileID: 11400000, guid: 868f60afae4808b4fb2303d4f5ee4871, type: 2}
   m_BuildSettings:
@@ -116,7 +118,7 @@ MonoBehaviour:
   m_CertificateHandlerType:
     m_AssemblyName: 
     m_ClassName: 
-  m_ActivePlayerDataBuilderIndex: 3
+  m_ActivePlayerDataBuilderIndex: 2
   m_DataBuilders:
   - {fileID: 11400000, guid: b9526075ffef93141a46fa577c990883, type: 2}
   - {fileID: 11400000, guid: 8cc0aaf8a385c244287a94fe8005026f, type: 2}

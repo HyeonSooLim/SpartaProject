@@ -29,6 +29,7 @@ namespace SpartaGame.Combat
         public double GoldReward { get; private set; }
         public bool IsAlive => CurrentHp > 0.0;
 
+        // TO DO : HP 바 및 데미지 텍스트
         private void Awake()
         {
             if (bodyRenderer == null)

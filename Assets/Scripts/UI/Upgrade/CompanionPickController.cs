@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SpartaGame.Data;
 using SpartaGame.Progression;
+using UnityEngine;
 
 namespace SpartaGame.UI
 {
@@ -12,14 +13,19 @@ namespace SpartaGame.UI
     {
         private readonly CompanionPickView _view;
         private readonly UpgradeManager _upgradeManager;
+        private readonly Func<string, Sprite> _loadSprite;
         private readonly List<CompanionData> _currentOffers = new(2);
         private readonly List<CompanionPickView.OfferDisplayData> _displayBuffer = new(2);
         private bool _disposed;
 
-        public CompanionPickController(CompanionPickView view, UpgradeManager upgradeManager)
+        public CompanionPickController(
+            CompanionPickView view,
+            UpgradeManager upgradeManager,
+            Func<string, Sprite> loadSprite = null)
         {
             _view = view;
             _upgradeManager = upgradeManager;
+            _loadSprite = loadSprite;
 
             if (_view != null)
             {
@@ -49,7 +55,8 @@ namespace SpartaGame.UI
                     Damage = c.BaseDamage,
                     Cooldown = c.Cooldown,
                     Range = c.AttackRange,
-                    AoeRadius = c.AoeRadius
+                    AoeRadius = c.AoeRadius,
+                    Icon = _loadSprite?.Invoke(c.IconAddress)
                 });
             }
 

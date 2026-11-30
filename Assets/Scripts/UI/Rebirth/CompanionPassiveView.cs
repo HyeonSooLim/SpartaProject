@@ -16,6 +16,7 @@ namespace SpartaGame.UI
             public bool IsUnlocked;
             public string Name;
             public int TotalPassiveLevel;
+            public Sprite Icon;
         }
 
         /// <summary>

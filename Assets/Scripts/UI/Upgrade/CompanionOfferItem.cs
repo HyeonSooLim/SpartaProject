@@ -10,6 +10,7 @@ namespace SpartaGame.UI
     /// </summary>
     public sealed class CompanionOfferItem : MonoBehaviour
     {
+        [SerializeField] private Image iconImage;
         [SerializeField] private Button selectButton;
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text statsText;
@@ -31,8 +32,16 @@ namespace SpartaGame.UI
             _boundIndex = index;
             _onSelected = onSelected;
 
+            if (iconImage != null)
+            {
+                iconImage.sprite = data.Icon;
+                iconImage.preserveAspect = true;
+                iconImage.enabled = data.Icon != null;
+                iconImage.color = Color.white;
+            }
+
             if (titleText != null)
-                titleText.text = $"{data.Name}\n[{data.RoleText}]";
+                titleText.text = $"{data.Name} [{data.RoleText}]";
 
             if (statsText != null)
             {
