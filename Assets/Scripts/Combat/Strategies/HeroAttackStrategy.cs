@@ -8,8 +8,6 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class HeroAttackStrategy : ICompanionAttackStrategy
     {
-        private static readonly int SlashHash = Animator.StringToHash("Slash");
-
         /// <summary>
         /// 용사의 일격 추가 타격을 반영해 주 대상에게 단일 공격을 수행함.
         /// </summary>
@@ -26,7 +24,6 @@ namespace SpartaGame.Combat
 
             ctx.BroadcastAttack?.Invoke(ctx.Primary.transform.position, 0f);
             ctx.Primary.TakeDamage(damage);
-            ctx.Animator.SetTrigger(SlashHash);
         }
 
         /// <summary>

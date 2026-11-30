@@ -22,7 +22,6 @@ namespace SpartaGame.Combat
         public readonly double UniqueBonus;
         public readonly double Unique2Bonus;
         public readonly Action<Vector3, float> BroadcastAttack;
-        public readonly Animator Animator;
 
         public CompanionAttackContext(
             CompanionData data,
@@ -36,8 +35,7 @@ namespace SpartaGame.Combat
             int basePierceCount,
             double uniqueBonus,
             double unique2Bonus,
-            Action<Vector3, float> broadcastAttack,
-            Animator animator)
+            Action<Vector3, float> broadcastAttack)
         {
             Data = data;
             Primary = primary;
@@ -51,7 +49,6 @@ namespace SpartaGame.Combat
             UniqueBonus = uniqueBonus;
             Unique2Bonus = unique2Bonus;
             BroadcastAttack = broadcastAttack;
-            Animator = animator;
         }
     }
 

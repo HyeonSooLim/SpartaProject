@@ -7,8 +7,6 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class ArcherAttackStrategy : ICompanionAttackStrategy
     {
-        private static readonly int ShotHash = UnityEngine.Animator.StringToHash("Shot");
-
         /// <summary>
         /// 주 대상 타격 후 멀티 샷 보너스 수만큼 가장 가까운 추가 몬스터들을 사격함.
         /// </summary>
@@ -16,7 +14,6 @@ namespace SpartaGame.Combat
         {
             ctx.BroadcastAttack?.Invoke(ctx.Primary.transform.position, 0f);
             ctx.Primary.TakeDamage(ctx.PrimaryDamage);
-            ctx.Animator.SetTrigger(ShotHash);
 
             int extraCount = (int)Math.Floor(ctx.UniqueBonus);
             if (extraCount <= 0 || ctx.AllMonsters == null || ctx.TargetBuffer == null)

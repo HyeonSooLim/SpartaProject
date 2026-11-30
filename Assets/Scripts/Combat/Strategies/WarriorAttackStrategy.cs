@@ -5,8 +5,6 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class WarriorAttackStrategy : ICompanionAttackStrategy
     {
-        private static readonly int SlashHash = UnityEngine.Animator.StringToHash("Slash");
-
         /// <summary>
         /// 확대된 회전 베기 반경 내 모든 생존 몬스터에게 광역 피해를 적용함.
         /// </summary>
@@ -14,7 +12,6 @@ namespace SpartaGame.Combat
         {
             float effectiveAoe = ctx.Data.AoeRadius * (1f + (float)ctx.UniqueBonus);
             CompanionAttackHelper.ExecuteAoe(ctx, ctx.Primary.transform.position, ctx.PrimaryDamage, effectiveAoe);
-            ctx.Animator.SetTrigger(SlashHash);
         }
 
         /// <summary>

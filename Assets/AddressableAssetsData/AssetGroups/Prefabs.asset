@@ -21,12 +21,6 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 87d83a3b5aa5eb24ca87ba10b62cf017
-    m_Address: Assets/AddressableResources/Prefabs/Monsters/Slime_01.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 973f870c0209410418981887a7ca0a2d
     m_Address: Assets/AddressableResources/Prefabs/Monsters/Froggy_01.prefab
     m_ReadOnly: 0

@@ -13,16 +13,28 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class CompanionActor : MonoBehaviour, ITickable
     {
+        private const float AttackFailsafeTimeout = 1.5f;
+
+        // 사용 중인 픽셀판타지 애니메이션 스테이트 초기화 용도
+        private static readonly int s_IdleHash = Animator.StringToHash("Idle");
+        private static readonly int s_ActionHash = Animator.StringToHash("Action");
+
         [SerializeField] private Animator animator;
 
         private Func<IReadOnlyList<MonsterActor>> _getAliveMonsters;
         private GameBalanceConfigSO _balanceConfig;
         private float _cooldownTimer;
-        private Vector3 _baseScale = Vector3.one;
-        private float _attackPunchTimer;
         private readonly List<MonsterActor> _targetBuffer = new(16);
         private ICompanionAttackStrategy _attackStrategy;
         private Action<Vector3, float> _cachedBroadcastAttack;
+
+        // 애니메이션 관련 변수
+        private int _attackTriggerHash;
+        private bool _hasAttackTrigger;
+        private bool _hasIdleParam;
+        private bool _hasActionParam;
+        private bool _isOnAttack;
+        private float _attackFailsafeTimer;
 
         public CompanionData Data { get; private set; }
         public int Level { get; private set; } = 1;
@@ -58,14 +70,26 @@ namespace SpartaGame.Combat
 
         private void Awake()
         {
-            _baseScale = transform.localScale;
             _cachedBroadcastAttack = BroadcastAttackEvent;
             if (animator == null)
                 animator = GetComponentInChildren<Animator>();
+
+            CacheAnimatorParameters();
         }
 
         /// <summary>
-        /// 동료 데이터, 진형 좌표, 공격 전략 및 밸런스 설정으로 액터를 초기화함.
+        /// 풀 반납 등으로 비활성화될 때 진행 중인 공격 잠금과 트리거를 초기화함.
+        /// </summary>
+        private void OnDisable()
+        {
+            _isOnAttack = false;
+            _attackFailsafeTimer = 0f;
+            if (animator != null && _hasAttackTrigger)
+                animator.ResetTrigger(_attackTriggerHash);
+        }
+
+        /// <summary>
+        /// 동료 데이터, 진형 좌표, 공격 전략, 애니메이션 트리거 해시 및 대기 상태를 초기화함.
         /// </summary>
         public void Initialize(
             CompanionData data,
@@ -86,6 +110,13 @@ namespace SpartaGame.Combat
             _attackStrategy = data != null ? CompanionAttackStrategyFactory.Get(data.Role) : null;
             _cachedBroadcastAttack ??= BroadcastAttackEvent;
             _cooldownTimer = 0.25f;
+
+            _isOnAttack = false;
+            _attackFailsafeTimer = 0f;
+            _hasAttackTrigger = data != null && !string.IsNullOrEmpty(data.AttackAnimationTrigger);
+            _attackTriggerHash = _hasAttackTrigger ? Animator.StringToHash(data.AttackAnimationTrigger) : 0;
+
+            ResetAnimatorToIdle();
         }
 
         public void SetLevel(int newLevel) => Level = Math.Max(1, newLevel);
@@ -122,19 +153,20 @@ namespace SpartaGame.Combat
                 Unique2PassiveBonus);
         }
 
+        /// <summary>
+        /// 매 틱 쿨타임을 갱신하고 타겟이 존재할 때만 공격 애니메이션을 트리거하거나 폴백 공격을 수행함.
+        /// </summary>
         public void OnTick(float deltaTime)
         {
             if (Data == null || _getAliveMonsters == null) return;
 
-            if (_attackPunchTimer > 0f)
+            if (_isOnAttack)
             {
-                _attackPunchTimer -= deltaTime;
-                float t = Mathf.Clamp01(_attackPunchTimer / 0.12f);
-                transform.localScale = _baseScale * (1f + 0.12f * t);
-            }
-            else if (transform.localScale != _baseScale)
-            {
-                transform.localScale = _baseScale;
+                _attackFailsafeTimer -= deltaTime;
+                if (_attackFailsafeTimer <= 0f)
+                    _isOnAttack = false;
+                else
+                    return;
             }
 
             _cooldownTimer -= deltaTime;
@@ -145,6 +177,14 @@ namespace SpartaGame.Combat
 
             MonsterActor primary = FindNearestTarget(monsters, out bool isInRange);
             if (primary == null) return;
+
+            if (animator != null && _hasAttackTrigger)
+            {
+                _isOnAttack = true;
+                _attackFailsafeTimer = AttackFailsafeTimeout;
+                PlayAttackAnimation();
+                return;
+            }
 
             PerformAttack(primary, isInRange, monsters);
 
@@ -193,8 +233,6 @@ namespace SpartaGame.Combat
             int basePierce = _balanceConfig != null ? _balanceConfig.basePierceTargetCount : 2;
             double primaryDamage = isInRange ? baseDamage : baseDamage * outOfRangeMult;
 
-            _attackPunchTimer = 0.12f;
-
             var strategy = _attackStrategy ?? CompanionAttackStrategyFactory.Get(Data.Role);
             var ctx = new CompanionAttackContext(
                 Data,
@@ -208,10 +246,8 @@ namespace SpartaGame.Combat
                 basePierce,
                 Math.Max(0.0, UniquePassiveBonus),
                 Math.Max(0.0, Unique2PassiveBonus),
-                _cachedBroadcastAttack ?? BroadcastAttackEvent,
-                animator);
+                _cachedBroadcastAttack ?? BroadcastAttackEvent);
             strategy.Execute(in ctx);
-
         }
 
         /// <summary>
@@ -229,5 +265,80 @@ namespace SpartaGame.Combat
             EventManager.Broadcast(evt);
             EventPool<CompanionAttackedEvent>.ReturnEvent(evt);
         }
+
+        #region Animation
+
+        /// <summary>
+        /// 애니메이터에 Idle 및 Action 파라미터가 존재하는지 확인해 캐싱함.
+        /// </summary>
+        private void CacheAnimatorParameters()
+        {
+            _hasIdleParam = false;
+            _hasActionParam = false;
+            if (animator == null) return;
+
+            var parameters = animator.parameters;
+            for (int i = 0; i < parameters.Length; i++)
+            {
+                int nameHash = parameters[i].nameHash;
+                if (nameHash == s_IdleHash) _hasIdleParam = true;
+                else if (nameHash == s_ActionHash) _hasActionParam = true;
+            }
+        }
+
+        /// <summary>
+        /// 풀에서 재사용될 때 애니메이터 상태를 기본 대기(Idle) 상태로 복원함.
+        /// </summary>
+        private void ResetAnimatorToIdle()
+        {
+            if (animator == null) return;
+
+            animator.speed = 1f;
+            animator.Rebind();
+            animator.Update(0f);
+
+            if (_hasActionParam) animator.SetBool(s_ActionHash, false);
+            if (_hasIdleParam) animator.SetBool(s_IdleHash, true);
+        }
+
+        /// <summary>
+        /// 공격 속도 보너스에 맞춰 애니메이션 재생 속도를 동기화하고 공격 트리거를 발동함.
+        /// </summary>
+        private void PlayAttackAnimation()
+        {
+            if (animator == null || !_hasAttackTrigger) return;
+
+            if (_hasIdleParam) animator.SetBool(s_IdleHash, true);
+            animator.speed = Mathf.Max(1f, (float)(1.0 + Math.Max(0.0, AttackSpeedBonusRatio)));
+            animator.ResetTrigger(_attackTriggerHash);
+            animator.SetTrigger(_attackTriggerHash);
+        }
+
+        /// <summary>
+        /// 공격 애니메이션 타격 프레임 이벤트에서 호출되어 실제 타격과 쿨타임 초기화를 수행함.
+        /// </summary>
+        public void OnAttackEvent()
+        {
+            _isOnAttack = false;
+            _attackFailsafeTimer = 0f;
+
+            if (Data == null || _getAliveMonsters == null)
+                return;
+
+            var monsters = _getAliveMonsters();
+            if (monsters == null || monsters.Count == 0)
+                return;
+
+            MonsterActor primary = FindNearestTarget(monsters, out bool isInRange);
+            if (primary == null)
+                return;
+
+            PerformAttack(primary, isInRange, monsters);
+
+            float minCd = _balanceConfig != null ? _balanceConfig.minAttackCooldown : 0.15f;
+            _cooldownTimer = DamageCalculator.CalculateCooldown(Data, AttackSpeedBonusRatio, minCd);
+        }
+
+        #endregion
     }
 }

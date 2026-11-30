@@ -8,8 +8,6 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class LancerAttackStrategy : ICompanionAttackStrategy
     {
-        private static readonly int SlashHash = Animator.StringToHash("Slash");
-
         /// <summary>
         /// 공격 방향 직선 범위 내 몬스터들을 거리순으로 최대 관통 대상 수까지 타격함.
         /// </summary>
@@ -53,7 +51,6 @@ namespace SpartaGame.Combat
                 if (target != null && target.IsAlive)
                     target.TakeDamage(ctx.PrimaryDamage);
             }
-            ctx.Animator.SetTrigger(SlashHash);
         }
 
         /// <summary>

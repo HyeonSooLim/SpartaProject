@@ -369,7 +369,7 @@ SpriteRenderer:
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
-  m_Color: {r: 0.85, g: 1, b: 0.85, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -404,10 +404,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 9.365925e-16
-  m_labelHash: 0.00000040954276
+  m_CategoryHash: 1.0429618e-14
+  m_labelHash: 2.3937565e-11
   m_SpriteKey: 8.913528e-15
-  m_SpriteHash: 673223268
+  m_SpriteHash: 413859263
 --- !u!1 &8711000766035146039
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ namespace SpartaGame.Data
         string PrefabAddress,
         string IconAddress,
         string EffectAddress,
+        string AttackAnimationTrigger,
         double BaseDamage,
         double DamagePerLevel,
         float Cooldown,

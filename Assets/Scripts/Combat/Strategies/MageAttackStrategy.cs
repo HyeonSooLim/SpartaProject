@@ -7,8 +7,6 @@ namespace SpartaGame.Combat
     /// </summary>
     public sealed class MageAttackStrategy : ICompanionAttackStrategy
     {
-        private static readonly int SlashHash = UnityEngine.Animator.StringToHash("Slash");
-
         /// <summary>
         /// 확대된 화염구 폭발 반경과 증가된 피해량으로 광역 공격을 수행함.
         /// </summary>
@@ -17,7 +15,6 @@ namespace SpartaGame.Combat
             float effectiveAoe = ctx.Data.AoeRadius * (1f + (float)ctx.UniqueBonus);
             double effectiveDamage = ctx.PrimaryDamage * (1.0 + ctx.UniqueBonus);
             CompanionAttackHelper.ExecuteAoe(ctx, ctx.Primary.transform.position, effectiveDamage, effectiveAoe);
-            ctx.Animator.SetTrigger(SlashHash);
         }
 
         /// <summary>
