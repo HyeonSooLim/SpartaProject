@@ -1,0 +1,2124 @@
+fileFormatVersion: 2
+guid: eb1ce19a666431642930a5d98a8c8d86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2251298670744733300
+    second: heavy-cleave_0
+  - first:
+      213: -8406478225763045325
+    second: heavy-cleave_1
+  - first:
+      213: -6530760497889083503
+    second: heavy-cleave_2
+  - first:
+      213: -1442810260151829286
+    second: heavy-cleave_3
+  - first:
+      213: -4872294132313004795
+    second: heavy-cleave_4
+  - first:
+      213: -3352701445804501962
+    second: heavy-cleave_5
+  - first:
+      213: 543427246567347490
+    second: heavy-cleave_6
+  - first:
+      213: -2386307386762760317
+    second: heavy-cleave_7
+  - first:
+      213: -3290448421975752426
+    second: heavy-cleave_8
+  - first:
+      213: -8749078750033390378
+    second: heavy-cleave_9
+  - first:
+      213: 60417213676797826
+    second: heavy-cleave_10
+  - first:
+      213: 3498501870781512669
+    second: heavy-cleave_11
+  - first:
+      213: -324271918636796709
+    second: heavy-cleave_12
+  - first:
+      213: -1663674288429199325
+    second: heavy-cleave_13
+  - first:
+      213: -8795435016189805730
+    second: heavy-cleave_14
+  - first:
+      213: 8065664169919678787
+    second: heavy-cleave_15
+  - first:
+      213: 8803022571429671639
+    second: heavy-cleave_16
+  - first:
+      213: -1104415461617652677
+    second: heavy-cleave_17
+  - first:
+      213: -3534715849482164005
+    second: heavy-cleave_18
+  - first:
+      213: -8206038241574955133
+    second: heavy-cleave_19
+  - first:
+      213: -4121352956506732713
+    second: heavy-cleave_20
+  - first:
+      213: -6707298482378939272
+    second: heavy-cleave_21
+  - first:
+      213: 4372088351658473412
+    second: heavy-cleave_22
+  - first:
+      213: -5499547446809697771
+    second: heavy-cleave_23
+  - first:
+      213: -1254484249671263288
+    second: heavy-cleave_24
+  - first:
+      213: -5637938387376366332
+    second: heavy-cleave_25
+  - first:
+      213: -7775429357654312236
+    second: heavy-cleave_26
+  - first:
+      213: -1304255015917803936
+    second: heavy-cleave_27
+  - first:
+      213: -1080743464930469670
+    second: heavy-cleave_28
+  - first:
+      213: -6764366407435449127
+    second: heavy-cleave_29
+  - first:
+      213: -8473941324341495823
+    second: heavy-cleave_30
+  - first:
+      213: 8133732381625147203
+    second: heavy-cleave_31
+  - first:
+      213: -5899638329900292351
+    second: heavy-cleave_32
+  - first:
+      213: 8612745251119319393
+    second: heavy-cleave_33
+  - first:
+      213: -3964329362383461110
+    second: heavy-cleave_34
+  - first:
+      213: -6595439991090560753
+    second: heavy-cleave_35
+  - first:
+      213: 7700162598062106465
+    second: heavy-cleave_36
+  - first:
+      213: 4860303904464496794
+    second: heavy-cleave_37
+  - first:
+      213: -8422405476587956381
+    second: heavy-cleave_38
+  - first:
+      213: -1565598768017726589
+    second: heavy-cleave_39
+  - first:
+      213: 4542494821315735900
+    second: heavy-cleave_40
+  - first:
+      213: -2745965866012483690
+    second: heavy-cleave_41
+  - first:
+      213: 2826874370584483688
+    second: heavy-cleave_42
+  - first:
+      213: 4572389458822952260
+    second: heavy-cleave_43
+  - first:
+      213: -6280433319638633982
+    second: heavy-cleave_44
+  - first:
+      213: -6388796890062894641
+    second: heavy-cleave_45
+  - first:
+      213: -4156062272103780111
+    second: heavy-cleave_46
+  - first:
+      213: 5609633298440929780
+    second: heavy-cleave_47
+  - first:
+      213: 6426294714324825978
+    second: heavy-cleave_48
+  - first:
+      213: -6926968155529713282
+    second: heavy-cleave_49
+  - first:
+      213: -212999420235859892
+    second: heavy-cleave_50
+  - first:
+      213: 1792301016249590881
+    second: heavy-cleave_51
+  - first:
+      213: 6598453534759585867
+    second: heavy-cleave_52
+  - first:
+      213: -5226340844307200427
+    second: heavy-cleave_53
+  - first:
+      213: 5516530398234014764
+    second: heavy-cleave_54
+  - first:
+      213: 1716988318556696461
+    second: heavy-cleave_55
+  - first:
+      213: -5646413917508435543
+    second: heavy-cleave_56
+  - first:
+      213: 804011484238972625
+    second: heavy-cleave_57
+  - first:
+      213: 4133085791185983171
+    second: heavy-cleave_58
+  - first:
+      213: 1371293249162698536
+    second: heavy-cleave_59
+  - first:
+      213: 5270409285939869061
+    second: heavy-cleave_60
+  - first:
+      213: 4693290446861268981
+    second: heavy-cleave_61
+  - first:
+      213: -4465411043386660264
+    second: heavy-cleave_62
+  - first:
+      213: 1377597336041219597
+    second: heavy-cleave_63
+  - first:
+      213: -1166311031365311868
+    second: heavy-cleave_64
+  - first:
+      213: 7050405842303683336
+    second: heavy-cleave_65
+  - first:
+      213: -4016606331829732685
+    second: heavy-cleave_66
+  - first:
+      213: 5348866559138649282
+    second: heavy-cleave_67
+  - first:
+      213: -1409129780495065706
+    second: heavy-cleave_68
+  - first:
+      213: -7496080423953446786
+    second: heavy-cleave_69
+  - first:
+      213: -6132337617220479026
+    second: heavy-cleave_70
+  - first:
+      213: 4599124464223355914
+    second: heavy-cleave_71
+  - first:
+      213: -1811727887436517946
+    second: heavy-cleave_72
+  - first:
+      213: 6677315050732407395
+    second: heavy-cleave_73
+  - first:
+      213: 2302744765270506686
+    second: heavy-cleave_74
+  - first:
+      213: 7789808267720927477
+    second: heavy-cleave_75
+  - first:
+      213: -5255289839818628039
+    second: heavy-cleave_76
+  - first:
+      213: 7893176097390440496
+    second: heavy-cleave_77
+  - first:
+      213: 8354696521355196187
+    second: heavy-cleave_78
+  - first:
+      213: 1001984573769474294
+    second: heavy-cleave_79
+  - first:
+      213: -1890649256550884184
+    second: heavy-cleave_80
+  - first:
+      213: -959080389046731948
+    second: heavy-cleave_81
+  - first:
+      213: 8426550199269016605
+    second: heavy-cleave_82
+  - first:
+      213: -6889029926935736398
+    second: heavy-cleave_83
+  - first:
+      213: -5186424928539900021
+    second: heavy-cleave_84
+  - first:
+      213: 495842251645832823
+    second: heavy-cleave_85
+  - first:
+      213: -469278829737104539
+    second: heavy-cleave_86
+  - first:
+      213: -8350805139143308341
+    second: heavy-cleave_87
+  - first:
+      213: 1152359749646028057
+    second: heavy-cleave_88
+  - first:
+      213: -700989030907103962
+    second: heavy-cleave_89
+  - first:
+      213: 1502063285027326439
+    second: heavy-cleave_90
+  - first:
+      213: -6403078398624162067
+    second: heavy-cleave_91
+  - first:
+      213: 8800052698414989388
+    second: heavy-cleave_92
+  - first:
+      213: -8059756563958382642
+    second: heavy-cleave_93
+  - first:
+      213: 8681636831188494970
+    second: heavy-cleave_94
+  - first:
+      213: -8474009821383705912
+    second: heavy-cleave_95
+  - first:
+      213: -2478723386930032427
+    second: heavy-cleave_96
+  - first:
+      213: -4846692153967787307
+    second: heavy-cleave_97
+  - first:
+      213: -8640185993060580385
+    second: heavy-cleave_98
+  - first:
+      213: 294114864870694673
+    second: heavy-cleave_99
+  - first:
+      213: 4979963792365673651
+    second: heavy-cleave_100
+  - first:
+      213: -6737912236142835931
+    second: heavy-cleave_101
+  - first:
+      213: -5826255808870843446
+    second: heavy-cleave_102
+  - first:
+      213: 612579766466826808
+    second: heavy-cleave_103
+  - first:
+      213: 6865348017141140240
+    second: heavy-cleave_104
+  - first:
+      213: -8237856000707195339
+    second: heavy-cleave_105
+  - first:
+      213: 1839914762316585322
+    second: heavy-cleave_106
+  - first:
+      213: -3622045976319912971
+    second: heavy-cleave_107
+  - first:
+      213: 5680847813961477483
+    second: heavy-cleave_108
+  - first:
+      213: -8540451208794961532
+    second: heavy-cleave_109
+  - first:
+      213: -1691766783424941632
+    second: heavy-cleave_110
+  - first:
+      213: -8383632778252898011
+    second: heavy-cleave_111
+  - first:
+      213: 8964696643544255101
+    second: heavy-cleave_112
+  - first:
+      213: -4885665832818331230
+    second: heavy-cleave_113
+  - first:
+      213: 501865562719930175
+    second: heavy-cleave_114
+  - first:
+      213: -8523670678508130390
+    second: heavy-cleave_115
+  - first:
+      213: 8141770978534544120
+    second: heavy-cleave_116
+  - first:
+      213: 5882507729084088333
+    second: heavy-cleave_117
+  - first:
+      213: -4352045205930769957
+    second: heavy-cleave_118
+  - first:
+      213: 7630734704231503256
+    second: heavy-cleave_119
+  - first:
+      213: -5112263065437491289
+    second: heavy-cleave_120
+  - first:
+      213: -2997109264407938623
+    second: heavy-cleave_121
+  - first:
+      213: -889974589663229066
+    second: heavy-cleave_122
+  - first:
+      213: -7494859349125155790
+    second: heavy-cleave_123
+  - first:
+      213: -3967161607334674739
+    second: heavy-cleave_124
+  - first:
+      213: -5111072851425261366
+    second: heavy-cleave_125
+  - first:
+      213: 8768944424946458561
+    second: heavy-cleave_126
+  - first:
+      213: 6153662146944434285
+    second: heavy-cleave_127
+  - first:
+      213: 504978671926759843
+    second: heavy-cleave_128
+  - first:
+      213: 352935374092384143
+    second: heavy-cleave_129
+  - first:
+      213: 358058992870589601
+    second: heavy-cleave_130
+  - first:
+      213: -4519067631255938927
+    second: heavy-cleave_131
+  - first:
+      213: 1124652556202136888
+    second: heavy-cleave_132
+  - first:
+      213: 3796066467362111806
+    second: heavy-cleave_133
+  - first:
+      213: -1411335486002808422
+    second: heavy-cleave_134
+  - first:
+      213: 767644072570995745
+    second: heavy-cleave_135
+  - first:
+      213: 5242747626801036773
+    second: heavy-cleave_136
+  - first:
+      213: -4886137963356479040
+    second: heavy-cleave_137
+  - first:
+      213: -3639127464139651141
+    second: heavy-cleave_138
+  - first:
+      213: 7526262685108723316
+    second: heavy-cleave_139
+  - first:
+      213: 461309841816513347
+    second: heavy-cleave_140
+  - first:
+      213: 2833532741006603314
+    second: heavy-cleave_141
+  - first:
+      213: -1196375826354931341
+    second: heavy-cleave_142
+  - first:
+      213: 1445035086169902846
+    second: heavy-cleave_143
+  - first:
+      213: -6792811355203814962
+    second: heavy-cleave_144
+  - first:
+      213: -8419331720038190604
+    second: heavy-cleave_145
+  - first:
+      213: -9185313552355659949
+    second: heavy-cleave_146
+  - first:
+      213: 7009196040670416354
+    second: heavy-cleave_147
+  - first:
+      213: 289991813120636869
+    second: heavy-cleave_148
+  - first:
+      213: 7608232978558830911
+    second: heavy-cleave_149
+  - first:
+      213: -7411516947633751916
+    second: heavy-cleave_150
+  - first:
+      213: 3332520382707927183
+    second: heavy-cleave_151
+  - first:
+      213: -3362733388762036897
+    second: heavy-cleave_152
+  - first:
+      213: 2853677373924838707
+    second: heavy-cleave_153
+  - first:
+      213: 3920922898560549835
+    second: heavy-cleave_154
+  - first:
+      213: 4918031204885738462
+    second: heavy-cleave_155
+  - first:
+      213: 6893170824520060650
+    second: heavy-cleave_156
+  - first:
+      213: 2359971529614934430
+    second: heavy-cleave_157
+  - first:
+      213: -6003924247237136731
+    second: heavy-cleave_158
+  - first:
+      213: 2796166641123451642
+    second: heavy-cleave_159
+  - first:
+      213: 6181783682927653095
+    second: heavy-cleave_160
+  - first:
+      213: -5624596857412235122
+    second: heavy-cleave_161
+  - first:
+      213: -8568242620950396068
+    second: heavy-cleave_162
+  - first:
+      213: -1102425417856765076
+    second: heavy-cleave_163
+  - first:
+      213: 208569797739917007
+    second: heavy-cleave_164
+  - first:
+      213: 1120674648837617557
+    second: heavy-cleave_165
+  - first:
+      213: 2797001472666101280
+    second: heavy-cleave_166
+  - first:
+      213: -7590421921981903961
+    second: heavy-cleave_167
+  - first:
+      213: 7853356506279019457
+    second: heavy-cleave_168
+  - first:
+      213: 6602709697949364528
+    second: heavy-cleave_169
+  - first:
+      213: -7680685199540013350
+    second: heavy-cleave_170
+  - first:
+      213: 6270922058456581738
+    second: heavy-cleave_171
+  - first:
+      213: 270212427445273232
+    second: heavy-cleave_172
+  - first:
+      213: 276850016386477218
+    second: heavy-cleave_173
+  - first:
+      213: -3149796596525035926
+    second: heavy-cleave_174
+  - first:
+      213: -6377446299709889689
+    second: heavy-cleave_175
+  - first:
+      213: 8201471406230473395
+    second: heavy-cleave_176
+  - first:
+      213: -3070898795811719653
+    second: heavy-cleave_177
+  - first:
+      213: 5830305988262977164
+    second: heavy-cleave_178
+  - first:
+      213: -733737387322358745
+    second: heavy-cleave_179
+  - first:
+      213: -7285448626550034369
+    second: heavy-cleave_180
+  - first:
+      213: -6848308036048636480
+    second: heavy-cleave_181
+  - first:
+      213: -488394146537840641
+    second: heavy-cleave_182
+  - first:
+      213: 8404315181532190796
+    second: heavy-cleave_183
+  - first:
+      213: 8193115495554771447
+    second: heavy-cleave_184
+  - first:
+      213: 5742604416541672538
+    second: heavy-cleave_185
+  - first:
+      213: 4768014669076570709
+    second: heavy-cleave_186
+  - first:
+      213: -4439574443410375659
+    second: heavy-cleave_187
+  - first:
+      213: -2058746074612421667
+    second: heavy-cleave_188
+  - first:
+      213: -3731370928026088117
+    second: heavy-cleave_189
+  - first:
+      213: -3905835462198912003
+    second: heavy-cleave_190
+  - first:
+      213: -3231704649938723298
+    second: heavy-cleave_191
+  - first:
+      213: -4359091635932136476
+    second: heavy-cleave_192
+  - first:
+      213: 4862116982884434372
+    second: heavy-cleave_193
+  - first:
+      213: -7262879529170199561
+    second: heavy-cleave_194
+  - first:
+      213: 1555321617152750115
+    second: heavy-cleave_195
+  - first:
+      213: -6577134891280633692
+    second: heavy-cleave_196
+  - first:
+      213: -4394298353485159359
+    second: heavy-cleave_197
+  - first:
+      213: -531715775828098497
+    second: heavy-cleave_198
+  - first:
+      213: 1128683230055499917
+    second: heavy-cleave_199
+  - first:
+      213: 4515864017843942200
+    second: heavy-cleave_200
+  - first:
+      213: 491209946656233182
+    second: heavy-cleave_201
+  - first:
+      213: 8258896957319743825
+    second: heavy-cleave_202
+  - first:
+      213: -264751580965635843
+    second: heavy-cleave_203
+  - first:
+      213: -3861418220555734292
+    second: heavy-cleave_204
+  - first:
+      213: -5896378629798861740
+    second: heavy-cleave_205
+  - first:
+      213: -745218358753443256
+    second: heavy-cleave_206
+  - first:
+      213: 4699391636192689466
+    second: heavy-cleave_207
+  - first:
+      213: 2577119895679433587
+    second: heavy-cleave_208
+  - first:
+      213: -6682534035462451292
+    second: heavy-cleave_209
+  - first:
+      213: -4159892837194917038
+    second: heavy-cleave_210
+  - first:
+      213: 4307264117490327899
+    second: heavy-cleave_211
+  - first:
+      213: 6001354559274322463
+    second: heavy-cleave_212
+  - first:
+      213: 759087698817968445
+    second: heavy-cleave_213
+  - first:
+      213: -1608095219680427287
+    second: heavy-cleave_214
+  - first:
+      213: -6250150993679554371
+    second: heavy-cleave_215
+  - first:
+      213: -8534273973814134753
+    second: heavy-cleave_216
+  - first:
+      213: -975174852798457513
+    second: heavy-cleave_217
+  - first:
+      213: -1295448527902532376
+    second: heavy-cleave_218
+  - first:
+      213: -5061868190285437218
+    second: heavy-cleave_219
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heavy-cleave 0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ed02693a6c0e694fb9bba1c845d6a23
+      internalID: -1371078180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76922419011d5a4fb78da9b1c367884
+      internalID: -1143695359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 2
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 816b5aab539627b44a1f1467bcb0b948
+      internalID: 834313826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 3
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28efd8e60c9cbf74ca682233ca45a1cb
+      internalID: 434915210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 4
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaee84c9edf3e2e4784fb1ab102e79ad
+      internalID: -601845042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 5
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6bbd8b86cff6814bb0fbb7b6ff3013c
+      internalID: -1679902909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf2cb3d33ed5894f9b6b7f7b0d6966d
+      internalID: -1248794857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 7
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183d7c7d65a8a464ca78f6a0d0ec53f1
+      internalID: 2077455514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 8
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f2282a27de69f43a0c3baac1563188
+      internalID: -2016006610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 9
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fe448ec57767044a5115c0361e7454
+      internalID: 238609079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 10
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab2f6a622820abc4598c8073f7427508
+      internalID: 689293214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 11
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 928
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db53f50626e266b41b43ffcae527f458
+      internalID: 550567400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45fd7e33a71715144bfe7878b1ea93d4
+      internalID: 1404710769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 13
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b030afb09c89fb94cb8a3f7719ace9ef
+      internalID: -1524819557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 14
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eca2ca706c6468f42bad54c71102e21c
+      internalID: 2019566411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 15
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecc66643164dde4b9c3451755c504e4
+      internalID: -2046238780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 16
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1ff815ac9140b2439ddf900f4636c30
+      internalID: 1739409503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 17
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 812
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94f599c1c298024da12fadd82a0387b
+      internalID: 1020335162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99cd409e4de4e4247b0f905b68e8d05c
+      internalID: -1658081820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 19
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a2a3dd997acdfe4c9ad62501a05e318
+      internalID: 141362288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 20
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a126b9bfb306fd4c9f4f71a246bfe8a
+      internalID: -181862518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 21
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459a2fd2f68a5b5499ef10cdb627bb8f
+      internalID: -494726955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 22
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4344b3f02d0736c4397f5deb5654d68b
+      internalID: 116406124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 23
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 696
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b7d2011ea8a85e46b3c48145a7d445c
+      internalID: 197738881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1c29bb99c704e041be19b41ad307bfb
+      internalID: 1517406922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 25
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae45c18b79620124b8f8d763b117a45d
+      internalID: 735452329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 26
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dde39feaa7058e428adc1bfd37c3aa8
+      internalID: 1736366884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 27
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c9341ec56fce2f4491b7bfca3fb474f
+      internalID: 2049826060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 28
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb61c5eba84ddc842b90cc87f45593cb
+      internalID: -1062428120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 29
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 580
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c4bd2ec59db3f4ba5b1bffa08d9d64
+      internalID: -1419277353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 320323cbe0299e448a55788625377d3c
+      internalID: 532299819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 31
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f07fca19497257449200397afda613d
+      internalID: -1592992829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 32
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 714e4e9ec38953a4992a6972ead07566
+      internalID: 756497060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 33
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4159c14e5c7bb1409ab901b0fa18af0
+      internalID: 1089579109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 34
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bfbc5d1f9b4af140b69b9ab3d62aae8
+      internalID: 1196551607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 35
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 464
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c36f2d30d64b1e4c8c8ea888d97bb28
+      internalID: -668220283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 974f2be07c117024fbc76ba70592f393
+      internalID: 1151680849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 37
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed37f10b8e5f8040b7ce51423636bcf
+      internalID: -1726197369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 38
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e8cee7eb61219a45a1247c7b187469c
+      internalID: -616695052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 39
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 434e621c984185148bcfed460271828a
+      internalID: 1762276125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 40
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f228c54b315c996408ef91446f6618c7
+      internalID: 1815743238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 41
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 348
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7577809580f95ae47bc99b000a3e2cef
+      internalID: 500855120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1bc1e3f0725ab48a8f9af31c70c687
+      internalID: -1264265621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 43
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b13feb630b66744e8dfd7b019f2e63c
+      internalID: -1473240774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 44
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7cc29aab2b94b241a5607453aad45a0
+      internalID: -25933658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f24b385fcd48b42b91411edc758800
+      internalID: -1268667848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 46
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419a0af8cf8fa6a409fe8e8c1f6ec871
+      internalID: 411092377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 47
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 232
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ecf85e2078a87741ae4f022598717c5
+      internalID: -773032784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679a0579481fb1341b09f092f1159032
+      internalID: 1484205880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 49
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 787361c5c64f9d541b6b5fa1bb25ae56
+      internalID: 1570037769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 50
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602680fdb49dda640b914ebbe477a911
+      internalID: -1788225421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 51
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e0e70ab6a01ced499f27bca09abf681
+      internalID: -643566047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 52
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18e79df66b40ad478db45d2a57e74b1
+      internalID: 178052388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 53
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 116
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88e5d947b97c5cc4197e772d5a7091e3
+      internalID: -551441749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc155811993baf048aa052c8ac5dec04
+      internalID: -41761800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 55
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c85b85e51b3fd4890cbd9495014908
+      internalID: 758439763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 56
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e64d1cab6f3b1548a7df9ef7d8649bb
+      internalID: 1466976225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heavy-cleave 57
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 208
+        height: 116
+      alignment: 9
+      pivot: {x: 0.32692307, y: 0.1724138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7881507d00518cb43801404fb5e68d34
+      internalID: -516675401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 51b5caf15ea0c70449394928bccb1031
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      heavy-cleave 0: -1371078180
+      heavy-cleave 1: -1143695359
+      heavy-cleave 10: 689293214
+      heavy-cleave 11: 550567400
+      heavy-cleave 12: 1404710769
+      heavy-cleave 13: -1524819557
+      heavy-cleave 14: 2019566411
+      heavy-cleave 15: -2046238780
+      heavy-cleave 16: 1739409503
+      heavy-cleave 17: 1020335162
+      heavy-cleave 18: -1658081820
+      heavy-cleave 19: 141362288
+      heavy-cleave 2: 834313826
+      heavy-cleave 20: -181862518
+      heavy-cleave 21: -494726955
+      heavy-cleave 22: 116406124
+      heavy-cleave 23: 197738881
+      heavy-cleave 24: 1517406922
+      heavy-cleave 25: 735452329
+      heavy-cleave 26: 1736366884
+      heavy-cleave 27: 2049826060
+      heavy-cleave 28: -1062428120
+      heavy-cleave 29: -1419277353
+      heavy-cleave 3: 434915210
+      heavy-cleave 30: 532299819
+      heavy-cleave 31: -1592992829
+      heavy-cleave 32: 756497060
+      heavy-cleave 33: 1089579109
+      heavy-cleave 34: 1196551607
+      heavy-cleave 35: -668220283
+      heavy-cleave 36: 1151680849
+      heavy-cleave 37: -1726197369
+      heavy-cleave 38: -616695052
+      heavy-cleave 39: 1762276125
+      heavy-cleave 4: -601845042
+      heavy-cleave 40: 1815743238
+      heavy-cleave 41: 500855120
+      heavy-cleave 42: -1264265621
+      heavy-cleave 43: -1473240774
+      heavy-cleave 44: -25933658
+      heavy-cleave 45: -1268667848
+      heavy-cleave 46: 411092377
+      heavy-cleave 47: -773032784
+      heavy-cleave 48: 1484205880
+      heavy-cleave 49: 1570037769
+      heavy-cleave 5: -1679902909
+      heavy-cleave 50: -1788225421
+      heavy-cleave 51: -643566047
+      heavy-cleave 52: 178052388
+      heavy-cleave 53: -551441749
+      heavy-cleave 54: -41761800
+      heavy-cleave 55: 758439763
+      heavy-cleave 56: 1466976225
+      heavy-cleave 57: -516675401
+      heavy-cleave 6: -1248794857
+      heavy-cleave 7: 2077455514
+      heavy-cleave 8: -2016006610
+      heavy-cleave 9: 238609079
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

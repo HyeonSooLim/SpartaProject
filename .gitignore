@@ -112,3 +112,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# pixelfx pinned tool artifacts & caches (pinned source + PINNED_VERSION.txt remain tracked)
+/Tools/pixelfx/.git/
+/Tools/pixelfx/node_modules/
+/Tools/pixelfx/records/
+/Tools/pixelfx/sheets/

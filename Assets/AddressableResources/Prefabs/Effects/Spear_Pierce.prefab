@@ -25,13 +25,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3215340489833994043}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.25, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.3, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4855709553507445481}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!212 &4097836169959128550
 SpriteRenderer:
   serializedVersion: 2
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 462f57fff7bc435aaab3327950682cf4, type: 3}
-  m_Color: {r: 0.6, g: 0.9, b: 1, a: 0.9}
+  m_Sprite: {fileID: -195308508, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4855709553507445481}
   - component: {fileID: 2063465310794137642}
+  - component: {fileID: 9201577566731547014}
   m_Layer: 0
   m_Name: Spear_Pierce
   m_TagString: Untagged
@@ -138,3 +139,70 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Combat.AttackEffectActor
   defaultLifetime: 0.3
   projectileSpeed: 14
+  spriteSheetPlayer: {fileID: 9201577566731547014}
+--- !u!114 &9201577566731547014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6651729326803700272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bc3918a58d0504e846d65b7dd19416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SpartaGame.Combat::SpartaGame.Combat.SpriteSheetEffectPlayer
+  spriteRenderer: {fileID: 4097836169959128550}
+  frames:
+  - {fileID: -195308508, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -300304792, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -1659872788, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 347308092, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 774490259, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -1889787249, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -192873136, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 1362210088, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -1997405056, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 2048291862, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -1687365681, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 299396157, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -470326279, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -554711337, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 385299707, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 1559911093, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 827522955, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -965542969, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -869225434, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -156001593, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 1057590273, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: 1863965939, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -1922263120, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  - {fileID: -875571608, guid: 75230b5fd9db57d488df2083992e5c3d, type: 3}
+  frameDurations:
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  loop: 0
+  defaultFps: 30
+  playbackSpeed: 2

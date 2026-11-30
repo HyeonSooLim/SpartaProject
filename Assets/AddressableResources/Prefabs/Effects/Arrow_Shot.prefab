@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 5439811085360846628}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.45, y: 0.15, z: 1}
+  m_LocalPosition: {x: 1.13, y: -0.25, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5043107984974541453}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 462f57fff7bc435aaab3327950682cf4, type: 3}
-  m_Color: {r: 0.65, g: 1, b: 0.7, a: 0.95}
+  m_Sprite: {fileID: -1078260274, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5043107984974541453}
   - component: {fileID: 5615418410568322694}
+  - component: {fileID: 7573144039778054836}
   m_Layer: 0
   m_Name: Arrow_Shot
   m_TagString: Untagged
@@ -138,3 +139,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Combat.AttackEffectActor
   defaultLifetime: 0.3
   projectileSpeed: 14
+  spriteSheetPlayer: {fileID: 7573144039778054836}
+--- !u!114 &7573144039778054836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8706497790447218761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bc3918a58d0504e846d65b7dd19416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SpartaGame.Combat::SpartaGame.Combat.SpriteSheetEffectPlayer
+  spriteRenderer: {fileID: 5060557503484873384}
+  frames:
+  - {fileID: -1078260274, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 697519702, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 1604320912, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -258423012, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 1898810842, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -314759457, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 1875002646, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 622344065, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -407181472, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 176943267, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 68647427, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -1750703258, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 20121512, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -604172101, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 755141918, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -2074957796, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: -660942815, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  - {fileID: 1372750443, guid: 9473c329dca85d34d96a9aa13b89f409, type: 3}
+  frameDurations:
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  loop: 1
+  defaultFps: 30
+  playbackSpeed: 1
+  startFrame: 0
+  endFrame: -1
+  fadeOutFrames: 2

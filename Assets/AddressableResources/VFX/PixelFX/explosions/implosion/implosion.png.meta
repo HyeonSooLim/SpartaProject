@@ -1,0 +1,1957 @@
+fileFormatVersion: 2
+guid: 988a7a30396e0f540aa679e3e2cceb99
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6762956069295447057
+    second: implosion_0
+  - first:
+      213: 2196580182903738244
+    second: implosion_1
+  - first:
+      213: -2477062250050618916
+    second: implosion_2
+  - first:
+      213: 4983802119523101586
+    second: implosion_3
+  - first:
+      213: -8432564419493906569
+    second: implosion_4
+  - first:
+      213: 8528499884790655839
+    second: implosion_5
+  - first:
+      213: 2409009999718560547
+    second: implosion_6
+  - first:
+      213: 9200407390169720242
+    second: implosion_7
+  - first:
+      213: -423424532632759652
+    second: implosion_8
+  - first:
+      213: 3990998372132131790
+    second: implosion_9
+  - first:
+      213: -4256981467441151158
+    second: implosion_10
+  - first:
+      213: -3609313044969946697
+    second: implosion_11
+  - first:
+      213: 8969081441574040444
+    second: implosion_12
+  - first:
+      213: 5520320284283452897
+    second: implosion_13
+  - first:
+      213: -4741967948720976929
+    second: implosion_14
+  - first:
+      213: 5278359738823826409
+    second: implosion_15
+  - first:
+      213: 9215729371959515446
+    second: implosion_16
+  - first:
+      213: 6312270845104407544
+    second: implosion_17
+  - first:
+      213: -3890183108868056630
+    second: implosion_18
+  - first:
+      213: -5961699218264730485
+    second: implosion_19
+  - first:
+      213: 7533515976094090519
+    second: implosion_20
+  - first:
+      213: 4594288114584216604
+    second: implosion_21
+  - first:
+      213: -2358980781438908937
+    second: implosion_22
+  - first:
+      213: -9052375181847739439
+    second: implosion_23
+  - first:
+      213: -1570409713689756647
+    second: implosion_24
+  - first:
+      213: 6496305198920825027
+    second: implosion_25
+  - first:
+      213: 6781439039131558223
+    second: implosion_26
+  - first:
+      213: -3152675694599048286
+    second: implosion_27
+  - first:
+      213: 1135369139658161961
+    second: implosion_28
+  - first:
+      213: -5678766550027765820
+    second: implosion_29
+  - first:
+      213: 4426644308947986965
+    second: implosion_30
+  - first:
+      213: 5468859383708085330
+    second: implosion_31
+  - first:
+      213: -6630904551503735847
+    second: implosion_32
+  - first:
+      213: -5548146106996643566
+    second: implosion_33
+  - first:
+      213: -4325902290216925037
+    second: implosion_34
+  - first:
+      213: -2874667087559233453
+    second: implosion_35
+  - first:
+      213: 2021289927124839712
+    second: implosion_36
+  - first:
+      213: 6340368330279955900
+    second: implosion_37
+  - first:
+      213: 4825414980502937816
+    second: implosion_38
+  - first:
+      213: -1253257009267445524
+    second: implosion_39
+  - first:
+      213: -4983714312043529718
+    second: implosion_40
+  - first:
+      213: -8293809586525909079
+    second: implosion_41
+  - first:
+      213: 8287829421958399095
+    second: implosion_42
+  - first:
+      213: 9206340712015378389
+    second: implosion_43
+  - first:
+      213: 5250231794803718007
+    second: implosion_44
+  - first:
+      213: 5139462434936333592
+    second: implosion_45
+  - first:
+      213: -6305020358890635230
+    second: implosion_46
+  - first:
+      213: -2702321971289907787
+    second: implosion_47
+  - first:
+      213: -7102902849102946897
+    second: implosion_48
+  - first:
+      213: -1473405687343840517
+    second: implosion_49
+  - first:
+      213: -5867792055007654284
+    second: implosion_50
+  - first:
+      213: -5657937222619362992
+    second: implosion_51
+  - first:
+      213: -3990550974341803575
+    second: implosion_52
+  - first:
+      213: -7934464530070896692
+    second: implosion_53
+  - first:
+      213: 8601143591961675247
+    second: implosion_54
+  - first:
+      213: 7140937860991517008
+    second: implosion_55
+  - first:
+      213: 6668436865204941686
+    second: implosion_56
+  - first:
+      213: 4554926858424771504
+    second: implosion_57
+  - first:
+      213: 7553373468240626892
+    second: implosion_58
+  - first:
+      213: 3925199836094333902
+    second: implosion_59
+  - first:
+      213: -315087705263830991
+    second: implosion_60
+  - first:
+      213: -8666150617937020857
+    second: implosion_61
+  - first:
+      213: 1451578765324839703
+    second: implosion_62
+  - first:
+      213: -3777640266725789042
+    second: implosion_63
+  - first:
+      213: 4747987727164029892
+    second: implosion_64
+  - first:
+      213: 809593401653627962
+    second: implosion_65
+  - first:
+      213: 5372520436515757171
+    second: implosion_66
+  - first:
+      213: 9003660092850730794
+    second: implosion_67
+  - first:
+      213: -5997635321805552628
+    second: implosion_68
+  - first:
+      213: 5007972454540771221
+    second: implosion_69
+  - first:
+      213: 7899175945151383628
+    second: implosion_70
+  - first:
+      213: -595284976529605083
+    second: implosion_71
+  - first:
+      213: -242618764457068455
+    second: implosion_72
+  - first:
+      213: -2678282540725737929
+    second: implosion_73
+  - first:
+      213: -7767714320111753230
+    second: implosion_74
+  - first:
+      213: -8634648685543126923
+    second: implosion_75
+  - first:
+      213: -6758121801234475125
+    second: implosion_76
+  - first:
+      213: 7039486341213351337
+    second: implosion_77
+  - first:
+      213: -3472211304706489586
+    second: implosion_78
+  - first:
+      213: 3086914721481026256
+    second: implosion_79
+  - first:
+      213: 2090259494080112262
+    second: implosion_80
+  - first:
+      213: -7329956840095147521
+    second: implosion_81
+  - first:
+      213: 855751733390134336
+    second: implosion_82
+  - first:
+      213: 707355851233517744
+    second: implosion_83
+  - first:
+      213: 2056681113003620620
+    second: implosion_84
+  - first:
+      213: 7655119634755280759
+    second: implosion_85
+  - first:
+      213: -7477577320618570161
+    second: implosion_86
+  - first:
+      213: 3262914302174496953
+    second: implosion_87
+  - first:
+      213: 4032852421261961730
+    second: implosion_88
+  - first:
+      213: -8383681226024387814
+    second: implosion_89
+  - first:
+      213: -164913558716460669
+    second: implosion_90
+  - first:
+      213: -8810325778446116870
+    second: implosion_91
+  - first:
+      213: -7164221977634125647
+    second: implosion_92
+  - first:
+      213: -216652302116676847
+    second: implosion_93
+  - first:
+      213: 5546335106653469669
+    second: implosion_94
+  - first:
+      213: 2350245076764994472
+    second: implosion_95
+  - first:
+      213: -7213772189843580296
+    second: implosion_96
+  - first:
+      213: 2543898851073310530
+    second: implosion_97
+  - first:
+      213: -4154256445465217980
+    second: implosion_98
+  - first:
+      213: -78952182325258516
+    second: implosion_99
+  - first:
+      213: -2523426722668627773
+    second: implosion_100
+  - first:
+      213: 5394305405594471624
+    second: implosion_101
+  - first:
+      213: 3928729174164909198
+    second: implosion_102
+  - first:
+      213: -6862170336489021243
+    second: implosion_103
+  - first:
+      213: -3858179311499779616
+    second: implosion_104
+  - first:
+      213: 8008387576345309340
+    second: implosion_105
+  - first:
+      213: 5648108059763399081
+    second: implosion_106
+  - first:
+      213: 38596825087931213
+    second: implosion_107
+  - first:
+      213: -2424025156919888028
+    second: implosion_108
+  - first:
+      213: -2254575066085032920
+    second: implosion_109
+  - first:
+      213: -7280896481379704911
+    second: implosion_110
+  - first:
+      213: 5139446125023877830
+    second: implosion_111
+  - first:
+      213: 4976230579444167119
+    second: implosion_112
+  - first:
+      213: 4963475156417636530
+    second: implosion_113
+  - first:
+      213: 7328918810553128743
+    second: implosion_114
+  - first:
+      213: 8381007649379121045
+    second: implosion_115
+  - first:
+      213: 1649904541116297677
+    second: implosion_116
+  - first:
+      213: -2030852746344839071
+    second: implosion_117
+  - first:
+      213: 3470802403924933286
+    second: implosion_118
+  - first:
+      213: 1183669192967690008
+    second: implosion_119
+  - first:
+      213: 6047450178312669591
+    second: implosion_120
+  - first:
+      213: 3359791327540340390
+    second: implosion_121
+  - first:
+      213: -7191962396080768338
+    second: implosion_122
+  - first:
+      213: 8574516818834028048
+    second: implosion_123
+  - first:
+      213: 4547368640918777718
+    second: implosion_124
+  - first:
+      213: 3915592177029348406
+    second: implosion_125
+  - first:
+      213: -5514282404443536864
+    second: implosion_126
+  - first:
+      213: 1556948674203894152
+    second: implosion_127
+  - first:
+      213: -9055975800064659867
+    second: implosion_128
+  - first:
+      213: -1341011812762447949
+    second: implosion_129
+  - first:
+      213: -8031130459470737919
+    second: implosion_130
+  - first:
+      213: -3114950803405874160
+    second: implosion_131
+  - first:
+      213: 7652809364021389880
+    second: implosion_132
+  - first:
+      213: -8794196085753091009
+    second: implosion_133
+  - first:
+      213: 1731132894350874780
+    second: implosion_134
+  - first:
+      213: 9030647612882495977
+    second: implosion_135
+  - first:
+      213: 6897719036787090539
+    second: implosion_136
+  - first:
+      213: 101332346943432953
+    second: implosion_137
+  - first:
+      213: -4874948790425257048
+    second: implosion_138
+  - first:
+      213: -8449885736731837367
+    second: implosion_139
+  - first:
+      213: 5499384016835572340
+    second: implosion_140
+  - first:
+      213: 424380028921751451
+    second: implosion_141
+  - first:
+      213: 7369138689493230500
+    second: implosion_142
+  - first:
+      213: 8055778303960868073
+    second: implosion_143
+  - first:
+      213: 2869036769151123042
+    second: implosion_144
+  - first:
+      213: -5456322209401970680
+    second: implosion_145
+  - first:
+      213: -2317961135295816673
+    second: implosion_146
+  - first:
+      213: -1142134482276859810
+    second: implosion_147
+  - first:
+      213: 8669882048695070706
+    second: implosion_148
+  - first:
+      213: 1177955399928747275
+    second: implosion_149
+  - first:
+      213: -5119716059689849714
+    second: implosion_150
+  - first:
+      213: 4937805063975636550
+    second: implosion_151
+  - first:
+      213: -4453270513037349514
+    second: implosion_152
+  - first:
+      213: -3662451064022719143
+    second: implosion_153
+  - first:
+      213: 330531030873564889
+    second: implosion_154
+  - first:
+      213: -131992936444829617
+    second: implosion_155
+  - first:
+      213: -4644879801739456129
+    second: implosion_156
+  - first:
+      213: -8775640318763105747
+    second: implosion_157
+  - first:
+      213: -4556946417007364086
+    second: implosion_158
+  - first:
+      213: -326846154978742778
+    second: implosion_159
+  - first:
+      213: 458020209264513970
+    second: implosion_160
+  - first:
+      213: -8789312438254926424
+    second: implosion_161
+  - first:
+      213: 6701778315039907618
+    second: implosion_162
+  - first:
+      213: 1301497503719810387
+    second: implosion_163
+  - first:
+      213: 6986021492791039462
+    second: implosion_164
+  - first:
+      213: -4124751410851530993
+    second: implosion_165
+  - first:
+      213: 80219314008166795
+    second: implosion_166
+  - first:
+      213: -2735259799836089769
+    second: implosion_167
+  - first:
+      213: -5322661473263167190
+    second: implosion_168
+  - first:
+      213: -2401919085161661971
+    second: implosion_169
+  - first:
+      213: -3828167961027477460
+    second: implosion_170
+  - first:
+      213: 2986445583338483019
+    second: implosion_171
+  - first:
+      213: -1503852080016666011
+    second: implosion_172
+  - first:
+      213: -9124838429083067400
+    second: implosion_173
+  - first:
+      213: -813013662697785733
+    second: implosion_174
+  - first:
+      213: -677007523669180379
+    second: implosion_175
+  - first:
+      213: -2250641623710077313
+    second: implosion_176
+  - first:
+      213: -3042231540712693485
+    second: implosion_177
+  - first:
+      213: 5719411844030670252
+    second: implosion_178
+  - first:
+      213: 6587097951149827173
+    second: implosion_179
+  - first:
+      213: -6519034312334662520
+    second: implosion_180
+  - first:
+      213: 5345886738096955033
+    second: implosion_181
+  - first:
+      213: 9192868933468449191
+    second: implosion_182
+  - first:
+      213: 6021991521467904166
+    second: implosion_183
+  - first:
+      213: -5894829721971956554
+    second: implosion_184
+  - first:
+      213: 5452949334956231774
+    second: implosion_185
+  - first:
+      213: 573031973242082987
+    second: implosion_186
+  - first:
+      213: 7131285996823592407
+    second: implosion_187
+  - first:
+      213: -1833159144381877300
+    second: implosion_188
+  - first:
+      213: 6797387235717556193
+    second: implosion_189
+  - first:
+      213: -4434041758081047773
+    second: implosion_190
+  - first:
+      213: 6956059128257803960
+    second: implosion_191
+  - first:
+      213: 7662801674674587219
+    second: implosion_192
+  - first:
+      213: -8794725478515096909
+    second: implosion_193
+  - first:
+      213: 8394086727307724146
+    second: implosion_194
+  - first:
+      213: -9181290405976218305
+    second: implosion_195
+  - first:
+      213: 6696073755965046020
+    second: implosion_196
+  - first:
+      213: -7115222548671498794
+    second: implosion_197
+  - first:
+      213: 2956362229887078702
+    second: implosion_198
+  - first:
+      213: -4042203760408786984
+    second: implosion_199
+  - first:
+      213: 3391423466611956356
+    second: implosion_200
+  - first:
+      213: 9052047419298662792
+    second: implosion_201
+  - first:
+      213: -7240724345574041404
+    second: implosion_202
+  - first:
+      213: -8275665710897079970
+    second: implosion_203
+  - first:
+      213: -2735477223928501054
+    second: implosion_204
+  - first:
+      213: 1087006052636335396
+    second: implosion_205
+  - first:
+      213: -1675932738200151917
+    second: implosion_206
+  - first:
+      213: 2113421681161759384
+    second: implosion_207
+  - first:
+      213: 6609675617831717453
+    second: implosion_208
+  - first:
+      213: 6517837495599241025
+    second: implosion_209
+  - first:
+      213: 1148694246336222592
+    second: implosion_210
+  - first:
+      213: -6223974694123668018
+    second: implosion_211
+  - first:
+      213: 1516254907366033659
+    second: implosion_212
+  - first:
+      213: -8248283556644339391
+    second: implosion_213
+  - first:
+      213: 8529429115043402001
+    second: implosion_214
+  - first:
+      213: 5225996242124622921
+    second: implosion_215
+  - first:
+      213: 1090508597218588335
+    second: implosion_216
+  - first:
+      213: 6819844163672140136
+    second: implosion_217
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: implosion 0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e03c0de3f16d09b449deb1e03e22b9ee
+      internalID: -369628178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0072888da9b21f24aa88ad68a113bd6e
+      internalID: 1874430210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 2
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0cc58138530a5e41b3f089724b92540
+      internalID: -592202288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 3
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924d72d529cd7fe4b85e6e4e24793923
+      internalID: 1986446162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 4
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f40bedcf20e3540a5f794509901e8d
+      internalID: -1245237688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 5
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91013455a3a05a2488e14be3e64c7773
+      internalID: 742358609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 6
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1288
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52bebc2655c6a004ba68b29958f4e0ed
+      internalID: 1786035910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4ed49c7229c4d84babe9fdee469f790
+      internalID: 498424832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 8
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 258c0db0433de7d45ad5119645c5f8cc
+      internalID: 1778181395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 9
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdeaaf7292f3dbc40824f29bede014b6
+      internalID: 346330899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 10
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a03fa58bab10964c9c5d392f9ee3092
+      internalID: 1086112102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 11
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 549ba4456bc69604291ea772846cf684
+      internalID: -883925427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 12
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c17ed19c7f437245baf721fbac2a9e2
+      internalID: 841595794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1104
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d392742fbc86af4cbe6b72aa53b2e5b
+      internalID: 820588797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f96dd3c49a114f84da8715d102481ca6
+      internalID: 386877811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 15
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91621be8282ec654a9776309e396fcae
+      internalID: 716394035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 16
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76624024108bbc64d9a438eb7f29e19e
+      internalID: -1998470316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 17
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18cc7ce21472fb8479335665bbb165fb
+      internalID: -1350808332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 18
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ea039cae781e5c40b54defcf2ad1e8d
+      internalID: 636219281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 19
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb84c55878e8ca34580fb409568b83f2
+      internalID: -247688211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 20
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 920
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6c553f4133ba347bd3d41d41e47bfa
+      internalID: 1735191956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66900823c8f97b9438f15a1f185ccf55
+      internalID: 108118884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 22
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c996ed722efa04593e9b50f87b6c46
+      internalID: 1820958300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 23
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 746051ce44fda6a41b0ec86be5204ad8
+      internalID: 263655972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 24
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f073aa146a4d001468e9a33295292441
+      internalID: 562833314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 25
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb12011251431c4f854c22092fafb7c
+      internalID: 1378381721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 26
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72c31a652193134b9edbba2f4b94296
+      internalID: 1289544195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 27
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 736
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b7c550ada819b8429ceeaa3667d5323
+      internalID: 2101546825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae973ef7b4458549a16846f684ce0d3
+      internalID: -1703321112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 29
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a515af0704e58b468b786f4346b94ee
+      internalID: -471455169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 30
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 439bd6bd524bcbd4d928868ea83a79f7
+      internalID: -36935206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 31
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9af3d1094707b384a9887989eb28edf2
+      internalID: 506225845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 32
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cfe473ffda3b5f438ee373db8710bca
+      internalID: -285934464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 33
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01b1755bc0c7c7d4fbf4d2abe5358b89
+      internalID: -1299496535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 34
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 552
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e306cb74aac7a241b49e293710c6d52
+      internalID: 886511267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19c18c36a7351b44496b1dde8b3c3fac
+      internalID: -1479036773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 36
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74d28ead582ab5740b6941488f82c72a
+      internalID: -262847802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 37
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d642f05fcfaacaa45a4a272f97986cb3
+      internalID: -151825091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 38
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea418b3be88a7f4aadcaaf7309ff7fb
+      internalID: -1394359340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 39
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d823d308754af4597dc9a32e8e5ac2
+      internalID: 120058831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 40
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5964b325545d6854aa4e62d598d0b487
+      internalID: -520949089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 41
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 368
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b61612d402c3a43a47edd9aa3af99f
+      internalID: -1589828473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a7025324814f70468391c455c20a4f7
+      internalID: 1116730843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 43
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cfdb6f0cd78ffa4383378c1c07f83fa
+      internalID: -571381166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 44
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3472dc86e94241a4e96dc11b8669e39c
+      internalID: -1252853737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7357ec0f909cb141b66caa7cb42a221
+      internalID: -1199527388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 46
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f68a5dce591c8c348b126402779becdf
+      internalID: 1309427897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 47
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c8b9d1389d4c0439bc634a6b5c4959
+      internalID: -1513753423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 48
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 184
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f2ba66082ed1642b2b49570bfe0d1e
+      internalID: 1271312527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14ef35e675229764da2843d0ef0eea96
+      internalID: 597886989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: implosion 50
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dadb96598362fc4b9c1d726eacb82e0
+      internalID: -1369756119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 769465e46a5d081489a6123590ef617f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      implosion 0: -369628178
+      implosion 1: 1874430210
+      implosion 10: 1086112102
+      implosion 11: -883925427
+      implosion 12: 841595794
+      implosion 13: 820588797
+      implosion 14: 386877811
+      implosion 15: 716394035
+      implosion 16: -1998470316
+      implosion 17: -1350808332
+      implosion 18: 636219281
+      implosion 19: -247688211
+      implosion 2: -592202288
+      implosion 20: 1735191956
+      implosion 21: 108118884
+      implosion 22: 1820958300
+      implosion 23: 263655972
+      implosion 24: 562833314
+      implosion 25: 1378381721
+      implosion 26: 1289544195
+      implosion 27: 2101546825
+      implosion 28: -1703321112
+      implosion 29: -471455169
+      implosion 3: 1986446162
+      implosion 30: -36935206
+      implosion 31: 506225845
+      implosion 32: -285934464
+      implosion 33: -1299496535
+      implosion 34: 886511267
+      implosion 35: -1479036773
+      implosion 36: -262847802
+      implosion 37: -151825091
+      implosion 38: -1394359340
+      implosion 39: 120058831
+      implosion 4: -1245237688
+      implosion 40: -520949089
+      implosion 41: -1589828473
+      implosion 42: 1116730843
+      implosion 43: -571381166
+      implosion 44: -1252853737
+      implosion 45: -1199527388
+      implosion 46: 1309427897
+      implosion 47: -1513753423
+      implosion 48: 1271312527
+      implosion 49: 597886989
+      implosion 5: 742358609
+      implosion 50: -1369756119
+      implosion 6: 1786035910
+      implosion 7: 498424832
+      implosion 8: 1778181395
+      implosion 9: 346330899
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

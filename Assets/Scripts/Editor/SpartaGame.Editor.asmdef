@@ -4,7 +4,9 @@
     "references": [
         "UnityEngine.UI",
         "SpartaGame.Core",
-        "SpartaGame.UI"
+        "SpartaGame.Combat",
+        "SpartaGame.UI",
+        "Unity.2D.Sprite.Editor"
     ],
     "includePlatforms": [
         "Editor"

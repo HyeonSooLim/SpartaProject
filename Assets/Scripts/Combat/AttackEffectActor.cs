@@ -13,6 +13,7 @@ namespace SpartaGame.Combat
     {
         [SerializeField] private float defaultLifetime = 0.3f;
         [SerializeField] private float projectileSpeed = 14f;
+        [SerializeField] private SpriteSheetEffectPlayer spriteSheetPlayer;
 
         private Vector3 _targetPosition;
         private bool _isProjectile;
@@ -20,6 +21,12 @@ namespace SpartaGame.Combat
         private float _elapsed;
         private float _lifetime;
         private Action<AttackEffectActor> _onComplete;
+
+        private void Awake()
+        {
+            if (spriteSheetPlayer == null)
+                spriteSheetPlayer = GetComponent<SpriteSheetEffectPlayer>();
+        }
 
         public void OnRent()
         {
@@ -38,12 +45,16 @@ namespace SpartaGame.Combat
             transform.localScale = Vector3.one;
         }
 
+        /// <summary>
+        /// 이펙트 좌표·스케일·런타임 재생 속도 배율을 설정하고 시트 애니메이션 재생을 시작함.
+        /// </summary>
         public void Play(
             Vector3 startPosition,
             Vector3 targetPosition,
             bool isProjectile,
             float scale = 1f,
-            Action<AttackEffectActor> onComplete = null)
+            Action<AttackEffectActor> onComplete = null,
+            float speedMultiplier = 1f)
         {
             transform.position = isProjectile ? startPosition : targetPosition;
             transform.rotation = Quaternion.identity;
@@ -51,7 +62,17 @@ namespace SpartaGame.Combat
             _targetPosition = targetPosition;
             _isProjectile = isProjectile;
             _elapsed = 0f;
-            _lifetime = defaultLifetime;
+            if (spriteSheetPlayer == null)
+                spriteSheetPlayer = GetComponent<SpriteSheetEffectPlayer>();
+            if (spriteSheetPlayer != null && spriteSheetPlayer.FrameCount > 0)
+            {
+                spriteSheetPlayer.ResetAnimation(speedMultiplier);
+                _lifetime = Mathf.Max(defaultLifetime, spriteSheetPlayer.TotalDuration);
+            }
+            else
+            {
+                _lifetime = defaultLifetime;
+            }
             _onComplete = onComplete;
             _isPlaying = true;
 
@@ -71,6 +92,17 @@ namespace SpartaGame.Combat
             if (!_isPlaying) return;
 
             _elapsed += deltaTime;
+
+            if (spriteSheetPlayer != null && spriteSheetPlayer.FrameCount > 0)
+            {
+                bool animDone = spriteSheetPlayer.Step(deltaTime);
+                if (animDone && !_isProjectile)
+                {
+                    Complete();
+                    return;
+                }
+            }
+
             if (_isProjectile)
             {
                 transform.position = Vector3.MoveTowards(transform.position, _targetPosition, projectileSpeed * deltaTime);
