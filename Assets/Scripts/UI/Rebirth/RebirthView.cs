@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,19 +27,19 @@ namespace SpartaGame.UI
 
         [Header("Main Modal")]
         [SerializeField] private GameObject modalRoot;
-        [SerializeField] private Text rebirthPointText;
-        [SerializeField] private Text infoText;
+        [SerializeField] private TMP_Text rebirthPointText;
+        [SerializeField] private TMP_Text infoText;
         [SerializeField] private Button openConfirmRebirthButton;
-        [SerializeField] private Text openConfirmRebirthLabel;
+        [SerializeField] private TMP_Text openConfirmRebirthLabel;
         [SerializeField] private RecycledScrollView passiveScrollView;
         [SerializeField] private Button unlockPassiveButton;
-        [SerializeField] private Text unlockPassiveCostText;
+        [SerializeField] private TMP_Text unlockPassiveCostText;
         [SerializeField] private Button companionUpgradeButton;
         [SerializeField] private Button closeButton;
 
         [Header("Confirm Sub-Popup")]
         [SerializeField] private GameObject confirmModalRoot;
-        [SerializeField] private Text confirmSummaryText;
+        [SerializeField] private TMP_Text confirmSummaryText;
         [SerializeField] private Button confirmExecuteButton;
         [SerializeField] private Button confirmCancelButton;
 

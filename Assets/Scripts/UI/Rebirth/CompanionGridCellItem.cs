@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,8 +12,8 @@ namespace SpartaGame.UI
     {
         [SerializeField] private Button button;
         [SerializeField] private Image background;
-        [SerializeField] private Text nameText;
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text levelText;
 
         private static readonly Color s_ColorUnlocked = new(0.24f, 0.45f, 0.78f, 1f);
         private static readonly Color s_ColorLocked = new(0.16f, 0.18f, 0.24f, 1f);

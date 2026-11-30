@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,11 +10,11 @@ namespace SpartaGame.UI
     /// </summary>
     public sealed class CompanionPassiveRowItem : MonoBehaviour
     {
-        [SerializeField] private Text typeTitleText;
-        [SerializeField] private Text descriptionText;
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text typeTitleText;
+        [SerializeField] private TMP_Text descriptionText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private Button actionButton;
-        [SerializeField] private Text actionButtonText;
+        [SerializeField] private TMP_Text actionButtonText;
 
         private int _boundIndex;
         private Action<int> _onActionClicked;

@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,20 +11,20 @@ namespace SpartaGame.UI
     public sealed class HUDView : MonoBehaviour
     {
         [Header("Top Left")]
-        [SerializeField] private Text gemText;
+        [SerializeField] private TMP_Text gemText;
         [SerializeField] private Button formationButton;
 
         [Header("Top Center")]
-        [SerializeField] private Text goldText;
-        [SerializeField] private Text goldMultiplierText;
+        [SerializeField] private TMP_Text goldText;
+        [SerializeField] private TMP_Text goldMultiplierText;
 
         [Header("Top Right (Minimap & Stage)")]
-        [SerializeField] private Text stageText;
-        [SerializeField] private Text monsterProgressText;
+        [SerializeField] private TMP_Text stageText;
+        [SerializeField] private TMP_Text monsterProgressText;
 
         [Header("Bottom Navigation")]
         [SerializeField] private Button rebirthButton;
-        [SerializeField] private Text rebirthButtonText;
+        [SerializeField] private TMP_Text rebirthButtonText;
 
         public event Action OnFormationButtonClicked;
         public event Action OnRebirthButtonClicked;

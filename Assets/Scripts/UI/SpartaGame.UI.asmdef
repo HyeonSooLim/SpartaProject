@@ -3,9 +3,11 @@
     "rootNamespace": "SpartaGame.UI",
     "references": [
         "UnityEngine.UI",
+        "Unity.TextMeshPro",
         "GameArch.Core",
         "SpartaGame.Data",
         "SpartaGame.Core",
+        "SpartaGame.Pool",
         "SpartaGame.Combat",
         "SpartaGame.Formation",
         "SpartaGame.Progression"

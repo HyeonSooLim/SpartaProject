@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,8 +11,8 @@ namespace SpartaGame.UI
     public sealed class CompanionOfferItem : MonoBehaviour
     {
         [SerializeField] private Button selectButton;
-        [SerializeField] private Text titleText;
-        [SerializeField] private Text statsText;
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text statsText;
 
         private int _boundIndex;
         private Action<int> _onSelected;

@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,12 +10,12 @@ namespace SpartaGame.UI
     /// </summary>
     public sealed class PlayerPassiveRowItem : MonoBehaviour
     {
-        [SerializeField] private Text titleText;
-        [SerializeField] private Text descriptionText;
-        [SerializeField] private Text valueChangeText;
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text descriptionText;
+        [SerializeField] private TMP_Text valueChangeText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private Button upgradeButton;
-        [SerializeField] private Text costText;
+        [SerializeField] private TMP_Text costText;
 
         private int _boundPassiveId;
         private Action<int> _onUpgradeClicked;

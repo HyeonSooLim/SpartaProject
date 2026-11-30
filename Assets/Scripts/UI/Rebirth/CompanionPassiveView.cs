@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,16 +35,16 @@ namespace SpartaGame.UI
 
         [Header("Grid Modal (Screen 3)")]
         [SerializeField] private GameObject gridModalRoot;
-        [SerializeField] private Text gridRebirthPointText;
+        [SerializeField] private TMP_Text gridRebirthPointText;
         [SerializeField] private RecycledScrollView gridScrollView;
         [SerializeField] private Button unlockNextCompanionButton;
-        [SerializeField] private Text unlockNextCompanionCostText;
+        [SerializeField] private TMP_Text unlockNextCompanionCostText;
         [SerializeField] private Button closeGridButton;
 
         [Header("Detail Modal (Companion Passives)")]
         [SerializeField] private GameObject detailModalRoot;
-        [SerializeField] private Text detailHeaderText;
-        [SerializeField] private Text detailRebirthPointText;
+        [SerializeField] private TMP_Text detailHeaderText;
+        [SerializeField] private TMP_Text detailRebirthPointText;
         [SerializeField] private RecycledScrollView detailScrollView;
         [SerializeField] private Button closeDetailButton;
 

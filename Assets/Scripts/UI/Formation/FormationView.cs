@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,9 +21,9 @@ namespace SpartaGame.UI
 
         [SerializeField] private GameObject modalRoot;
         [SerializeField] private Button[] cellButtons; // 9칸 (row * 3 + col)
-        [SerializeField] private Text[] cellLabels;
+        [SerializeField] private TMP_Text[] cellLabels;
         [SerializeField] private Image[] cellBackgrounds;
-        [SerializeField] private Text hintText;
+        [SerializeField] private TMP_Text hintText;
         [SerializeField] private Button closeButton;
 
         private static readonly Color s_ColorFixed = new(0.95f, 0.78f, 0.25f, 1f);

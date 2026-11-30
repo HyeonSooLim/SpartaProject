@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,22 +24,22 @@ namespace SpartaGame.UI
 
         [Header("Companion Mode")]
         [SerializeField] private Image iconImage;
-        [SerializeField] private Text nameText;
+        [SerializeField] private TMP_Text nameText;
         [SerializeField] private Image cooldownFillImage;
-        [SerializeField] private Text dpsText;
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text dpsText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private Image[] tierSquares;
         [SerializeField] private Image expFillBar;
         [SerializeField] private Button levelUpButton;
-        [SerializeField] private Text costText;
+        [SerializeField] private TMP_Text costText;
 
         [Header("Recruit Mode")]
-        [SerializeField] private Text recruitMessageText;
+        [SerializeField] private TMP_Text recruitMessageText;
         [SerializeField] private Button recruitButton;
-        [SerializeField] private Text recruitCostText;
+        [SerializeField] private TMP_Text recruitCostText;
 
         [Header("Locked Mode")]
-        [SerializeField] private Text lockedNoticeText;
+        [SerializeField] private TMP_Text lockedNoticeText;
 
         private static readonly Color s_TierFilledColor = new(0.20f, 0.85f, 1.00f, 1f);
         private static readonly Color s_TierEmptyColor = new(0.15f, 0.19f, 0.28f, 1f);
