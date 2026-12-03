@@ -33,6 +33,23 @@ namespace SpartaGame.UI
         private FormationController _formationController;
         private RebirthController _rebirthController;
         private CompanionPassiveController _companionPassiveController;
+        private string[] _prefabAddresses;
+
+        /// <summary>
+        /// 부팅 시 비동기 프리로드를 위해 등록된 UI 프리팹 Addressables 키 목록을 반환함.
+        /// </summary>
+        public IReadOnlyList<string> GetPrefabAddresses()
+        {
+            return _prefabAddresses ??= new[]
+            {
+                hudAddress,
+                upgradeAddress,
+                companionPickAddress,
+                formationAddress,
+                rebirthAddress,
+                companionPassiveAddress
+            };
+        }
 
         /// <summary>
         /// Addressables에서 UI 프리팹 6종을 순서대로 로드하고 각 MVC 컨트롤러를 초기화함.

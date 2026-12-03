@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using GameArch.EventBus;
 using SpartaGame.Combat;
@@ -39,6 +41,35 @@ namespace SpartaGame.Stage
             _objectPool = objectPool;
             _stageAnchor = stageAnchor;
             _rebirthUnlockStageId = rebirthUnlockStageId;
+        }
+
+        /// <summary>
+        /// 지정 스테이지에 등장하는 몬스터 프리팹들을 비동기로 사전 로드함.
+        /// </summary>
+        public async UniTask PreloadStageAsync(int stageId, CancellationToken ct = default)
+        {
+            if (_dataManager == null || _objectPool == null ||
+                !_dataManager.Stages.TryGet(stageId, out var stage) ||
+                !_dataManager.StagePatterns.TryGet(stage.PatternId, out var patternSlots))
+            {
+                return;
+            }
+
+            var addresses = new List<string>(4);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < patternSlots.Count; i++)
+            {
+                var slot = patternSlots[i];
+                int monsterId = slot.MonsterOverrideId > 0 ? slot.MonsterOverrideId : stage.MonsterId;
+                if (_dataManager.Monsters.TryGet(monsterId, out var monsterData) &&
+                    !string.IsNullOrEmpty(monsterData.PrefabAddress) &&
+                    seen.Add(monsterData.PrefabAddress))
+                {
+                    addresses.Add(monsterData.PrefabAddress);
+                }
+            }
+
+            await _objectPool.PreloadPrefabsAsync(addresses, ct);
         }
 
         public void LoadStage(int stageId)

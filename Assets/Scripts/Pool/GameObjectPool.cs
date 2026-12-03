@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using GameArch.Pool;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -101,6 +103,112 @@ namespace SpartaGame.Pool
             var comp = EnsureComponent<T>(instance);
             FinalizeRent(instance, address);
             return comp;
+        }
+
+        /// <summary>
+        /// Addressables 프리팹을 비동기로 사전 로드해 풀 버킷에 캐싱함.
+        /// </summary>
+        public async UniTask<bool> PreloadPrefabAsync(string address)
+        {
+            if (_disposed || string.IsNullOrEmpty(address)) return false;
+            if (_buckets.ContainsKey(address)) return true;
+
+            var prefab = await _resourcePool.LoadAsync<GameObject>(address, suppressErrorLog: true);
+            if (prefab == null)
+            {
+                Debug.LogWarning($"[GameObjectPool] Failed to preload prefab for address: {address}");
+                return false;
+            }
+
+            if (_disposed)
+            {
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(GameObject)), suppressErrorLog: true);
+                return false;
+            }
+
+            if (_buckets.ContainsKey(address))
+            {
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(GameObject)), suppressErrorLog: true);
+                return true;
+            }
+
+            _buckets[address] = new PoolBucket
+            {
+                Address = address,
+                Prefab = prefab
+            };
+            return true;
+        }
+
+        /// <summary>
+        /// Addressables Sprite 에셋을 비동기로 사전 로드해 캐싱함.
+        /// </summary>
+        public async UniTask<bool> PreloadSpriteAsync(string address)
+        {
+            if (_disposed || string.IsNullOrEmpty(address)) return false;
+            if (_spriteCache.ContainsKey(address)) return true;
+
+            var sprite = await _resourcePool.LoadAsync<Sprite>(address, suppressErrorLog: true);
+            if (sprite == null)
+            {
+                Debug.LogWarning($"[GameObjectPool] Failed to preload sprite for address: {address}");
+                return false;
+            }
+
+            if (_disposed)
+            {
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
+                return false;
+            }
+
+            if (_spriteCache.ContainsKey(address))
+            {
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
+                return true;
+            }
+
+            _spriteCache[address] = sprite;
+            return true;
+        }
+
+        /// <summary>
+        /// 여러 Addressables 프리팹을 순차 비동기 프리로드함.
+        /// </summary>
+        public async UniTask PreloadPrefabsAsync(
+            IReadOnlyList<string> addresses,
+            CancellationToken ct = default)
+        {
+            if (_disposed || addresses == null) return;
+
+            for (int i = 0; i < addresses.Count; i++)
+            {
+                string addr = addresses[i];
+                if (string.IsNullOrEmpty(addr)) continue;
+
+                ct.ThrowIfCancellationRequested();
+                await PreloadPrefabAsync(addr);
+                ct.ThrowIfCancellationRequested();
+            }
+        }
+
+        /// <summary>
+        /// 여러 Addressables Sprite 에셋을 순차 비동기 프리로드함.
+        /// </summary>
+        public async UniTask PreloadSpritesAsync(
+            IReadOnlyList<string> addresses,
+            CancellationToken ct = default)
+        {
+            if (_disposed || addresses == null) return;
+
+            for (int i = 0; i < addresses.Count; i++)
+            {
+                string addr = addresses[i];
+                if (string.IsNullOrEmpty(addr)) continue;
+
+                ct.ThrowIfCancellationRequested();
+                await PreloadSpriteAsync(addr);
+                ct.ThrowIfCancellationRequested();
+            }
         }
 
         public void Prewarm(string address, int count)

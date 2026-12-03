@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using GameArch.EventBus;
 using SpartaGame.Combat;
 using SpartaGame.Core;
@@ -40,6 +42,39 @@ namespace SpartaGame.Formation
 
             Vector2Int fixedPos = balanceConfig != null ? balanceConfig.playerFixedGridPos : new Vector2Int(1, 1);
             Grid = new FormationGrid(fixedPos.x, fixedPos.y);
+        }
+
+        /// <summary>
+        /// 기본 영웅 프리팹·이펙트와 전체 동료 아이콘 스프라이트를 비동기로 사전 로드함.
+        /// </summary>
+        public async UniTask PreloadInitialAssetsAsync(
+            GameDataManager dataManager,
+            int defaultCompanionId,
+            CancellationToken ct = default)
+        {
+            if (dataManager == null || _objectPool == null) return;
+
+            var prefabAddresses = new List<string>(2);
+            var spriteAddresses = new List<string>(8);
+            var seenPrefabs = new HashSet<string>(StringComparer.Ordinal);
+            var seenSprites = new HashSet<string>(StringComparer.Ordinal);
+
+            if (dataManager.Companions.TryGet(defaultCompanionId, out var defaultCompanion))
+            {
+                if (!string.IsNullOrEmpty(defaultCompanion.PrefabAddress) && seenPrefabs.Add(defaultCompanion.PrefabAddress))
+                    prefabAddresses.Add(defaultCompanion.PrefabAddress);
+                if (!string.IsNullOrEmpty(defaultCompanion.EffectAddress) && seenPrefabs.Add(defaultCompanion.EffectAddress))
+                    prefabAddresses.Add(defaultCompanion.EffectAddress);
+            }
+
+            foreach (var companion in dataManager.Companions.Values)
+            {
+                if (!string.IsNullOrEmpty(companion.IconAddress) && seenSprites.Add(companion.IconAddress))
+                    spriteAddresses.Add(companion.IconAddress);
+            }
+
+            await _objectPool.PreloadPrefabsAsync(prefabAddresses, ct);
+            await _objectPool.PreloadSpritesAsync(spriteAddresses, ct);
         }
 
         public Vector3 GetWorldPosition(int row, int col)

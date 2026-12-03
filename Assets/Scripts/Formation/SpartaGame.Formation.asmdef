@@ -3,6 +3,7 @@
     "rootNamespace": "SpartaGame.Formation",
     "references": [
         "GameArch.Core",
+        "UniTask",
         "SpartaGame.Data",
         "SpartaGame.Core",
         "SpartaGame.Pool",

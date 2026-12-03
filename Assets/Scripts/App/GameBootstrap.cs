@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using GameArch.Pool;
 using SpartaGame.Combat;
@@ -30,9 +32,14 @@ namespace SpartaGame.App
 
         [Header("UI")]
         [SerializeField] private GameUIRoot uiRoot;
+        [SerializeField] private float loadingFadeOutDuration = 0.3f;
 
         private ResourcePool _resourcePool;
         private TickablePoolHook _tickablePoolHook;
+        private CancellationToken _destroyToken;
+
+        private int DefaultCompanionId => balanceConfig != null ? balanceConfig.defaultCompanionId : 1001;
+        private int StartStageId => balanceConfig != null ? balanceConfig.startStageId : 101;
 
         public GameBalanceConfigSO BalanceConfig => balanceConfig;
         public TickManager TickManager { get; private set; }
@@ -41,6 +48,7 @@ namespace SpartaGame.App
         public CombatVfxController VfxController { get; private set; }
         public GameDataManager DataManager { get; private set; }
         public CurrencyManager CurrencyManager { get; private set; }
+        public LoadingService LoadingService { get; private set; }
         public StageManager StageManager { get; private set; }
         public FormationManager FormationManager { get; private set; }
         public UpgradeManager UpgradeManager { get; private set; }
@@ -56,32 +64,58 @@ namespace SpartaGame.App
 
         private void Update()
         {
+            if (!IsInitialized) return;
             TickManager?.Tick(Time.deltaTime);
         }
 
         private async UniTaskVoid InitializeAsync()
         {
-            _resourcePool = new ResourcePool();
-            TickManager = new TickManager();
-            _tickablePoolHook = new TickablePoolHook(TickManager);
-            ObjectPool = new GameObjectPool(_resourcePool, lifecycleHook: _tickablePoolHook);
-            AudioPool = new AudioSourcePool(_resourcePool);
-            VfxController = new CombatVfxController(ObjectPool);
+            _destroyToken = this.GetCancellationTokenOnDestroy();
 
-            DataManager = new GameDataManager();
-            CurrencyManager = new CurrencyManager();
+            try
+            {
+                _resourcePool = new ResourcePool();
+                TickManager = new TickManager();
+                _tickablePoolHook = new TickablePoolHook(TickManager);
+                ObjectPool = new GameObjectPool(_resourcePool, lifecycleHook: _tickablePoolHook);
+                AudioPool = new AudioSourcePool(_resourcePool);
+                VfxController = new CombatVfxController(ObjectPool);
 
+                DataManager = new GameDataManager();
+                CurrencyManager = new CurrencyManager();
+                LoadingService = new LoadingService
+                {
+                    FadeOutDuration = loadingFadeOutDuration
+                };
+
+                LoadingService.Enqueue("게임 데이터를 불러오는 중", LoadMasterDataAndBuildManagersAsync, weight: 2f);
+                LoadingService.Enqueue("동료 리소스를 준비하는 중", PreloadCompanionsAsync, weight: 2.5f);
+                LoadingService.Enqueue("스테이지 몬스터를 준비하는 중", PreloadStageAsync, weight: 2f);
+                LoadingService.Enqueue("인터페이스를 구성하는 중", PreloadUIAsync, weight: 2.5f);
+                LoadingService.Enqueue("전투 준비를 마치는 중", SetupWorldAndUIAsync, weight: 1f);
+
+                bool loaded = await LoadingService.RunAsync(_destroyToken, onBeforeFadeOut: () => IsInitialized = true);
+                if (loaded)
+                {
+                    Debug.Log($"[GameBootstrap] 초기화 완료! Stage={StageManager.CurrentStageDisplayName}, Companions={FormationManager.ActiveCompanions.Count}");
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // 씬 종료/파괴 시 정상 취소
+            }
+        }
+
+        private async UniTask LoadMasterDataAndBuildManagersAsync()
+        {
             await DataManager.ReadDataAsync(useJson: true);
+            _destroyToken.ThrowIfCancellationRequested();
 
             if (!DataManager.IsLoaded)
-            {
-                Debug.LogError("[GameBootstrap] 마스터 데이터 테이블 로드에 실패했습니다.");
-                return;
-            }
+                throw new InvalidOperationException("게임 데이터를 불러오지 못했습니다.");
 
             int rebirthStageId = balanceConfig != null ? balanceConfig.rebirthUnlockStageId : 103;
             int baseSlots = balanceConfig != null ? balanceConfig.initialMaxCompanionSlots : 3;
-            int defaultCompanionId = balanceConfig != null ? balanceConfig.defaultCompanionId : 1001;
 
             StageManager = new StageManager(DataManager, ObjectPool, stageAnchor, rebirthStageId);
             FormationManager = new FormationManager(
@@ -91,7 +125,7 @@ namespace SpartaGame.App
                 formationCellSpacing,
                 () => StageManager?.ActiveMonsters);
             UpgradeManager = new UpgradeManager(DataManager, balanceConfig, CurrencyManager, FormationManager);
-            PassiveManager = new PassiveManager(DataManager, CurrencyManager, FormationManager, UpgradeManager, baseSlots, defaultCompanionId);
+            PassiveManager = new PassiveManager(DataManager, CurrencyManager, FormationManager, UpgradeManager, baseSlots, DefaultCompanionId);
             RebirthManager = new RebirthManager(
                 DataManager,
                 balanceConfig,
@@ -100,13 +134,33 @@ namespace SpartaGame.App
                 PassiveManager,
                 () => StageManager != null ? StageManager.CurrentStageId : 101,
                 stageId => StageManager?.LoadStage(stageId));
+        }
 
-            if (DataManager.Companions.TryGet(defaultCompanionId, out var defaultCompanion))
+        private UniTask PreloadCompanionsAsync()
+        {
+            return FormationManager.PreloadInitialAssetsAsync(DataManager, DefaultCompanionId, _destroyToken);
+        }
+
+        private UniTask PreloadStageAsync()
+        {
+            return StageManager.PreloadStageAsync(StartStageId, _destroyToken);
+        }
+
+        private UniTask PreloadUIAsync()
+        {
+            return uiRoot != null
+                ? ObjectPool.PreloadPrefabsAsync(uiRoot.GetPrefabAddresses(), _destroyToken)
+                : UniTask.CompletedTask;
+        }
+
+        private async UniTask SetupWorldAndUIAsync()
+        {
+            if (DataManager.Companions.TryGet(DefaultCompanionId, out var defaultCompanion))
                 FormationManager.SpawnDefaultCompanion(defaultCompanion, level: 1);
             PassiveManager.ApplyAllPassives();
 
-            int startStageId = balanceConfig != null ? balanceConfig.startStageId : 101;
-            StageManager.LoadStage(startStageId);
+            StageManager.LoadStage(StartStageId);
+            await UniTask.NextFrame(_destroyToken);
 
             if (uiRoot != null)
             {
@@ -120,9 +174,6 @@ namespace SpartaGame.App
 
             CurrencyManager.BroadcastAll();
             StageManager.BroadcastCurrentState();
-
-            IsInitialized = true;
-            Debug.Log($"[GameBootstrap] 초기화 완료! Stage={StageManager.CurrentStageDisplayName}, Companions={FormationManager.ActiveCompanions.Count}");
         }
 
         private void OnDestroy()
