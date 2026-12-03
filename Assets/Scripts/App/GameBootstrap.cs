@@ -32,6 +32,7 @@ namespace SpartaGame.App
         [SerializeField] private GameUIRoot uiRoot;
 
         private ResourcePool _resourcePool;
+        private TickablePoolHook _tickablePoolHook;
 
         public GameBalanceConfigSO BalanceConfig => balanceConfig;
         public TickManager TickManager { get; private set; }
@@ -62,7 +63,8 @@ namespace SpartaGame.App
         {
             _resourcePool = new ResourcePool();
             TickManager = new TickManager();
-            ObjectPool = new GameObjectPool(_resourcePool, tickManager: TickManager);
+            _tickablePoolHook = new TickablePoolHook(TickManager);
+            ObjectPool = new GameObjectPool(_resourcePool, lifecycleHook: _tickablePoolHook);
             AudioPool = new AudioSourcePool(_resourcePool);
             VfxController = new CombatVfxController(ObjectPool);
 
@@ -125,7 +127,8 @@ namespace SpartaGame.App
 
         private void OnDestroy()
         {
-            uiRoot?.DisposeControllers();
+            if (uiRoot != null)
+                uiRoot.DisposeControllers();
             PassiveManager?.Dispose();
             CurrencyManager?.Dispose();
             VfxController?.Dispose();
@@ -133,6 +136,7 @@ namespace SpartaGame.App
             FormationManager?.ClearAllCompanions();
             ObjectPool?.Dispose();
             AudioPool?.Dispose();
+            _tickablePoolHook?.ClearCache();
             TickManager?.Clear();
             _resourcePool?.Dispose();
         }

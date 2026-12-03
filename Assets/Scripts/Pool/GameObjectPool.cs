@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using GameArch.Pool;
-using SpartaGame.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -21,11 +20,12 @@ namespace SpartaGame.Pool
         }
 
         private readonly ResourcePool _resourcePool;
-        private readonly TickManager _tickManager;
         private readonly Transform _poolRoot;
         private readonly Dictionary<string, PoolBucket> _buckets = new(StringComparer.Ordinal);
         private readonly Dictionary<int, string> _activeInstances = new();
         private readonly Dictionary<string, Sprite> _spriteCache = new(StringComparer.Ordinal);
+        private readonly Dictionary<int, IPoolable[]> _poolableCache = new();
+        private readonly List<IPoolLifecycleHook> _lifecycleHooks = new();
         private bool _disposed;
 
         public int ActiveCount => _activeInstances.Count;
@@ -42,10 +42,12 @@ namespace SpartaGame.Pool
             }
         }
 
-        public GameObjectPool(ResourcePool resourcePool, Transform poolRoot = null, TickManager tickManager = null)
+        public GameObjectPool(ResourcePool resourcePool, Transform poolRoot = null, IPoolLifecycleHook lifecycleHook = null)
         {
             _resourcePool = resourcePool ?? throw new ArgumentNullException(nameof(resourcePool));
-            _tickManager = tickManager;
+            if (lifecycleHook != null)
+                _lifecycleHooks.Add(lifecycleHook);
+
             if (poolRoot != null)
             {
                 _poolRoot = poolRoot;
@@ -57,45 +59,34 @@ namespace SpartaGame.Pool
             }
         }
 
+        public void AddLifecycleHook(IPoolLifecycleHook hook)
+        {
+            if (hook != null && !_lifecycleHooks.Contains(hook))
+                _lifecycleHooks.Add(hook);
+        }
+
+        public void RemoveLifecycleHook(IPoolLifecycleHook hook)
+        {
+            if (hook != null)
+                _lifecycleHooks.Remove(hook);
+        }
+
         public GameObject Rent(string address, Vector3 position, Quaternion rotation, Transform parent = null)
         {
-            if (_disposed || string.IsNullOrEmpty(address)) return null;
+            var instance = AcquireInstance(address, position, rotation, parent);
+            if (instance == null) return null;
 
-            var bucket = GetOrCreateBucket(address);
-            if (bucket == null || bucket.Prefab == null) return null;
-
-            GameObject instance = null;
-            while (bucket.Inactive.Count > 0 && instance == null)
-            {
-                instance = bucket.Inactive.Pop();
-            }
-
-            if (instance == null)
-            {
-                instance = Object.Instantiate(bucket.Prefab, position, rotation, parent);
-            }
-            else
-            {
-                Transform t = instance.transform;
-                t.SetParent(parent, false);
-                t.SetPositionAndRotation(position, rotation);
-                instance.SetActive(true);
-            }
-
-            _activeInstances[instance.GetInstanceID()] = address;
-            NotifyPoolableRent(instance);
-            RegisterTickables(instance);
+            FinalizeRent(instance, address);
             return instance;
         }
 
         public T Rent<T>(string address, Vector3 position, Quaternion rotation, Transform parent = null) where T : Component
         {
-            var go = Rent(address, position, rotation, parent);
-            if (go == null) return null;
+            var instance = AcquireInstance(address, position, rotation, parent);
+            if (instance == null) return null;
 
-            var comp = go.GetComponent<T>();
-            if (comp == null)
-                comp = go.AddComponent<T>();
+            var comp = EnsureComponent<T>(instance);
+            FinalizeRent(instance, address);
             return comp;
         }
 
@@ -104,34 +95,11 @@ namespace SpartaGame.Pool
         /// </summary>
         public T RentUI<T>(string address, Transform parent) where T : Component
         {
-            if (_disposed || string.IsNullOrEmpty(address)) return null;
+            var instance = AcquireUIInstance(address, parent);
+            if (instance == null) return null;
 
-            var bucket = GetOrCreateBucket(address);
-            if (bucket == null || bucket.Prefab == null) return null;
-
-            GameObject instance = null;
-            while (bucket.Inactive.Count > 0 && instance == null)
-            {
-                instance = bucket.Inactive.Pop();
-            }
-
-            if (instance == null)
-            {
-                instance = Object.Instantiate(bucket.Prefab, parent, false);
-            }
-            else
-            {
-                instance.transform.SetParent(parent, false);
-                instance.SetActive(bucket.Prefab.activeSelf);
-            }
-
-            _activeInstances[instance.GetInstanceID()] = address;
-            NotifyPoolableRent(instance);
-            RegisterTickables(instance);
-
-            var comp = instance.GetComponent<T>();
-            if (comp == null)
-                comp = instance.AddComponent<T>();
+            var comp = EnsureComponent<T>(instance);
+            FinalizeRent(instance, address);
             return comp;
         }
 
@@ -157,17 +125,17 @@ namespace SpartaGame.Pool
             int id = instance.GetInstanceID();
             if (_disposed || !_activeInstances.TryGetValue(id, out string address))
             {
-                Object.Destroy(instance);
+                DestroyInstance(instance);
                 return;
             }
 
             _activeInstances.Remove(id);
-            UnregisterTickables(instance);
+            NotifyHooksReturn(instance);
             NotifyPoolableReturn(instance);
 
             if (!_buckets.TryGetValue(address, out var bucket))
             {
-                Object.Destroy(instance);
+                DestroyInstance(instance);
                 return;
             }
 
@@ -204,7 +172,7 @@ namespace SpartaGame.Pool
             while (bucket.Inactive.Count > 0)
             {
                 var inst = bucket.Inactive.Pop();
-                if (inst != null) Object.Destroy(inst);
+                DestroyInstance(inst);
             }
 
             _buckets.Remove(address);
@@ -221,7 +189,7 @@ namespace SpartaGame.Pool
                 while (bucket.Inactive.Count > 0)
                 {
                     var inst = bucket.Inactive.Pop();
-                    if (inst != null) Object.Destroy(inst);
+                    DestroyInstance(inst);
                 }
 
                 _resourcePool.Unload(new ResourcePool.Key(bucket.Address, typeof(GameObject)), suppressErrorLog: true);
@@ -229,6 +197,7 @@ namespace SpartaGame.Pool
 
             _buckets.Clear();
             _activeInstances.Clear();
+            _poolableCache.Clear();
 
             foreach (var address in _spriteCache.Keys)
             {
@@ -238,6 +207,82 @@ namespace SpartaGame.Pool
 
             if (_poolRoot != null)
                 Object.Destroy(_poolRoot.gameObject);
+        }
+
+        private GameObject AcquireInstance(string address, Vector3 position, Quaternion rotation, Transform parent)
+        {
+            if (!TryGetBucketAndPop(address, out var bucket, out var instance))
+                return null;
+
+            if (instance == null)
+            {
+                instance = Object.Instantiate(bucket.Prefab, position, rotation, parent);
+            }
+            else
+            {
+                Transform t = instance.transform;
+                t.SetParent(parent, false);
+                t.SetPositionAndRotation(position, rotation);
+                instance.SetActive(true);
+            }
+
+            return instance;
+        }
+
+        private GameObject AcquireUIInstance(string address, Transform parent)
+        {
+            if (!TryGetBucketAndPop(address, out var bucket, out var instance))
+                return null;
+
+            if (instance == null)
+            {
+                instance = Object.Instantiate(bucket.Prefab, parent, false);
+            }
+            else
+            {
+                instance.transform.SetParent(parent, false);
+                instance.SetActive(bucket.Prefab.activeSelf);
+            }
+
+            return instance;
+        }
+
+        private bool TryGetBucketAndPop(string address, out PoolBucket bucket, out GameObject instance)
+        {
+            bucket = null;
+            instance = null;
+
+            if (_disposed || string.IsNullOrEmpty(address))
+                return false;
+
+            bucket = GetOrCreateBucket(address);
+            if (bucket == null || bucket.Prefab == null)
+                return false;
+
+            while (bucket.Inactive.Count > 0 && instance == null)
+            {
+                instance = bucket.Inactive.Pop();
+            }
+
+            return true;
+        }
+
+        private T EnsureComponent<T>(GameObject instance) where T : Component
+        {
+            var comp = instance.GetComponent<T>();
+            if (comp == null)
+            {
+                comp = instance.AddComponent<T>();
+                _poolableCache.Remove(instance.GetInstanceID());
+            }
+            return comp;
+        }
+
+        private void FinalizeRent(GameObject instance, string address)
+        {
+            _activeInstances[instance.GetInstanceID()] = address;
+            NotifyPoolableRent(instance);
+            NotifyHooksRent(instance);
         }
 
         private PoolBucket GetOrCreateBucket(string address)
@@ -261,54 +306,66 @@ namespace SpartaGame.Pool
             return bucket;
         }
 
-        private static void NotifyPoolableRent(GameObject instance)
+        private IPoolable[] GetOrCachePoolables(GameObject instance)
         {
-            if (instance == null) return;
+            int id = instance.GetInstanceID();
+            if (_poolableCache.TryGetValue(id, out var cached))
+                return cached;
 
-            // 반환된 PooledObject 에서 IDisposable.Dispose() 실행
+            // using 문이 끝나면 PooledObject<List<IPoolable>> 는 자동 Dispose 됨
             using (UnityEngine.Pool.ListPool<IPoolable>.Get(out var poolables))
             {
                 instance.GetComponents(poolables);
-                for (int i = 0; i < poolables.Count; i++)
-                    poolables[i].OnRent();
+                cached = poolables.Count > 0 ? poolables.ToArray() : Array.Empty<IPoolable>();
             }
+
+            _poolableCache[id] = cached;
+            return cached;
         }
 
-        private static void NotifyPoolableReturn(GameObject instance)
+        private void NotifyPoolableRent(GameObject instance)
         {
             if (instance == null) return;
 
-            // 반환된 PooledObject 에서 IDisposable.Dispose() 실행
-            using (UnityEngine.Pool.ListPool<IPoolable>.Get(out var poolables))
-            {
-                instance.GetComponents(poolables);
-                for (int i = 0; i < poolables.Count; i++)
-                    poolables[i].OnReturn();
-            }
+            var poolables = GetOrCachePoolables(instance);
+            for (int i = 0; i < poolables.Length; i++)
+                poolables[i].OnRent();
         }
 
-        private void RegisterTickables(GameObject instance)
+        private void NotifyPoolableReturn(GameObject instance)
         {
-            if (_tickManager == null || instance == null) return;
+            if (instance == null) return;
 
-            using (UnityEngine.Pool.ListPool<ITickable>.Get(out var tickables))
-            {
-                instance.GetComponents(tickables);
-                for (int i = 0; i < tickables.Count; i++)
-                    _tickManager.Register(tickables[i]);
-            }
+            var poolables = GetOrCachePoolables(instance);
+            for (int i = 0; i < poolables.Length; i++)
+                poolables[i].OnReturn();
         }
 
-        private void UnregisterTickables(GameObject instance)
+        private void NotifyHooksRent(GameObject instance)
         {
-            if (_tickManager == null || instance == null) return;
+            for (int i = 0; i < _lifecycleHooks.Count; i++)
+                _lifecycleHooks[i].OnRent(instance);
+        }
 
-            using (UnityEngine.Pool.ListPool<ITickable>.Get(out var tickables))
-            {
-                instance.GetComponents(tickables);
-                for (int i = 0; i < tickables.Count; i++)
-                    _tickManager.Unregister(tickables[i]);
-            }
+        private void NotifyHooksReturn(GameObject instance)
+        {
+            for (int i = 0; i < _lifecycleHooks.Count; i++)
+                _lifecycleHooks[i].OnReturn(instance);
+        }
+
+        private void NotifyHooksDestroy(GameObject instance)
+        {
+            for (int i = 0; i < _lifecycleHooks.Count; i++)
+                _lifecycleHooks[i].OnDestroy(instance);
+        }
+
+        private void DestroyInstance(GameObject instance)
+        {
+            if (instance == null) return;
+
+            _poolableCache.Remove(instance.GetInstanceID());
+            NotifyHooksDestroy(instance);
+            Object.Destroy(instance);
         }
     }
 }
