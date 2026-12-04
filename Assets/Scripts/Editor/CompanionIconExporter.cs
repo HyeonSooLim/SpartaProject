@@ -86,6 +86,7 @@ namespace SpartaGame.Editor
 
             GameObject instance = null;
             Texture2D croppedTex = null;
+            Texture2D readableTempTex = null;
 
             try
             {
@@ -93,20 +94,15 @@ namespace SpartaGame.Editor
                 instance.hideFlags = HideFlags.HideAndDontSave;
 
                 var cb = instance.GetComponentInChildren<CharacterBuilder>(true);
-                if (cb == null)
-                {
-                    Debug.LogWarning($"[CompanionIconExporter] CharacterBuilder missing on {prefabPath}");
-                    return false;
-                }
+                if (cb != null)
+                    cb.Rebuild(forceMerge: true);
 
-                cb.Rebuild(forceMerge: true);
-
-                var sl = cb.Character != null && cb.Character.Body != null
+                var sl = cb != null && cb.Character != null && cb.Character.Body != null
                     ? cb.Character.Body.GetComponent<SpriteLibrary>()
                     : instance.GetComponentInChildren<SpriteLibrary>(true);
 
                 Rect frameRect = new Rect(0, 832, 64, 64);
-                Texture2D sourceTex = cb.Texture;
+                Texture2D sourceTex = cb != null ? cb.Texture : null;
 
                 Sprite idle0 = sl != null && sl.spriteLibraryAsset != null
                     ? sl.spriteLibraryAsset.GetSprite("Idle", "0")
@@ -119,7 +115,7 @@ namespace SpartaGame.Editor
 
                 if (sourceTex == null)
                 {
-                    Debug.LogWarning($"[CompanionIconExporter] Rebuilt texture is null on {prefabPath}");
+                    Debug.LogWarning($"[CompanionIconExporter] Idle_0 source texture is null on {prefabPath}");
                     return false;
                 }
 
@@ -128,7 +124,22 @@ namespace SpartaGame.Editor
                 int rw = Mathf.RoundToInt(frameRect.width);
                 int rh = Mathf.RoundToInt(frameRect.height);
 
-                Color[] srcPixels = sourceTex.GetPixels(rx, ry, rw, rh);
+                Color[] srcPixels;
+                if (sourceTex.isReadable)
+                {
+                    srcPixels = sourceTex.GetPixels(rx, ry, rw, rh);
+                }
+                else
+                {
+                    readableTempTex = LoadReadableCopy(sourceTex);
+                    if (readableTempTex == null)
+                    {
+                        Debug.LogWarning($"[CompanionIconExporter] Source texture is not readable and could not be copied: {prefabPath}");
+                        return false;
+                    }
+                    srcPixels = readableTempTex.GetPixels(rx, ry, rw, rh);
+                }
+
                 if (!TryFindOpaqueBounds(srcPixels, rw, rh, out int minX, out int minY, out int maxX, out int maxY))
                 {
                     Debug.LogWarning($"[CompanionIconExporter] Idle_0 frame has no opaque pixels: {prefabPath}");
@@ -168,6 +179,9 @@ namespace SpartaGame.Editor
             }
             finally
             {
+                if (readableTempTex != null)
+                    UnityEngine.Object.DestroyImmediate(readableTempTex);
+
                 if (croppedTex != null)
                     UnityEngine.Object.DestroyImmediate(croppedTex);
 
@@ -178,7 +192,7 @@ namespace SpartaGame.Editor
                         UnityEngine.Object.DestroyImmediate(cb.Texture);
 
                     var sl = instance.GetComponentInChildren<SpriteLibrary>(true);
-                    if (sl != null && sl.spriteLibraryAsset != null)
+                    if (sl != null && sl.spriteLibraryAsset != null && !AssetDatabase.Contains(sl.spriteLibraryAsset))
                         UnityEngine.Object.DestroyImmediate(sl.spriteLibraryAsset);
 
                     UnityEngine.Object.DestroyImmediate(instance);
@@ -187,6 +201,41 @@ namespace SpartaGame.Editor
 
             ConfigureSpriteImporter(outputPngPath);
             return true;
+        }
+
+        private static Texture2D LoadReadableCopy(Texture2D source)
+        {
+            string assetPath = AssetDatabase.GetAssetPath(source);
+            if (!string.IsNullOrEmpty(assetPath) && File.Exists(assetPath))
+            {
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Point
+                };
+                if (tex.LoadImage(File.ReadAllBytes(assetPath), markNonReadable: false))
+                    return tex;
+                UnityEngine.Object.DestroyImmediate(tex);
+            }
+
+            var rt = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var prev = RenderTexture.active;
+            try
+            {
+                Graphics.Blit(source, rt);
+                RenderTexture.active = rt;
+                var readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Point
+                };
+                readable.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+                readable.Apply();
+                return readable;
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+            }
         }
 
         private static bool TryFindOpaqueBounds(

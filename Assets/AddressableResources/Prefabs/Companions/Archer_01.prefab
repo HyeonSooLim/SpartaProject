@@ -155,7 +155,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3483320488251056616}
   - component: {fileID: 4771362151007220382}
-  - component: {fileID: 3509952467682982131}
   - component: {fileID: 5094701703138483710}
   - component: {fileID: 6545791763874726180}
   - component: {fileID: 9015471815228640233}
@@ -204,39 +203,6 @@ MonoBehaviour:
     FireMuzzle: {fileID: 763156934456850980}
     FireMuzzlePosition: {x: 0, y: 0}
     Detached: 1
---- !u!114 &3509952467682982131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6748996268909306281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ea8d3a199704f47a694ed6bcf91e28f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SpriteCollection: {fileID: 11400000, guid: 29f49e465a594f99b5b90d21e02e50ed, type: 2}
-  Body: Elf#FFFFFF/0:0:0
-  Head: Elf#FFFFFF/0:0:0
-  Ears: Elf#FFFFFF/0:0:0
-  Eyes: Elf#FFFFFF/0:0:0
-  Mouth: 
-  Hair: 
-  Armor: ArcherTunic#FFFFFF/0:0:0
-  Helmet: ArcherHood#FFFFFF/0:0:0
-  Weapon: BattleBow#FFFFFF/0:0:0
-  WeaponSecondary: 
-  Firearm: 
-  Shield: 
-  Cape: 
-  Back: LeatherQuiver#FFFFFF/0:0:0
-  Mask: 
-  Horns: 
-  Arms: 
-  Legs: 
-  RebuildOnStart: 1
-  Character: {fileID: 4771362151007220382}
 --- !u!114 &5094701703138483710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,7 +334,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 345717778, guid: f060fa6cc57d7f741b179186bb8c1df3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -376,7 +342,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &5977795710042619815
 MonoBehaviour:
@@ -391,7 +357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Library: []
-  m_SpriteLibraryAsset: {fileID: 0}
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: b9e811b9f9179b24aa131a9ef915b1e6, type: 3}
 --- !u!114 &364711825180409328
 MonoBehaviour:
   m_ObjectHideFlags: 0

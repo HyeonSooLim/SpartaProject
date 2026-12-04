@@ -41,7 +41,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6086989480212931371}
   - component: {fileID: 2274257624924843691}
-  - component: {fileID: 4259422879507990073}
   - component: {fileID: 4655260237998574347}
   - component: {fileID: 5273719076876192670}
   - component: {fileID: 616993357801401786}
@@ -90,39 +89,6 @@ MonoBehaviour:
     FireMuzzle: {fileID: 8820383391836808658}
     FireMuzzlePosition: {x: 0, y: 0}
     Detached: 1
---- !u!114 &4259422879507990073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3356525613662173143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ea8d3a199704f47a694ed6bcf91e28f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SpriteCollection: {fileID: 11400000, guid: 29f49e465a594f99b5b90d21e02e50ed, type: 2}
-  Body: Human#FFFFFF/0:0:0
-  Head: Human#FFFFFF/0:0:0
-  Ears: 
-  Eyes: Human#FFFFFF/0:0:0
-  Mouth: 
-  Hair: Hair1#FFFFFF/0:0:0
-  Armor: UncleSamTunic#FFFFFF/0:0:0
-  Helmet: 
-  Weapon: AssaultSword#FFFFFF/0:0:0
-  WeaponSecondary: 
-  Firearm: 
-  Shield: WoodenBuckler#FFFFFF/0:0:0
-  Cape: Cape#FFFFFF/0:0:0
-  Back: LargeBackpack#FFFFFF/0:0:0
-  Mask: 
-  Horns: 
-  Arms: 
-  Legs: 
-  RebuildOnStart: 1
-  Character: {fileID: 2274257624924843691}
 --- !u!114 &4655260237998574347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -401,7 +367,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 345717778, guid: 6d92828c5bf1988468b91ab66544f638, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -409,7 +375,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &2083762972825820863
 MonoBehaviour:
@@ -424,7 +390,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Library: []
-  m_SpriteLibraryAsset: {fileID: 0}
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 9dcc156bc7833a748ab7c768472df7bf, type: 3}
 --- !u!114 &3674891071590161641
 MonoBehaviour:
   m_ObjectHideFlags: 0

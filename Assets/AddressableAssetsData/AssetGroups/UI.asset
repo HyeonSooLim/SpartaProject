@@ -51,6 +51,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: cf7ffce2dc283fb4e8adf08fb08ee136
+    m_Address: Assets/Font/Galmuri SDF.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
   m_SchemaSet:

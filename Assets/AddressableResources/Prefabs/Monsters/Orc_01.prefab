@@ -101,7 +101,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8908395442295046145}
   - component: {fileID: 9083171905341644573}
-  - component: {fileID: -4821759348718491658}
   - component: {fileID: 7313800677491323923}
   - component: {fileID: 4127276544363929657}
   - component: {fileID: 5849690853940591250}
@@ -145,39 +144,6 @@ MonoBehaviour:
   bodyRenderer: {fileID: 3446577827565107225}
   hpFillTransform: {fileID: 1096274115884755173}
   animator: {fileID: 5849690853940591250}
---- !u!114 &-4821759348718491658
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6304264706500047535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ea8d3a199704f47a694ed6bcf91e28f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SpriteCollection: {fileID: 11400000, guid: 29f49e465a594f99b5b90d21e02e50ed, type: 2}
-  Body: Orc#FFFFFF/0:0:0
-  Head: Orc#FFFFFF/0:0:0
-  Ears: Orc#FFFFFF/0:0:0
-  Eyes: Orc#FFFFFF/0:0:0
-  Mouth: 
-  Hair: 
-  Armor: 
-  Helmet: 
-  Weapon: WoodcutterAxe#FFFFFF/0:0:0
-  WeaponSecondary: 
-  Firearm: 
-  Shield: 
-  Cape: 
-  Back: 
-  Mask: 
-  Horns: 
-  Arms: 
-  Legs: 
-  RebuildOnStart: 1
-  Character: {fileID: 7313800677491323923}
 --- !u!114 &7313800677491323923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,15 +283,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 345717778, guid: 7bec2dbbe328801449a077822ad449eb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.2, y: 0.2}
+  m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &3027046526204258994
 MonoBehaviour:
@@ -340,7 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrary
   m_Library: []
-  m_SpriteLibraryAsset: {fileID: 0}
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 2aca06e78bf48204ca65a077d2706f53, type: 3}
 --- !u!114 &3893907153620360811
 MonoBehaviour:
   m_ObjectHideFlags: 0

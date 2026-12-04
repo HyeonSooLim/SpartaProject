@@ -231,7 +231,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 345717778, guid: a12d456856781d74f8339cd4de154771, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -239,7 +239,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &1172341370904453148
 MonoBehaviour:
@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Library: []
-  m_SpriteLibraryAsset: {fileID: 0}
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: c245a980590dcee4eb798f7dc9172bf8, type: 3}
 --- !u!114 &6066882327189709093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,7 +281,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2389075531155128072}
   - component: {fileID: 7490439785887115588}
-  - component: {fileID: 425161486449768917}
   - component: {fileID: 8076645296195309141}
   - component: {fileID: 6200804473646037141}
   - component: {fileID: 402497085794069942}
@@ -330,39 +329,6 @@ MonoBehaviour:
     FireMuzzle: {fileID: 7231334112488726083}
     FireMuzzlePosition: {x: 0, y: 0}
     Detached: 1
---- !u!114 &425161486449768917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035403882970999548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ea8d3a199704f47a694ed6bcf91e28f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SpriteCollection: {fileID: 11400000, guid: 29f49e465a594f99b5b90d21e02e50ed, type: 2}
-  Body: Human#FFFFFF/0:0:0
-  Head: Human#FFFFFF/0:0:0
-  Ears: 
-  Eyes: Human#FFFFFF/0:0:0
-  Mouth: 
-  Hair: 
-  Armor: FireWarriorArmor#FFFFFF/0:0:0
-  Helmet: FireWarriorHelment#FFFFFF/0:0:0
-  Weapon: BastardSword#FFFFFF/0:0:0
-  WeaponSecondary: 
-  Firearm: 
-  Shield: RoyalGreatShield#FFFFFF/0:0:0
-  Cape: 
-  Back: 
-  Mask: 
-  Horns: 
-  Arms: 
-  Legs: 
-  RebuildOnStart: 1
-  Character: {fileID: 7490439785887115588}
 --- !u!114 &8076645296195309141
 MonoBehaviour:
   m_ObjectHideFlags: 0
