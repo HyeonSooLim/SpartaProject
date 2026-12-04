@@ -11,7 +11,8 @@
         "SpartaGame.Combat",
         "SpartaGame.Stage",
         "SpartaGame.Formation",
-        "SpartaGame.UI"
+        "SpartaGame.UI",
+        "SpartaGame.Audio"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

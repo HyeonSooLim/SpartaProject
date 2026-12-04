@@ -19,6 +19,7 @@ namespace SpartaGame.UI
         private readonly Action _openCompanionPassiveAction;
         private readonly List<RebirthView.PlayerPassiveDisplayData> _displayBuffer = new(4);
         private double _currentRebirthPoints;
+        private bool _isOpen;
         private bool _disposed;
 
         public RebirthController(
@@ -53,12 +54,19 @@ namespace SpartaGame.UI
         public void Open()
         {
             if (_disposed || _view == null) return;
+            _isOpen = true;
             _view.Show();
             Refresh();
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         public void Close()
         {
+            if (_isOpen)
+            {
+                _isOpen = false;
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+            }
             if (_view != null)
                 _view.Hide();
         }
@@ -120,23 +128,34 @@ namespace SpartaGame.UI
         {
             if (_rebirthManager == null || !_rebirthManager.CanRebirth()) return;
             _view.ShowConfirm(_rebirthManager.GetExpectedRebirthPoints());
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         private void HandleConfirmExecute()
         {
             _view.HideConfirm();
-            _rebirthManager.TryExecuteRebirth();
+            bool executed = _rebirthManager.TryExecuteRebirth();
+            GameEventDispatcher.PublishUiSfx(executed ? UiSfxType.Confirm : UiSfxType.Error);
             Refresh();
         }
 
-        private void HandleCancelConfirm() => _view.HideConfirm();
+        private void HandleCancelConfirm()
+        {
+            _view.HideConfirm();
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+        }
 
         private void HandleUpgradePassive(int passiveId)
         {
-            _passiveManager.TryUpgradePlayerPassive(passiveId);
+            bool ok = _passiveManager.TryUpgradePlayerPassive(passiveId);
+            GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
         }
 
-        private void HandleUnlockNextPassive() => _passiveManager.TryUnlockNextPlayerPassive();
+        private void HandleUnlockNextPassive()
+        {
+            bool ok = _passiveManager.TryUnlockNextPlayerPassive();
+            GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
+        }
 
         private void HandleOpenCompanionUpgrade() => _openCompanionPassiveAction?.Invoke();
 

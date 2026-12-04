@@ -16,6 +16,7 @@ namespace SpartaGame.Core
         public GroupedData<int, CompanionPassiveData> CompanionPassives { get; } = new();
         public SingleData<int, PlayerPassiveData> PlayerPassives { get; } = new();
         public SingleData<int, SlotUnlockCostData> SlotUnlockCosts { get; } = new();
+        public GroupedData<string, SoundData> Sounds { get; } = new();
 
         protected override void RegisterTables()
         {
@@ -26,6 +27,7 @@ namespace SpartaGame.Core
             RegisterTable("CompanionPassiveData", null, json => CompanionPassives.ReadDataAsync(json));
             RegisterTable("PlayerPassiveData", null, json => PlayerPassives.ReadDataAsync(json));
             RegisterTable("SlotUnlockCostData", null, json => SlotUnlockCosts.ReadDataAsync(json));
+            RegisterTable("SoundData", null, json => Sounds.ReadDataAsync(json));
         }
     }
 }

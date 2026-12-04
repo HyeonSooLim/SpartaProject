@@ -17,7 +17,11 @@ namespace Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts
         {
             if (Application.isPlaying && Time.time > 1)
             {
-                GetComponent<CharacterBuilderBase>().Rebuild();
+                if (TryGetComponent<CharacterBuilderBase>(out var component))
+                {
+                    component.Rebuild();
+                }
+                //GetComponent<CharacterBuilderBase>().Rebuild();
             }
         }
 

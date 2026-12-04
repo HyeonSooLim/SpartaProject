@@ -1,0 +1,312 @@
+﻿[
+  {
+    "Channel": 1,
+    "ClipAddress": "Assets/AddressableResources/Audio/Bgm/music_fun_funky_whistle_groove_loop.wav",
+    "Volume": 1.0,
+    "MinPitch": 1.0,
+    "MaxPitch": 1.0,
+    "MinInterval": 0.0,
+    "SoundKey": "BGM_World1",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_click_01.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.97,
+    "MaxPitch": 1.03,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Click",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_click_02.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.97,
+    "MaxPitch": 1.03,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Click",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_click_03.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.97,
+    "MaxPitch": 1.03,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Click",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_popup_message_01.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.06,
+    "SoundKey": "UI_Open",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_popup_message_02.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.06,
+    "SoundKey": "UI_Open",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_cancel_01.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.06,
+    "SoundKey": "UI_Close",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_cancel_02.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.06,
+    "SoundKey": "UI_Close",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_01.wav",
+    "Volume": 0.9,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.04,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Confirm",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_02.wav",
+    "Volume": 0.9,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.04,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Confirm",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_03.wav",
+    "Volume": 0.9,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.04,
+    "MinInterval": 0.04,
+    "SoundKey": "UI_Confirm",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_error_01.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.08,
+    "SoundKey": "UI_Error",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 3,
+    "ClipAddress": "Assets/AddressableResources/Audio/Ui/ui_menu_button_error_02.wav",
+    "Volume": 0.85,
+    "MinPitch": 0.98,
+    "MaxPitch": 1.02,
+    "MinInterval": 0.08,
+    "SoundKey": "UI_Error",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_01.wav",
+    "Volume": 0.7,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Default",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_02.wav",
+    "Volume": 0.7,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Default",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_03.wav",
+    "Volume": 0.7,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Default",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_01.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Hero",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_02.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Hero",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_03.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.95,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Hero",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_01.wav",
+    "Volume": 0.78,
+    "MinPitch": 0.85,
+    "MaxPitch": 0.98,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Warrior",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_02.wav",
+    "Volume": 0.78,
+    "MinPitch": 0.85,
+    "MaxPitch": 0.98,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Warrior",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_03.wav",
+    "Volume": 0.78,
+    "MinPitch": 0.85,
+    "MaxPitch": 0.98,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Warrior",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_04.wav",
+    "Volume": 0.78,
+    "MinPitch": 0.85,
+    "MaxPitch": 0.98,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Warrior",
+    "VariationIndex": 3
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_04.wav",
+    "Volume": 0.65,
+    "MinPitch": 1.25,
+    "MaxPitch": 1.42,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Archer",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_05.wav",
+    "Volume": 0.65,
+    "MinPitch": 1.25,
+    "MaxPitch": 1.42,
+    "MinInterval": 0.07,
+    "SoundKey": "SFX_Attack_Archer",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/explosion_small_01.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.92,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.1,
+    "SoundKey": "SFX_Attack_Mage",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/explosion_small_02.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.92,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.1,
+    "SoundKey": "SFX_Attack_Mage",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/explosion_large_03.wav",
+    "Volume": 0.72,
+    "MinPitch": 0.92,
+    "MaxPitch": 1.08,
+    "MinInterval": 0.1,
+    "SoundKey": "SFX_Attack_Mage",
+    "VariationIndex": 2
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/scissors_cutting_low_chop_06.wav",
+    "Volume": 0.75,
+    "MinPitch": 1.02,
+    "MaxPitch": 1.15,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Lancer",
+    "VariationIndex": 0
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/scissors_cutting_low_chop_07.wav",
+    "Volume": 0.75,
+    "MinPitch": 1.02,
+    "MaxPitch": 1.15,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Lancer",
+    "VariationIndex": 1
+  },
+  {
+    "Channel": 2,
+    "ClipAddress": "Assets/AddressableResources/Audio/Sfx/punch_grit_wet_impact_01.wav",
+    "Volume": 0.75,
+    "MinPitch": 1.02,
+    "MaxPitch": 1.15,
+    "MinInterval": 0.08,
+    "SoundKey": "SFX_Attack_Lancer",
+    "VariationIndex": 2
+  }
+]

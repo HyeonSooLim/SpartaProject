@@ -64,6 +64,13 @@ MonoBehaviour:
     - JsonData
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: e805af7ca5501654196c1f89c2cfc039
+    m_Address: Assets/AddressableResources/Data/Json/SoundData.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JsonData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
   m_SchemaSet:

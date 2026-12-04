@@ -3,7 +3,8 @@
     "rootNamespace": "SpartaGame.Pool",
     "references": [
         "GameArch.Core",
-        "UniTask"
+        "UniTask",
+        "SpartaGame.Data"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

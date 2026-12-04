@@ -115,6 +115,9 @@ namespace SpartaGame.Stage
 
         public void BroadcastCurrentState() => BroadcastStageChanged();
 
+        public string GetStageBgmSoundKey(int stageId)
+            => _dataManager != null && _dataManager.Stages.TryGet(stageId, out var stage) ? stage.BgmSoundKey : null;
+
         public void ClearCurrentMonsters()
         {
             for (int i = 0; i < _activeMonsters.Count; i++)
@@ -162,6 +165,7 @@ namespace SpartaGame.Stage
             var evt = EventPool<StageChangedEvent>.GetEvent();
             evt.StageId = CurrentStageId;
             evt.StageDisplayName = CurrentStageDisplayName;
+            evt.BgmSoundKey = _currentStage?.BgmSoundKey;
             evt.RemainingMonsters = _activeMonsters.Count;
             evt.TotalMonsters = _totalMonstersInStage;
             evt.CanRebirth = CurrentStageId >= _rebirthUnlockStageId;

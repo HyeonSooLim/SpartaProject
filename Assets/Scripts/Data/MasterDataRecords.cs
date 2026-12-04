@@ -19,7 +19,8 @@ namespace SpartaGame.Data
         float AoeRadius,
         AttackType AttackType,
         int UniquePassiveId,
-        bool IsDefault) : IDataKey<int>
+        bool IsDefault,
+        string AttackSoundKey = "") : IDataKey<int>
     {
         [TablePrimaryKey]
         public int Id { get; } = Id;
@@ -53,7 +54,8 @@ namespace SpartaGame.Data
         int MonsterId,
         double HpMultiplier,
         double GoldMultiplier,
-        int NextStageId) : IDataKey<int>
+        int NextStageId,
+        string BgmSoundKey = "") : IDataKey<int>
     {
         [TablePrimaryKey]
         public int StageId { get; } = StageId;
@@ -133,5 +135,30 @@ namespace SpartaGame.Data
 
         [JsonIgnore]
         public int Key => SlotNumber;
+    }
+
+    /// <summary>
+    /// Addressables 오디오 클립 경로와 재생 파라미터를 SoundKey 단위로 묶어 관리하는 사운드 마스터 데이터.
+    /// 동일 SoundKey에 VariationIndex를 달리해 여러 행을 두면 무작위 베리에이션으로 재생됨.
+    /// </summary>
+    [DataTable("SoundData")]
+    public record SoundData(
+        string SoundKey,
+        int VariationIndex,
+        AudioChannel Channel,
+        string ClipAddress,
+        float Volume,
+        float MinPitch,
+        float MaxPitch,
+        float MinInterval) : IDataKey<string>
+    {
+        [TablePrimaryKey(0)]
+        public string SoundKey { get; } = SoundKey;
+
+        [TablePrimaryKey(1)]
+        public int VariationIndex { get; } = VariationIndex;
+
+        [JsonIgnore]
+        public string Key => SoundKey;
     }
 }

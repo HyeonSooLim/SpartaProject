@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b1bc8dd24258bc4090b56f65d50f714, type: 3}
+  m_Name: AudioSettingsConfigSO
+  m_EditorClassIdentifier: SpartaGame.Data::SpartaGame.Data.AudioSettingsConfigSO
+  audioMixer: {fileID: 0}
+  bgmMixerGroup: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  uiMixerGroup: {fileID: 0}
+  masterVolumeParam: MasterVolume
+  bgmVolumeParam: BgmVolume
+  sfxVolumeParam: SfxVolume
+  uiVolumeParam: UiVolume
+  defaultMasterVolume: 1
+  defaultBgmVolume: 0.55
+  defaultSfxVolume: 0.8
+  defaultUiVolume: 0.85
+  bgmFadeDuration: 0.6
+  defaultBgmSoundKey: BGM_World1
+  defaultAttackSoundKey: SFX_Attack_Default

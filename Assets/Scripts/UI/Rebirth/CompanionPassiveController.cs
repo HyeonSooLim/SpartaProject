@@ -22,6 +22,8 @@ namespace SpartaGame.UI
         private readonly List<CompanionPassiveView.PassiveRowDisplayData> _rowBuffer = new(4);
         private double _currentRebirthPoints;
         private int _selectedCompanionId = -1;
+        private bool _isGridOpen;
+        private bool _isDetailOpen;
         private bool _disposed;
 
         public CompanionPassiveController(
@@ -51,13 +53,20 @@ namespace SpartaGame.UI
         {
             if (_disposed || _view == null) return;
             _selectedCompanionId = -1;
+            _isGridOpen = true;
+            _isDetailOpen = false;
             _view.ShowGrid();
             RefreshGrid();
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         public void CloseAll()
         {
             _selectedCompanionId = -1;
+            if (_isGridOpen || _isDetailOpen)
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+            _isGridOpen = false;
+            _isDetailOpen = false;
             if (_view != null)
                 _view.HideAll();
         }
@@ -65,6 +74,11 @@ namespace SpartaGame.UI
         public void CloseDetail()
         {
             _selectedCompanionId = -1;
+            if (_isDetailOpen)
+            {
+                _isDetailOpen = false;
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+            }
             if (_view != null)
                 _view.HideDetail();
             RefreshGrid();
@@ -196,11 +210,17 @@ namespace SpartaGame.UI
             if (!_passiveManager.IsCompanionUnlockedForPassive(c.Id)) return;
 
             _selectedCompanionId = c.Id;
+            _isDetailOpen = true;
             _view.ShowDetail();
             RefreshDetail();
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
-        private void HandleUnlockNextCompanion() => _passiveManager.TryUnlockNextCompanionForPassive();
+        private void HandleUnlockNextCompanion()
+        {
+            bool ok = _passiveManager.TryUnlockNextCompanionForPassive();
+            GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
+        }
 
         private void HandlePassiveRowClicked(int index)
         {
@@ -208,7 +228,8 @@ namespace SpartaGame.UI
             var passives = _passiveManager.GetOrderedPassivesForCompanion(_selectedCompanionId);
             if (index < 0 || index >= passives.Count) return;
 
-            _passiveManager.TryUnlockOrUpgradeCompanionPassive(_selectedCompanionId, passives[index].PassiveId);
+            bool ok = _passiveManager.TryUnlockOrUpgradeCompanionPassive(_selectedCompanionId, passives[index].PassiveId);
+            GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
         }
 
         private void OnCurrencyChanged(CurrencyChangedEvent evt)

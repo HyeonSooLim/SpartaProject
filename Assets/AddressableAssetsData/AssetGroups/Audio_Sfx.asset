@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Audio_Sfx
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Audio_Sfx
+  m_GUID: bdf55428097ec454dacfd8e10df4683e
+  m_SerializeEntries:
+  - m_GUID: 0e884b531421d8d4a864ea9eda1e6042
+    m_Address: Assets/AddressableResources/Audio/Sfx/punch_grit_wet_impact_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2881bfc4306b7f54bbc2aceac8bbea9c
+    m_Address: Assets/AddressableResources/Audio/Sfx/explosion_small_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2bef1c252b37697458b35976149f494c
+    m_Address: Assets/AddressableResources/Audio/Sfx/explosion_large_03.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 40474326ee9ea7245a5d2cf399fe7e63
+    m_Address: Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_03.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48ea2324dcb98d84fa28601e5857132a
+    m_Address: Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4cf5b65f821e0914dbd4beee7c6b085d
+    m_Address: Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 609c0c8b2db74c145ab554c01c20f9dd
+    m_Address: Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_03.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7b7e7b57bba9c764685039e55b2a9bd5
+    m_Address: Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7bbfe675cb702384d85776fb2c729710
+    m_Address: Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_04.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 91c5c612b97bb1948afc62c27a4a29aa
+    m_Address: Assets/AddressableResources/Audio/Sfx/scissors_cutting_low_chop_07.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98c5c750dea755d4e821a728ee2f4f0f
+    m_Address: Assets/AddressableResources/Audio/Sfx/explosion_small_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b6107b5e0fb562e4d965c87390d5402c
+    m_Address: Assets/AddressableResources/Audio/Sfx/punch_slap_whack_hit_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cb0a4b4cc7a33bc46837f1f87764d6b5
+    m_Address: Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_05.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d5aa5759344bc964f9b0df206f182e35
+    m_Address: Assets/AddressableResources/Audio/Sfx/scissors_cutting_low_chop_06.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e519e26298e5e864fb407f346be7543f
+    m_Address: Assets/AddressableResources/Audio/Sfx/whoosh_swish_small_04.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4a86c35c9eab78c428de9680b2a6d44d, type: 2}
+    - {fileID: 11400000, guid: bd7987de407c83b4cb57143e79cc86a2, type: 2}
+    m_SchemaDisplayOrder:
+    - Audio_Sfx_BundledAssetGroupSchema
+    - Audio_Sfx_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

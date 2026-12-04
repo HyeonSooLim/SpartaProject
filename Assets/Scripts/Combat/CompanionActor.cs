@@ -257,10 +257,12 @@ namespace SpartaGame.Combat
         {
             var evt = EventPool<CompanionAttackedEvent>.GetEvent();
             evt.CompanionId = Data.Id;
+            evt.Role = Data.Role;
             evt.AttackType = Data.AttackType;
             evt.StartPosition = transform.position;
             evt.TargetPosition = targetPos;
             evt.EffectAddress = Data.EffectAddress;
+            evt.AttackSoundKey = Data.AttackSoundKey;
             evt.AoeRadius = aoeRadius;
             EventManager.Broadcast(evt);
             EventPool<CompanionAttackedEvent>.ReturnEvent(evt);

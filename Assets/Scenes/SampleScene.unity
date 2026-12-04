@@ -614,6 +614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpartaGame.Core.GameBootstrap
   balanceConfig: {fileID: 11400000, guid: 44bdf1e5062fa224d8951c1375f9dbe1, type: 2}
+  audioSettingsConfig: {fileID: 11400000, guid: cad34e2b9350fdb4fbc61c6cbfd342f0, type: 2}
   partyAnchor: {fileID: 1636826906}
   stageAnchor: {fileID: 1136087845}
   formationCellSpacing: 1.15

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Progression;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace SpartaGame.UI
         private readonly Func<string, Sprite> _loadSprite;
         private readonly List<CompanionData> _currentOffers = new(2);
         private readonly List<CompanionPickView.OfferDisplayData> _displayBuffer = new(2);
+        private bool _isOpen;
         private bool _disposed;
 
         public CompanionPickController(
@@ -61,10 +63,20 @@ namespace SpartaGame.UI
             }
 
             _view.Show(_displayBuffer);
+            _isOpen = true;
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         public void Close()
         {
+            if (_isOpen)
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+            HideInternal();
+        }
+
+        private void HideInternal()
+        {
+            _isOpen = false;
             if (_view != null)
                 _view.Hide();
             _currentOffers.Clear();
@@ -75,8 +87,9 @@ namespace SpartaGame.UI
             if (index < 0 || index >= _currentOffers.Count) return;
 
             var chosen = _currentOffers[index];
-            _upgradeManager.TryRecruitCompanion(chosen.Id, out _);
-            Close();
+            bool recruited = _upgradeManager.TryRecruitCompanion(chosen.Id, out _);
+            GameEventDispatcher.PublishUiSfx(recruited ? UiSfxType.Confirm : UiSfxType.Error);
+            HideInternal();
         }
 
         public void Dispose()

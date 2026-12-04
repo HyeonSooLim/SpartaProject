@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GameArch.EventBus;
 using SpartaGame.Core;
+using SpartaGame.Data;
 using SpartaGame.Formation;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace SpartaGame.UI
         private int _selectedRow = -1;
         private int _selectedCol = -1;
         private string _statusHint = "칸을 터치해 동료를 이동하거나 교체하세요 (중앙 용사 고정)";
+        private bool _isOpen;
         private bool _disposed;
 
         public FormationController(
@@ -48,13 +50,20 @@ namespace SpartaGame.UI
             if (_disposed || _view == null) return;
             ClearSelection();
             _statusHint = "빈칸→동료, 동료→빈칸, 동료→동료 터치로 배치 변경 (중앙 고정)";
+            _isOpen = true;
             _view.Show();
             Refresh();
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         public void Close()
         {
             ClearSelection();
+            if (_isOpen)
+            {
+                _isOpen = false;
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+            }
             if (_view != null)
                 _view.Hide();
         }
@@ -103,6 +112,7 @@ namespace SpartaGame.UI
             if (grid.IsPlayerFixedCell(row, col))
             {
                 _statusHint = "중앙(1,1) 용사는 고정 위치이므로 이동할 수 없습니다.";
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Error);
                 Refresh();
                 return;
             }
@@ -115,6 +125,7 @@ namespace SpartaGame.UI
                 _statusHint = firstActor?.Data != null
                     ? $"'{firstActor.Data.Name}' 선택됨 → 이동할 빈칸 또는 교체할 동료를 터치하세요."
                     : "빈칸 선택됨 → 이동시킬 동료를 터치하세요.";
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Click);
                 Refresh();
                 return;
             }
@@ -123,6 +134,7 @@ namespace SpartaGame.UI
             {
                 ClearSelection();
                 _statusHint = "선택이 취소되었습니다.";
+                GameEventDispatcher.PublishUiSfx(UiSfxType.Click);
                 Refresh();
                 return;
             }
@@ -132,6 +144,7 @@ namespace SpartaGame.UI
             _statusHint = moved
                 ? "진형이 변경되었습니다."
                 : "빈칸끼리는 이동할 수 없습니다. 동료를 포함한 칸을 선택하세요.";
+            GameEventDispatcher.PublishUiSfx(moved ? UiSfxType.Confirm : UiSfxType.Error);
             Refresh();
         }
 

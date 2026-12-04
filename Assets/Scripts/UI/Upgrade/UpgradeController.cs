@@ -123,7 +123,8 @@ namespace SpartaGame.UI
         {
             var companions = _upgradeManager.ActiveCompanions;
             if (index < 0 || index >= companions.Count) return;
-            _upgradeManager.TryLevelUpCompanion(companions[index]);
+            bool upgraded = _upgradeManager.TryLevelUpCompanion(companions[index]);
+            GameEventDispatcher.PublishUiSfx(upgraded ? UiSfxType.Confirm : UiSfxType.Error);
         }
 
         private void HandleRecruitClicked() => _openRecruitAction?.Invoke();

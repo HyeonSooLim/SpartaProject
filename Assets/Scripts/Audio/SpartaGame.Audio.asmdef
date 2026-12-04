@@ -1,0 +1,20 @@
+{
+    "name": "SpartaGame.Audio",
+    "rootNamespace": "SpartaGame.Audio",
+    "references": [
+        "GameArch.Core",
+        "UniTask",
+        "SpartaGame.Data",
+        "SpartaGame.Core",
+        "SpartaGame.Pool"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

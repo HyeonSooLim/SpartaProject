@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using GameArch.Pool;
+using SpartaGame.Audio;
 using SpartaGame.Combat;
 using SpartaGame.Core;
 using SpartaGame.Data;
@@ -24,6 +25,7 @@ namespace SpartaGame.App
     {
         [Header("Configuration")]
         [SerializeField] private GameBalanceConfigSO balanceConfig;
+        [SerializeField] private AudioSettingsConfigSO audioSettingsConfig;
 
         [Header("Scene Anchors")]
         [SerializeField] private Transform partyAnchor;
@@ -45,6 +47,8 @@ namespace SpartaGame.App
         public TickManager TickManager { get; private set; }
         public GameObjectPool ObjectPool { get; private set; }
         public AudioSourcePool AudioPool { get; private set; }
+        public AudioManager AudioManager { get; private set; }
+        public GameAudioController AudioController { get; private set; }
         public CombatVfxController VfxController { get; private set; }
         public GameDataManager DataManager { get; private set; }
         public CurrencyManager CurrencyManager { get; private set; }
@@ -92,9 +96,20 @@ namespace SpartaGame.App
                 LoadingService.Enqueue("동료 리소스를 준비하는 중", PreloadCompanionsAsync, weight: 2.5f);
                 LoadingService.Enqueue("스테이지 몬스터를 준비하는 중", PreloadStageAsync, weight: 2f);
                 LoadingService.Enqueue("인터페이스를 구성하는 중", PreloadUIAsync, weight: 2.5f);
+                LoadingService.Enqueue("사운드 리소스를 준비하는 중", PreloadAudioAsync, weight: 1.5f);
                 LoadingService.Enqueue("전투 준비를 마치는 중", SetupWorldAndUIAsync, weight: 1f);
 
-                bool loaded = await LoadingService.RunAsync(_destroyToken, onBeforeFadeOut: () => IsInitialized = true);
+                bool loaded = await LoadingService.RunAsync(_destroyToken, onBeforeFadeOut: () =>
+                {
+                    IsInitialized = true;
+                    if (AudioManager != null && !AudioManager.IsBgmPlaying)
+                    {
+                        string bgmKey = StageManager?.GetStageBgmSoundKey(StartStageId);
+                        if (string.IsNullOrEmpty(bgmKey))
+                            bgmKey = audioSettingsConfig != null ? audioSettingsConfig.defaultBgmSoundKey : "BGM_World1";
+                        AudioManager.PlayBgmByKey(bgmKey);
+                    }
+                });
                 if (loaded)
                 {
                     Debug.Log($"[GameBootstrap] 초기화 완료! Stage={StageManager.CurrentStageDisplayName}, Companions={FormationManager.ActiveCompanions.Count}");
@@ -116,6 +131,13 @@ namespace SpartaGame.App
 
             int rebirthStageId = balanceConfig != null ? balanceConfig.rebirthUnlockStageId : 103;
             int baseSlots = balanceConfig != null ? balanceConfig.initialMaxCompanionSlots : 3;
+
+            AudioManager = new AudioManager(AudioPool, DataManager.Sounds, audioSettingsConfig);
+            string defaultAttackKey = audioSettingsConfig != null ? audioSettingsConfig.defaultAttackSoundKey : "SFX_Attack_Default";
+            AudioController = new GameAudioController(
+                AudioManager,
+                defaultAttackKey,
+                companionId => DataManager.Companions.TryGet(companionId, out var c) ? c.AttackSoundKey : null);
 
             StageManager = new StageManager(DataManager, ObjectPool, stageAnchor, rebirthStageId);
             FormationManager = new FormationManager(
@@ -153,6 +175,35 @@ namespace SpartaGame.App
                 : UniTask.CompletedTask;
         }
 
+        private UniTask PreloadAudioAsync()
+        {
+            if (AudioManager == null)
+                return UniTask.CompletedTask;
+
+            var keys = new List<string>(10);
+            var uiKeys = AudioManager.AllUiSoundKeys;
+            for (int i = 0; i < uiKeys.Count; i++)
+                keys.Add(uiKeys[i]);
+
+            string startBgmKey = StageManager?.GetStageBgmSoundKey(StartStageId);
+            if (string.IsNullOrEmpty(startBgmKey))
+                startBgmKey = audioSettingsConfig != null ? audioSettingsConfig.defaultBgmSoundKey : "BGM_World1";
+            if (!string.IsNullOrEmpty(startBgmKey))
+                keys.Add(startBgmKey);
+
+            if (DataManager != null && DataManager.Companions.TryGet(DefaultCompanionId, out var defaultCompanion) &&
+                !string.IsNullOrEmpty(defaultCompanion.AttackSoundKey))
+            {
+                keys.Add(defaultCompanion.AttackSoundKey);
+            }
+
+            string defaultAttackKey = audioSettingsConfig != null ? audioSettingsConfig.defaultAttackSoundKey : "SFX_Attack_Default";
+            if (!string.IsNullOrEmpty(defaultAttackKey))
+                keys.Add(defaultAttackKey);
+
+            return AudioManager.PreloadSoundKeysAsync(keys, _destroyToken);
+        }
+
         private async UniTask SetupWorldAndUIAsync()
         {
             if (DataManager.Companions.TryGet(DefaultCompanionId, out var defaultCompanion))
@@ -186,6 +237,8 @@ namespace SpartaGame.App
             StageManager?.ClearCurrentMonsters();
             FormationManager?.ClearAllCompanions();
             ObjectPool?.Dispose();
+            AudioController?.Dispose();
+            AudioManager?.Dispose();
             AudioPool?.Dispose();
             _tickablePoolHook?.ClearCache();
             TickManager?.Clear();

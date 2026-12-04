@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Audio_Ui
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Audio_Ui
+  m_GUID: d5ae9136ab0645c46b14ed6c44dcf98a
+  m_SerializeEntries:
+  - m_GUID: 0bdca6464ca46d540a034dceeffb5b20
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_click_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0befa47721340364eb3a923f5af27cd9
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_03.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 51c4bade8a1405a42bc19e1313d8bdeb
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_cancel_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 52194314e93a4a14d9eae0d32865bee0
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 56aba4a7793ee2b41a4ab5c3aedc9543
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_error_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6f5a7a5fb10c2274c96bfcb0e0a62b64
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_confirm_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7cfb4183bc5a7144486091893a22097a
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_popup_message_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8e90a86e307aebd478e6420e1bb014aa
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_cancel_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc554641e05f38f4891bd5606b4442a8
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_error_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c2ca247bde920a34b8eb0b000255ea32
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_popup_message_01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ca6775c93f8e7624fae51f09666e9a1b
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_click_03.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f5b0195c1605a1d4ebc88558d94c9b3f
+    m_Address: Assets/AddressableResources/Audio/Ui/ui_menu_button_click_02.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 99b78cd616a72b0408b3d6fed317aadd, type: 2}
+    - {fileID: 11400000, guid: 74efe135a632d2e488e533da1aad5270, type: 2}
+    m_SchemaDisplayOrder:
+    - Audio_Ui_BundledAssetGroupSchema
+    - Audio_Ui_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

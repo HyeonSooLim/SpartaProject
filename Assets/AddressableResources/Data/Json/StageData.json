@@ -7,6 +7,7 @@
     "HpMultiplier": 1.0,
     "GoldMultiplier": 1.0,
     "NextStageId": 102,
+    "BgmSoundKey": "BGM_World1",
     "StageId": 101
   },
   {
@@ -17,6 +18,7 @@
     "HpMultiplier": 1.2,
     "GoldMultiplier": 1.25,
     "NextStageId": 103,
+    "BgmSoundKey": "BGM_World1",
     "StageId": 102
   },
   {
@@ -27,6 +29,7 @@
     "HpMultiplier": 1.5,
     "GoldMultiplier": 1.6,
     "NextStageId": 104,
+    "BgmSoundKey": "BGM_World1",
     "StageId": 103
   },
   {
@@ -37,6 +40,7 @@
     "HpMultiplier": 2.2,
     "GoldMultiplier": 2.2,
     "NextStageId": 105,
+    "BgmSoundKey": "BGM_World1",
     "StageId": 104
   },
   {
@@ -47,6 +51,7 @@
     "HpMultiplier": 3.2,
     "GoldMultiplier": 3.0,
     "NextStageId": 105,
+    "BgmSoundKey": "BGM_World1",
     "StageId": 105
   }
 ]

@@ -25,6 +25,7 @@ namespace SpartaGame.Core
     {
         public int StageId;
         public string StageDisplayName;
+        public string BgmSoundKey;
         public int RemainingMonsters;
         public int TotalMonsters;
         public bool CanRebirth;
@@ -34,6 +35,7 @@ namespace SpartaGame.Core
             base.Reset();
             StageId = 0;
             StageDisplayName = null;
+            BgmSoundKey = null;
             RemainingMonsters = 0;
             TotalMonsters = 0;
             CanRebirth = false;
@@ -43,20 +45,24 @@ namespace SpartaGame.Core
     public sealed class CompanionAttackedEvent : GameEvent
     {
         public int CompanionId;
+        public CompanionRole Role;
         public AttackType AttackType;
         public Vector3 StartPosition;
         public Vector3 TargetPosition;
         public string EffectAddress;
+        public string AttackSoundKey;
         public float AoeRadius;
 
         public override void Reset()
         {
             base.Reset();
             CompanionId = 0;
+            Role = CompanionRole.Hero;
             AttackType = AttackType.Single;
             StartPosition = Vector3.zero;
             TargetPosition = Vector3.zero;
             EffectAddress = null;
+            AttackSoundKey = null;
             AoeRadius = 0f;
         }
     }
@@ -232,6 +238,32 @@ namespace SpartaGame.Core
         {
             base.Reset();
             ErrorMessage = null;
+        }
+    }
+
+    public sealed class UiSfxEvent : GameEvent
+    {
+        public UiSfxType SfxType;
+
+        public override void Reset()
+        {
+            base.Reset();
+            SfxType = UiSfxType.Click;
+        }
+    }
+
+    public sealed class AudioVolumeChangedEvent : GameEvent
+    {
+        public AudioChannel Channel;
+        public float Volume;
+        public bool IsMuted;
+
+        public override void Reset()
+        {
+            base.Reset();
+            Channel = AudioChannel.Master;
+            Volume = 1f;
+            IsMuted = false;
         }
     }
 }

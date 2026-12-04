@@ -68,8 +68,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3fadfe25c5d347a40b59eb3ec2defead, type: 2}
   - {fileID: 11400000, guid: 49243e6cbd3029045bec03e44bb66288, type: 2}
   - {fileID: 11400000, guid: 0f60d1542cbf5ca4084aff535f5e9dbe, type: 2}
+  - {fileID: 11400000, guid: a2d48f8d493672c4eb48a3123b3814f6, type: 2}
   - {fileID: 11400000, guid: ef163c950c0c10f4893a20919befd1b5, type: 2}
   - {fileID: 11400000, guid: 868f60afae4808b4fb2303d4f5ee4871, type: 2}
+  - {fileID: 11400000, guid: 4ae3bf7b8c3421742ba01e8de514ce75, type: 2}
+  - {fileID: 11400000, guid: 1c8c9080a9115214bacca18fc8f09010, type: 2}
   - {fileID: 11400000, guid: 7de324baeb1087c428a3bc51c540f59b, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
