@@ -18,6 +18,7 @@ namespace SpartaGame.Formation
     {
         private readonly GameBalanceConfigSO _balanceConfig;
         private readonly GameObjectPool _objectPool;
+        private readonly SpriteAtlasPool _atlasPool;
         private readonly Transform _partyAnchor;
         private readonly float _cellSpacing;
         private readonly Func<IReadOnlyList<MonsterActor>> _getAliveMonsters;
@@ -30,12 +31,14 @@ namespace SpartaGame.Formation
         public FormationManager(
             GameBalanceConfigSO balanceConfig,
             GameObjectPool objectPool,
+            SpriteAtlasPool atlasPool,
             Transform partyAnchor,
             float cellSpacing,
             Func<IReadOnlyList<MonsterActor>> getAliveMonsters)
         {
             _balanceConfig = balanceConfig;
             _objectPool = objectPool;
+            _atlasPool = atlasPool;
             _partyAnchor = partyAnchor;
             _cellSpacing = cellSpacing;
             _getAliveMonsters = getAliveMonsters;
@@ -52,7 +55,7 @@ namespace SpartaGame.Formation
             int defaultCompanionId,
             CancellationToken ct = default)
         {
-            if (dataManager == null || _objectPool == null) return;
+            if (dataManager == null || _objectPool == null || _atlasPool == null) return;
 
             var prefabAddresses = new List<string>(2);
             var spriteAddresses = new List<string>(8);
@@ -74,7 +77,7 @@ namespace SpartaGame.Formation
             }
 
             await _objectPool.PreloadPrefabsAsync(prefabAddresses, ct);
-            await _objectPool.PreloadSpritesAsync(spriteAddresses, ct);
+            await _atlasPool.PreloadSpritesAsync(spriteAddresses, ct);
         }
 
         public Vector3 GetWorldPosition(int row, int col)

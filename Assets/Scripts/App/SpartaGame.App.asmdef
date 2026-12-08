@@ -12,7 +12,8 @@
         "SpartaGame.Stage",
         "SpartaGame.Formation",
         "SpartaGame.UI",
-        "SpartaGame.Audio"
+        "SpartaGame.Audio",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

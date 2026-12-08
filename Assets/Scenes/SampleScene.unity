@@ -620,7 +620,11 @@ MonoBehaviour:
   formationCellSpacing: 1.15
   uiRoot: {fileID: 1137643541}
   loadingFadeOutDuration: 0.3
-  useJsonData: 0
+  useJsonData: 1
+  preloadAtlasKeys:
+  - UI_Common
+  - UI_Icons
+  iconAtlasKey: UI_Icons
 --- !u!4 &1155725746
 Transform:
   m_ObjectHideFlags: 0

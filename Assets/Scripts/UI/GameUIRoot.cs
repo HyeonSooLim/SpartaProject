@@ -56,6 +56,7 @@ namespace SpartaGame.UI
         /// </summary>
         public void Initialize(
             GameObjectPool objectPool,
+            SpriteAtlasPool atlasPool,
             FormationManager formationManager,
             UpgradeManager upgradeManager,
             PassiveManager passiveManager,
@@ -74,7 +75,7 @@ namespace SpartaGame.UI
             var rebirthView = RentAndTrack<RebirthView>(rebirthAddress, parent);
             var companionPassiveView = RentAndTrack<CompanionPassiveView>(companionPassiveAddress, parent);
 
-            Func<string, Sprite> loadSprite = _objectPool.LoadSprite;
+            Func<string, Sprite> loadSprite = atlasPool != null ? atlasPool.LoadSprite : null;
 
             _companionPickController = new CompanionPickController(companionPickView, upgradeManager, loadSprite);
             _formationController = new FormationController(formationView, formationManager, loadSprite);

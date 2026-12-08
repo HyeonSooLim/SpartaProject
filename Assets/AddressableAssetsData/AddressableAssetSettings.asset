@@ -55,9 +55,9 @@ MonoBehaviour:
   m_CheckForContentUpdateRestrictionsOption: 0
   m_MonoScriptBundleCustomNaming: 
   m_RemoteCatalogBuildPath:
-    m_Id: c0f8f4e3573dd4d49bad1d9cf7f09fdb
+    m_Id: b53c64832462c1b47bf089895230dabe
   m_RemoteCatalogLoadPath:
-    m_Id: 
+    m_Id: 84357aa3b6063024285a9c9070042e72
   m_ContentStateBuildPathProfileVariableName: <default settings path>
   m_CustomContentStateBuildPath: 
   m_ContentStateBuildPath: 
@@ -68,12 +68,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9be95090e64163f42b04fa3e5f348c33, type: 2}
   - {fileID: 11400000, guid: 3fadfe25c5d347a40b59eb3ec2defead, type: 2}
   - {fileID: 11400000, guid: 49243e6cbd3029045bec03e44bb66288, type: 2}
-  - {fileID: 11400000, guid: 0f60d1542cbf5ca4084aff535f5e9dbe, type: 2}
   - {fileID: 11400000, guid: a2d48f8d493672c4eb48a3123b3814f6, type: 2}
   - {fileID: 11400000, guid: ef163c950c0c10f4893a20919befd1b5, type: 2}
   - {fileID: 11400000, guid: 868f60afae4808b4fb2303d4f5ee4871, type: 2}
   - {fileID: 11400000, guid: 4ae3bf7b8c3421742ba01e8de514ce75, type: 2}
   - {fileID: 11400000, guid: 1c8c9080a9115214bacca18fc8f09010, type: 2}
+  - {fileID: 11400000, guid: 83175597a4bc1af499bfbd307bee823b, type: 2}
   - {fileID: 11400000, guid: 7de324baeb1087c428a3bc51c540f59b, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -88,6 +88,20 @@ MonoBehaviour:
         m_Value: '[UnityEditor.EditorUserBuildSettings.activeBuildTarget]'
       - m_Id: 3ceb53bc707cb114588490acb2bd7b54
         m_Value: <undefined>
+      - m_Id: 84357aa3b6063024285a9c9070042e72
+        m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
+      - m_Id: b53c64832462c1b47bf089895230dabe
+        m_Value: '[UnityEngine.AddressableAssets.Addressables.BuildPath]/[BuildTarget]'
+      - m_Id: c0f8f4e3573dd4d49bad1d9cf7f09fdb
+        m_Value: 'ServerData/[BuildTarget]'
+    - m_InheritedParent: 
+      m_Id: cab1df44649983246b1782a81729d22a
+      m_ProfileName: CDN
+      m_Values:
+      - m_Id: 2f687aa6c4f88564685ebd1f1ff33dc0
+        m_Value: '[UnityEditor.EditorUserBuildSettings.activeBuildTarget]'
+      - m_Id: 3ceb53bc707cb114588490acb2bd7b54
+        m_Value: '123/[BuildTarget]'
       - m_Id: 84357aa3b6063024285a9c9070042e72
         m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
       - m_Id: b53c64832462c1b47bf089895230dabe
@@ -124,13 +138,13 @@ MonoBehaviour:
   m_CertificateHandlerType:
     m_AssemblyName: 
     m_ClassName: 
-  m_ActivePlayerDataBuilderIndex: 2
+  m_ActivePlayerDataBuilderIndex: 3
   m_DataBuilders:
   - {fileID: 11400000, guid: b9526075ffef93141a46fa577c990883, type: 2}
   - {fileID: 11400000, guid: 8cc0aaf8a385c244287a94fe8005026f, type: 2}
   - {fileID: 11400000, guid: 26a1694cb742e3e42aafa13f0be1e047, type: 2}
   - {fileID: 11400000, guid: df00c2d4bf85eec409eda3f8ae295fd3, type: 2}
-  m_ActiveProfileId: 6c03e3496c5d6184e8681e4ea26d566a
+  m_ActiveProfileId: cab1df44649983246b1782a81729d22a
   m_ContentDirectoryCatalogNameMigrated: 0
   m_CatalogFormatMigrated: 1
   m_CrcCachedBundleFlagMigrated: 1

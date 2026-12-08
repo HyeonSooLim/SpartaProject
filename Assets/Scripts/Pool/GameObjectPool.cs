@@ -25,7 +25,6 @@ namespace SpartaGame.Pool
         private readonly Transform _poolRoot;
         private readonly Dictionary<string, PoolBucket> _buckets = new(StringComparer.Ordinal);
         private readonly Dictionary<int, string> _activeInstances = new();
-        private readonly Dictionary<string, Sprite> _spriteCache = new(StringComparer.Ordinal);
         private readonly Dictionary<int, IPoolable[]> _poolableCache = new();
         private readonly List<IPoolLifecycleHook> _lifecycleHooks = new();
         private bool _disposed;
@@ -44,7 +43,10 @@ namespace SpartaGame.Pool
             }
         }
 
-        public GameObjectPool(ResourcePool resourcePool, Transform poolRoot = null, IPoolLifecycleHook lifecycleHook = null)
+        public GameObjectPool(
+            ResourcePool resourcePool,
+            Transform poolRoot = null,
+            IPoolLifecycleHook lifecycleHook = null)
         {
             _resourcePool = resourcePool ?? throw new ArgumentNullException(nameof(resourcePool));
             if (lifecycleHook != null)
@@ -141,37 +143,6 @@ namespace SpartaGame.Pool
         }
 
         /// <summary>
-        /// Addressables Sprite 에셋을 비동기로 사전 로드해 캐싱함.
-        /// </summary>
-        public async UniTask<bool> PreloadSpriteAsync(string address)
-        {
-            if (_disposed || string.IsNullOrEmpty(address)) return false;
-            if (_spriteCache.ContainsKey(address)) return true;
-
-            var sprite = await _resourcePool.LoadAsync<Sprite>(address, suppressErrorLog: true);
-            if (sprite == null)
-            {
-                Debug.LogWarning($"[GameObjectPool] Failed to preload sprite for address: {address}");
-                return false;
-            }
-
-            if (_disposed)
-            {
-                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
-                return false;
-            }
-
-            if (_spriteCache.ContainsKey(address))
-            {
-                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
-                return true;
-            }
-
-            _spriteCache[address] = sprite;
-            return true;
-        }
-
-        /// <summary>
         /// 여러 Addressables 프리팹을 순차 비동기 프리로드함.
         /// </summary>
         public async UniTask PreloadPrefabsAsync(
@@ -187,26 +158,6 @@ namespace SpartaGame.Pool
 
                 ct.ThrowIfCancellationRequested();
                 await PreloadPrefabAsync(addr);
-                ct.ThrowIfCancellationRequested();
-            }
-        }
-
-        /// <summary>
-        /// 여러 Addressables Sprite 에셋을 순차 비동기 프리로드함.
-        /// </summary>
-        public async UniTask PreloadSpritesAsync(
-            IReadOnlyList<string> addresses,
-            CancellationToken ct = default)
-        {
-            if (_disposed || addresses == null) return;
-
-            for (int i = 0; i < addresses.Count; i++)
-            {
-                string addr = addresses[i];
-                if (string.IsNullOrEmpty(addr)) continue;
-
-                ct.ThrowIfCancellationRequested();
-                await PreloadSpriteAsync(addr);
                 ct.ThrowIfCancellationRequested();
             }
         }
@@ -253,25 +204,6 @@ namespace SpartaGame.Pool
             bucket.Inactive.Push(instance);
         }
 
-        /// <summary>
-        /// Addressables 주소에 해당하는 Sprite 에셋을 1회만 로드하여 캐싱하고 반환함.
-        /// </summary>
-        public Sprite LoadSprite(string address)
-        {
-            if (_disposed || string.IsNullOrEmpty(address)) return null;
-            if (_spriteCache.TryGetValue(address, out var cached)) return cached;
-
-            var sprite = _resourcePool.Load<Sprite>(address, suppressErrorLog: true);
-            if (sprite == null)
-            {
-                Debug.LogWarning($"[GameObjectPool] Failed to load sprite for address: {address}");
-                return null;
-            }
-
-            _spriteCache[address] = sprite;
-            return sprite;
-        }
-
         public void ReleaseBucket(string address)
         {
             if (string.IsNullOrEmpty(address) || !_buckets.TryGetValue(address, out var bucket))
@@ -306,12 +238,6 @@ namespace SpartaGame.Pool
             _buckets.Clear();
             _activeInstances.Clear();
             _poolableCache.Clear();
-
-            foreach (var address in _spriteCache.Keys)
-            {
-                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
-            }
-            _spriteCache.Clear();
 
             if (_poolRoot != null)
                 Object.Destroy(_poolRoot.gameObject);

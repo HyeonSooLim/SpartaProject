@@ -39,6 +39,10 @@ namespace SpartaGame.App
         [Header("Data")]
         [SerializeField] bool useJsonData = true;
 
+        [Header("Sprite Atlases")]
+        [SerializeField] private string[] preloadAtlasKeys = { "UI_Common", "UI_Icons" };
+        [SerializeField] private string iconAtlasKey = "UI_Icons";
+
         private ResourcePool _resourcePool;
         private TickablePoolHook _tickablePoolHook;
         private CancellationToken _destroyToken;
@@ -48,6 +52,7 @@ namespace SpartaGame.App
 
         public GameBalanceConfigSO BalanceConfig => balanceConfig;
         public TickManager TickManager { get; private set; }
+        public SpriteAtlasPool AtlasPool { get; private set; }
         public GameObjectPool ObjectPool { get; private set; }
         public AudioSourcePool AudioPool { get; private set; }
         public AudioManager AudioManager { get; private set; }
@@ -85,6 +90,7 @@ namespace SpartaGame.App
                 TickManager = new TickManager();
                 _tickablePoolHook = new TickablePoolHook(TickManager);
                 ObjectPool = new GameObjectPool(_resourcePool, lifecycleHook: _tickablePoolHook);
+                AtlasPool = new SpriteAtlasPool(_resourcePool, defaultAtlasKey: iconAtlasKey);
                 AudioPool = new AudioSourcePool(_resourcePool);
                 VfxController = new CombatVfxController(ObjectPool);
 
@@ -96,6 +102,7 @@ namespace SpartaGame.App
                 };
 
                 LoadingService.Enqueue("게임 데이터를 불러오는 중", LoadMasterDataAndBuildManagersAsync, weight: 2f);
+                LoadingService.Enqueue("UI 아틀라스를 준비하는 중", PreloadAtlasesAsync, weight: 1.5f);
                 LoadingService.Enqueue("동료 리소스를 준비하는 중", PreloadCompanionsAsync, weight: 2.5f);
                 LoadingService.Enqueue("스테이지 몬스터를 준비하는 중", PreloadStageAsync, weight: 2f);
                 LoadingService.Enqueue("인터페이스를 구성하는 중", PreloadUIAsync, weight: 2.5f);
@@ -116,6 +123,11 @@ namespace SpartaGame.App
                 if (loaded)
                 {
                     Debug.Log($"[GameBootstrap] 초기화 완료! Stage={StageManager.CurrentStageDisplayName}, Companions={FormationManager.ActiveCompanions.Count}");
+
+#if UNITY_EDITOR
+                    // 에디터에서 테스트할 때만 셰이더 복구 실행
+                    AddressableEditorShaderFix.FixAllShadersInScene();
+#endif
                 }
             }
             catch (OperationCanceledException)
@@ -147,6 +159,7 @@ namespace SpartaGame.App
             FormationManager = new FormationManager(
                 balanceConfig,
                 ObjectPool,
+                AtlasPool,
                 partyAnchor,
                 formationCellSpacing,
                 () => StageManager?.ActiveMonsters);
@@ -160,6 +173,13 @@ namespace SpartaGame.App
                 PassiveManager,
                 () => StageManager != null ? StageManager.CurrentStageId : 101,
                 stageId => StageManager?.LoadStage(stageId));
+        }
+
+        private UniTask PreloadAtlasesAsync()
+        {
+            return AtlasPool != null
+                ? AtlasPool.PreloadAtlasesAsync(preloadAtlasKeys, _destroyToken)
+                : UniTask.CompletedTask;
         }
 
         private UniTask PreloadCompanionsAsync()
@@ -221,6 +241,7 @@ namespace SpartaGame.App
             {
                 uiRoot.Initialize(
                     ObjectPool,
+                    AtlasPool,
                     FormationManager,
                     UpgradeManager,
                     PassiveManager,
@@ -241,6 +262,7 @@ namespace SpartaGame.App
             StageManager?.ClearCurrentMonsters();
             FormationManager?.ClearAllCompanions();
             ObjectPool?.Dispose();
+            AtlasPool?.Dispose();
             AudioController?.Dispose();
             AudioManager?.Dispose();
             AudioPool?.Dispose();
