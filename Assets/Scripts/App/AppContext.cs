@@ -21,6 +21,7 @@ namespace SpartaGame.App
         public GameBalanceConfigSO BalanceConfig { get; }
         public AudioSettingsConfigSO AudioSettingsConfig { get; }
         public AudioManager AudioManager { get; private set; }
+        public GameAudioController AudioController { get; private set; }
 
         public AppContext(
             ResourcePool globalResourcePool,
@@ -45,6 +46,11 @@ namespace SpartaGame.App
         internal void SetAudioManager(AudioManager audioManager)
         {
             AudioManager = audioManager;
+        }
+
+        internal void SetAudioController(GameAudioController audioController)
+        {
+            AudioController = audioController;
         }
     }
 }

@@ -6,11 +6,11 @@ namespace SpartaGame.Audio
 {
     /// <summary>
     /// EventBus의 UI·전투·스테이지·동료 영입 이벤트를 구독해 AudioManager로 사운드 재생 및 동적 프리로드를 중개하는 컨트롤러.
+    /// BaseScene의 AppBootstrap에서 앱 전역 수명주기로 생성·관리됨.
     /// </summary>
     public sealed class GameAudioController : IDisposable
     {
         private readonly AudioManager _audioManager;
-        private readonly string _defaultAttackSoundKey;
         private readonly Func<int, string> _getCompanionAttackSoundKey;
         private readonly string[] _singleKeyBuffer = new string[1];
         private readonly EventScope _events = new();
@@ -18,13 +18,9 @@ namespace SpartaGame.Audio
 
         public GameAudioController(
             AudioManager audioManager,
-            string defaultAttackSoundKey = "SFX_Attack_Default",
             Func<int, string> getCompanionAttackSoundKey = null)
         {
             _audioManager = audioManager ?? throw new ArgumentNullException(nameof(audioManager));
-            _defaultAttackSoundKey = string.IsNullOrEmpty(defaultAttackSoundKey)
-                ? "SFX_Attack_Default"
-                : defaultAttackSoundKey;
             _getCompanionAttackSoundKey = getCompanionAttackSoundKey;
 
             _events
@@ -42,11 +38,10 @@ namespace SpartaGame.Audio
 
         private void OnCompanionAttacked(CompanionAttackedEvent evt)
         {
-            if (_disposed || evt == null) return;
-            string soundKey = string.IsNullOrEmpty(evt.AttackSoundKey)
-                ? _defaultAttackSoundKey
-                : evt.AttackSoundKey;
-            _audioManager.PlayByKey(soundKey);
+            if (_disposed || evt == null || string.IsNullOrEmpty(evt.AttackSoundKey))
+                return;
+
+            _audioManager.PlayByKey(evt.AttackSoundKey);
         }
 
         private void OnStageChanged(StageChangedEvent evt)

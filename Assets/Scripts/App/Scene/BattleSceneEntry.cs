@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SpartaGame.Audio;
 using SpartaGame.Combat;
 using SpartaGame.Core;
 using SpartaGame.Formation;
@@ -36,7 +35,6 @@ namespace SpartaGame.App
 
         protected override bool UseTickManager => true;
 
-        public GameAudioController AudioController { get; private set; }
         public CombatVfxController VfxController { get; private set; }
         public CurrencyManager CurrencyManager { get; private set; }
         public StageManager StageManager { get; private set; }
@@ -66,19 +64,12 @@ namespace SpartaGame.App
         {
             var dataManager = app.DataManager;
             var balanceConfig = app.BalanceConfig;
-            var audioConfig = app.AudioSettingsConfig;
 
             int rebirthStageId = balanceConfig != null ? balanceConfig.rebirthUnlockStageId : 103;
             int baseSlots = balanceConfig != null ? balanceConfig.initialMaxCompanionSlots : 3;
 
             CurrencyManager = new CurrencyManager();
             VfxController = new CombatVfxController(SceneObjectPool);
-
-            string defaultAttackKey = audioConfig != null ? audioConfig.defaultAttackSoundKey : "SFX_Attack_Default";
-            AudioController = new GameAudioController(
-                app.AudioManager,
-                defaultAttackKey,
-                companionId => dataManager.Companions.TryGet(companionId, out var c) ? c.AttackSoundKey : null);
 
             StageManager = new StageManager(dataManager, SceneObjectPool, stageAnchor, rebirthStageId);
             FormationManager = new FormationManager(
@@ -229,9 +220,6 @@ namespace SpartaGame.App
 
             VfxController?.Dispose();
             VfxController = null;
-
-            AudioController?.Dispose();
-            AudioController = null;
 
             StageManager?.ClearCurrentMonsters();
             StageManager = null;

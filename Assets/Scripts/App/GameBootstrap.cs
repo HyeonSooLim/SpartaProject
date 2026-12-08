@@ -148,10 +148,8 @@ namespace SpartaGame.App
             int baseSlots = balanceConfig != null ? balanceConfig.initialMaxCompanionSlots : 3;
 
             AudioManager = new AudioManager(AudioPool, DataManager.Sounds, audioSettingsConfig);
-            string defaultAttackKey = audioSettingsConfig != null ? audioSettingsConfig.defaultAttackSoundKey : "SFX_Attack_Default";
             AudioController = new GameAudioController(
                 AudioManager,
-                defaultAttackKey,
                 companionId => DataManager.Companions.TryGet(companionId, out var c) ? c.AttackSoundKey : null);
 
             StageManager = new StageManager(DataManager, ObjectPool, stageAnchor, rebirthStageId);

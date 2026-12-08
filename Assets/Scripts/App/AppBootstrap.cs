@@ -123,6 +123,11 @@ namespace SpartaGame.App
 
             var audioManager = new AudioManager(Context.AudioPool, Context.DataManager.Sounds, audioSettingsConfig);
             Context.SetAudioManager(audioManager);
+
+            var audioController = new GameAudioController(
+                audioManager,
+                companionId => Context.DataManager.Companions.TryGet(companionId, out var c) ? c.AttackSoundKey : null);
+            Context.SetAudioController(audioController);
         }
 
         private UniTask PreloadGlobalAtlasesAsync()
@@ -151,6 +156,7 @@ namespace SpartaGame.App
 
         private void OnDestroy()
         {
+            Context?.AudioController?.Dispose();
             Context?.AudioManager?.Dispose();
             _audioPool?.Dispose();
             _globalAtlasPool?.Dispose();

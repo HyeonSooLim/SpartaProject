@@ -14,6 +14,7 @@ namespace SpartaGame.Combat
     public sealed class CompanionActor : MonoBehaviour, ITickable
     {
         private const float AttackFailsafeTimeout = 1.5f;
+        private const string DefaultAttackSoundKey = "SFX_Attack_Default";
 
         // 사용 중인 픽셀판타지 애니메이션 스테이트 초기화 용도
         private static readonly int s_IdleHash = Animator.StringToHash("Idle");
@@ -262,7 +263,9 @@ namespace SpartaGame.Combat
             evt.StartPosition = transform.position;
             evt.TargetPosition = targetPos;
             evt.EffectAddress = Data.EffectAddress;
-            evt.AttackSoundKey = Data.AttackSoundKey;
+            evt.AttackSoundKey = string.IsNullOrEmpty(Data.AttackSoundKey)
+                ? DefaultAttackSoundKey
+                : Data.AttackSoundKey;
             evt.AoeRadius = aoeRadius;
             EventManager.Broadcast(evt);
             EventPool<CompanionAttackedEvent>.ReturnEvent(evt);
