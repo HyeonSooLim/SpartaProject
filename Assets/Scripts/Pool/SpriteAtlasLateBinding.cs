@@ -23,7 +23,7 @@ namespace SpartaGame.Pool
     /// </summary>
     public static class SpriteAtlasLateBinding
     {
-        private static SpriteAtlasPool _activePool;
+        private static readonly List<SpriteAtlasPool> _activePools = new();
         private static bool _isRegistered;
 
 #if UNITY_ADDRESSABLES
@@ -40,7 +40,7 @@ namespace SpartaGame.Pool
         {
             UnregisterCallbacks();
             ReleaseFallbackHandles();
-            _activePool = null;
+            _activePools.Clear();
             TagToAddressResolver = null;
             _isRegistered = false;
         }
@@ -53,15 +53,16 @@ namespace SpartaGame.Pool
 
         public static void AttachPool(SpriteAtlasPool pool)
         {
-            _activePool = pool;
+            if (pool != null && !_activePools.Contains(pool))
+                _activePools.Add(pool);
             if (!_isRegistered)
                 RegisterCallbacks();
         }
 
         public static void DetachPool(SpriteAtlasPool pool)
         {
-            if (ReferenceEquals(_activePool, pool))
-                _activePool = null;
+            if (pool != null)
+                _activePools.Remove(pool);
         }
 
         private static void RegisterCallbacks()
@@ -90,7 +91,7 @@ namespace SpartaGame.Pool
         {
             UnregisterCallbacks();
             ReleaseFallbackHandles();
-            _activePool = null;
+            _activePools.Clear();
         }
 
         private static void OnAtlasRequested(string tag, Action<SpriteAtlas> callback)
@@ -98,11 +99,15 @@ namespace SpartaGame.Pool
             if (string.IsNullOrEmpty(tag) || callback == null)
                 return;
 
-            // 1. Preload-First 캐시 히트 시 즉시 동기 바인딩
-            if (_activePool != null && _activePool.TryGetAtlas(tag, out var pooledAtlas))
+            // 1. Preload-First 다중 풀 캐시 히트 시 즉시 동기 바인딩
+            for (int i = 0; i < _activePools.Count; i++)
             {
-                callback.Invoke(pooledAtlas);
-                return;
+                var pool = _activePools[i];
+                if (pool != null && pool.TryGetAtlas(tag, out var pooledAtlas))
+                {
+                    callback.Invoke(pooledAtlas);
+                    return;
+                }
             }
 
 #if UNITY_ADDRESSABLES

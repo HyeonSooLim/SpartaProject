@@ -1,5 +1,4 @@
 using System;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 
@@ -7,39 +6,49 @@ namespace SpartaGame.UI
 {
     /// <summary>
     /// 도메인 매니저 참조 없이 EventBus(CurrencyChangedEvent, StageChangedEvent) Push 수신만으로
-    /// HUDModel을 갱신하고 HUDView에 반영하는 순수 이벤트 기반 MVC 컨트롤러.
+    /// HUDModel을 갱신하고 HUDView에 반영하며 UIManager를 통해 팝업을 여는 MVC 컨트롤러.
     /// </summary>
     public sealed class HUDController : IDisposable
     {
         private readonly HUDModel _model = new();
         private readonly HUDView _view;
-        private readonly Action _openFormationAction;
-        private readonly Action _openRebirthAction;
+        private readonly UIManager _uiManager;
+        private readonly Action _returnToTitleAction;
+        private readonly EventScope _events = new();
         private bool _disposed;
 
         public HUDController(
             HUDView view,
-            Action openFormationAction,
-            Action openRebirthAction)
+            UIManager uiManager,
+            Action returnToTitleAction = null)
         {
             _view = view;
-            _openFormationAction = openFormationAction;
-            _openRebirthAction = openRebirthAction;
+            _uiManager = uiManager;
+            _returnToTitleAction = returnToTitleAction;
 
             if (_view != null)
             {
                 _view.OnFormationButtonClicked += HandleFormationClicked;
                 _view.OnRebirthButtonClicked += HandleRebirthClicked;
+                _view.OnTitleButtonClicked += HandleTitleClicked;
             }
 
-            EventManager.AddListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.AddListener<StageChangedEvent>(OnStageChanged);
+            _events
+                .Subscribe<CurrencyChangedEvent>(OnCurrencyChanged)
+                .Subscribe<StageChangedEvent>(OnStageChanged);
 
             _view?.Render(_model);
         }
 
-        private void HandleFormationClicked() => _openFormationAction?.Invoke();
-        private void HandleRebirthClicked() => _openRebirthAction?.Invoke();
+        private void HandleFormationClicked() => _uiManager?.Open<FormationController>();
+        private void HandleRebirthClicked() => _uiManager?.Open<RebirthController>();
+
+        private void HandleTitleClicked()
+        {
+            if (_disposed) return;
+            GameEventDispatcher.PublishUiSfx(UiSfxType.Click);
+            _returnToTitleAction?.Invoke();
+        }
 
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
@@ -75,10 +84,10 @@ namespace SpartaGame.UI
             {
                 _view.OnFormationButtonClicked -= HandleFormationClicked;
                 _view.OnRebirthButtonClicked -= HandleRebirthClicked;
+                _view.OnTitleButtonClicked -= HandleTitleClicked;
             }
 
-            EventManager.RemoveListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.RemoveListener<StageChangedEvent>(OnStageChanged);
+            _events.Dispose();
         }
     }
 }

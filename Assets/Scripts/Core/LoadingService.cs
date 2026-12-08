@@ -14,6 +14,7 @@ namespace SpartaGame.Core
     public sealed class LoadingService
     {
         private readonly Queue<(string message, Func<UniTask> task, float weight)> _tasks = new();
+        private float _totalWeight;
 
         public bool IsLoading { get; private set; }
         public float FadeOutDuration { get; set; } = 0.3f;
@@ -21,17 +22,23 @@ namespace SpartaGame.Core
         public void Enqueue(string message, Func<UniTask> task, float weight = 1f)
         {
             if (task == null) return;
-            _tasks.Enqueue((message ?? string.Empty, task, Mathf.Max(0.01f, weight)));
+            float clampedWeight = Mathf.Max(0.01f, weight);
+            _tasks.Enqueue((message ?? string.Empty, task, clampedWeight));
+            if (IsLoading)
+                _totalWeight += clampedWeight;
         }
 
         public void Enqueue(string message, Action action, float weight = 1f)
         {
             if (action == null) return;
+            float clampedWeight = Mathf.Max(0.01f, weight);
             _tasks.Enqueue((message ?? string.Empty, () =>
             {
                 action();
                 return UniTask.CompletedTask;
-            }, Mathf.Max(0.01f, weight)));
+            }, clampedWeight));
+            if (IsLoading)
+                _totalWeight += clampedWeight;
         }
 
         public void Clear()
@@ -59,10 +66,10 @@ namespace SpartaGame.Core
                 // 첫 프레임에 로딩 UI가 먼저 그려지도록 한 프레임 양보함.
                 await UniTask.NextFrame(ct);
 
-                float totalWeight = 0f;
+                _totalWeight = 0f;
                 foreach (var item in _tasks)
-                    totalWeight += item.weight;
-                if (totalWeight <= 0f) totalWeight = 1f;
+                    _totalWeight += item.weight;
+                if (_totalWeight <= 0f) _totalWeight = 1f;
 
                 float completedWeight = 0f;
 
@@ -71,12 +78,14 @@ namespace SpartaGame.Core
                     ct.ThrowIfCancellationRequested();
                     var (message, task, weight) = _tasks.Dequeue();
 
-                    BroadcastProgress(Mathf.Clamp01(completedWeight / totalWeight), message);
+                    float denom = _totalWeight > 0f ? _totalWeight : 1f;
+                    BroadcastProgress(Mathf.Clamp01(completedWeight / denom), message);
                     await task();
                     ct.ThrowIfCancellationRequested();
 
                     completedWeight += weight;
-                    BroadcastProgress(Mathf.Clamp01(completedWeight / totalWeight), message);
+                    denom = _totalWeight > 0f ? _totalWeight : 1f;
+                    BroadcastProgress(Mathf.Clamp01(completedWeight / denom), message);
                 }
 
                 BroadcastProgress(1f, completeMessage);
@@ -102,6 +111,7 @@ namespace SpartaGame.Core
             finally
             {
                 IsLoading = false;
+                _totalWeight = 0f;
             }
         }
 

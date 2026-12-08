@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Progression;
@@ -9,12 +8,11 @@ using UnityEngine;
 namespace SpartaGame.UI
 {
     /// <summary>
-    /// PassiveManager 단일 매니저 참조와 CurrencyChangedEvent 캐싱을 통해
+    /// PassiveManager 단일 매니저 참조와 CurrencyChangedEvent 및 초기 상태 동기화를 통해
     /// 동료 강화 그리드 및 개별 동료 패시브 순차 개방/강화 팝업을 제어하는 MVC 컨트롤러.
     /// </summary>
-    public sealed class CompanionPassiveController : IDisposable
+    public sealed class CompanionPassiveController : UIPopupBase<CompanionPassiveView>
     {
-        private readonly CompanionPassiveView _view;
         private readonly PassiveManager _passiveManager;
         private readonly Func<string, Sprite> _loadSprite;
 
@@ -22,53 +20,62 @@ namespace SpartaGame.UI
         private readonly List<CompanionPassiveView.PassiveRowDisplayData> _rowBuffer = new(4);
         private double _currentRebirthPoints;
         private int _selectedCompanionId = -1;
-        private bool _isGridOpen;
         private bool _isDetailOpen;
-        private bool _disposed;
 
         public CompanionPassiveController(
             CompanionPassiveView view,
             PassiveManager passiveManager,
-            Func<string, Sprite> loadSprite = null)
+            Func<string, Sprite> loadSprite = null,
+            UIManager uiManager = null)
+            : base(view, uiManager)
         {
-            _view = view;
             _passiveManager = passiveManager;
             _loadSprite = loadSprite;
+            _currentRebirthPoints = _passiveManager != null ? _passiveManager.CurrentRebirthPoints : 0.0;
 
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnGridCellClicked += HandleGridCellClicked;
-                _view.OnUnlockNextCompanionClicked += HandleUnlockNextCompanion;
-                _view.OnCloseGridClicked += CloseAll;
-                _view.OnPassiveRowActionClicked += HandlePassiveRowClicked;
-                _view.OnCloseDetailClicked += CloseDetail;
-                _view.HideAll();
+                View.OnGridCellClicked += HandleGridCellClicked;
+                View.OnUnlockNextCompanionClicked += HandleUnlockNextCompanion;
+                View.OnCloseGridClicked += RequestClose;
+                View.OnPassiveRowActionClicked += HandlePassiveRowClicked;
+                View.OnCloseDetailClicked += CloseDetail;
             }
 
-            EventManager.AddListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.AddListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
+            Events
+                .Subscribe<CurrencyChangedEvent>(OnCurrencyChanged)
+                .Subscribe<PassiveUpgradedEvent>(OnPassiveUpgraded);
         }
 
-        public void OpenGrid()
+        protected override void OnOpen()
         {
-            if (_disposed || _view == null) return;
             _selectedCompanionId = -1;
-            _isGridOpen = true;
             _isDetailOpen = false;
-            _view.ShowGrid();
-            RefreshGrid();
-            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
+            View.ShowGrid();
+            MarkDirty();
         }
 
-        public void CloseAll()
+        protected override void OnClose()
         {
             _selectedCompanionId = -1;
-            if (_isGridOpen || _isDetailOpen)
-                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
-            _isGridOpen = false;
             _isDetailOpen = false;
-            if (_view != null)
-                _view.HideAll();
+            if (View != null)
+            {
+                View.HideDetail();
+                if (UIManager == null)
+                    View.HideAll();
+            }
+        }
+
+        public override bool HandleBackKey()
+        {
+            if (_isDetailOpen)
+            {
+                CloseDetail();
+                return true;
+            }
+
+            return base.HandleBackKey();
         }
 
         public void CloseDetail()
@@ -79,14 +86,24 @@ namespace SpartaGame.UI
                 _isDetailOpen = false;
                 GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
             }
-            if (_view != null)
-                _view.HideDetail();
-            RefreshGrid();
+
+            if (View != null)
+                View.HideDetail();
+
+            RequestRefresh();
         }
 
-        public void RefreshGrid()
+        protected override void OnRefresh()
         {
-            if (_disposed || _view == null || _passiveManager == null) return;
+            RefreshGrid();
+            if (_isDetailOpen)
+                RefreshDetail();
+        }
+
+        private void RefreshGrid()
+        {
+            if (IsDisposed || View == null || _passiveManager == null)
+                return;
 
             var companions = _passiveManager.GetOrderedCompanions();
             _gridBuffer.Clear();
@@ -108,16 +125,16 @@ namespace SpartaGame.UI
             bool hasNext = nextLocked != null;
             double unlockCost = hasNext ? _passiveManager.GetNextCompanionUnlockCost() : 0.0;
 
-            _view.RenderGrid(_currentRebirthPoints, _gridBuffer, hasNext, unlockCost, _currentRebirthPoints >= unlockCost);
+            View.RenderGrid(_currentRebirthPoints, _gridBuffer, hasNext, unlockCost, _currentRebirthPoints >= unlockCost);
         }
 
-        /// <summary>
-        /// 선택된 동료의 시트 순서 기반 순차 패시브 목록과 변화량 텍스트를 갱신해 상세 뷰에 전달함.
-        /// </summary>
-        public void RefreshDetail()
+        private void RefreshDetail()
         {
-            if (_disposed || _view == null || _passiveManager == null || _selectedCompanionId <= 0) return;
-            if (!_passiveManager.TryGetCompanion(_selectedCompanionId, out var companion)) return;
+            if (IsDisposed || View == null || _passiveManager == null || _selectedCompanionId <= 0)
+                return;
+
+            if (!_passiveManager.TryGetCompanion(_selectedCompanionId, out var companion))
+                return;
 
             var passives = _passiveManager.GetOrderedPassivesForCompanion(_selectedCompanionId);
             _rowBuffer.Clear();
@@ -198,20 +215,22 @@ namespace SpartaGame.UI
                 });
             }
 
-            _view.RenderDetail(companion.Name, _currentRebirthPoints, _rowBuffer);
+            View.RenderDetail(companion.Name, _currentRebirthPoints, _rowBuffer);
         }
 
         private void HandleGridCellClicked(int index)
         {
             var companions = _passiveManager.GetOrderedCompanions();
-            if (index < 0 || index >= companions.Count) return;
+            if (index < 0 || index >= companions.Count)
+                return;
 
             var c = companions[index];
-            if (!_passiveManager.IsCompanionUnlockedForPassive(c.Id)) return;
+            if (!_passiveManager.IsCompanionUnlockedForPassive(c.Id))
+                return;
 
             _selectedCompanionId = c.Id;
             _isDetailOpen = true;
-            _view.ShowDetail();
+            View.ShowDetail();
             RefreshDetail();
             GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
@@ -224,9 +243,12 @@ namespace SpartaGame.UI
 
         private void HandlePassiveRowClicked(int index)
         {
-            if (_selectedCompanionId <= 0) return;
+            if (_selectedCompanionId <= 0)
+                return;
+
             var passives = _passiveManager.GetOrderedPassivesForCompanion(_selectedCompanionId);
-            if (index < 0 || index >= passives.Count) return;
+            if (index < 0 || index >= passives.Count)
+                return;
 
             bool ok = _passiveManager.TryUnlockOrUpgradeCompanionPassive(_selectedCompanionId, passives[index].PassiveId);
             GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
@@ -234,34 +256,25 @@ namespace SpartaGame.UI
 
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
-            if (evt.CurrencyType != CurrencyType.RebirthPoint) return;
+            if (evt.CurrencyType != CurrencyType.RebirthPoint)
+                return;
+
             _currentRebirthPoints = evt.CurrentAmount;
-            RefreshGrid();
-            RefreshDetail();
+            RequestRefresh();
         }
 
-        private void OnPassiveUpgraded(PassiveUpgradedEvent evt)
-        {
-            RefreshGrid();
-            RefreshDetail();
-        }
+        private void OnPassiveUpgraded(PassiveUpgradedEvent evt) => RequestRefresh();
 
-        public void Dispose()
+        protected override void OnDispose()
         {
-            if (_disposed) return;
-            _disposed = true;
-
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnGridCellClicked -= HandleGridCellClicked;
-                _view.OnUnlockNextCompanionClicked -= HandleUnlockNextCompanion;
-                _view.OnCloseGridClicked -= CloseAll;
-                _view.OnPassiveRowActionClicked -= HandlePassiveRowClicked;
-                _view.OnCloseDetailClicked -= CloseDetail;
+                View.OnGridCellClicked -= HandleGridCellClicked;
+                View.OnUnlockNextCompanionClicked -= HandleUnlockNextCompanion;
+                View.OnCloseGridClicked -= RequestClose;
+                View.OnPassiveRowActionClicked -= HandlePassiveRowClicked;
+                View.OnCloseDetailClicked -= CloseDetail;
             }
-
-            EventManager.RemoveListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.RemoveListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
         }
     }
 }

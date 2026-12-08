@@ -47,6 +47,7 @@ namespace SpartaGame.UI
         private Action<int, GameObject> _cachedBindAction;
 
         public RecycledScrollView PassiveScrollView => passiveScrollView;
+        public bool IsConfirmOpen => confirmModalRoot != null && confirmModalRoot.activeSelf;
 
         public event Action OnRequestRebirthConfirm;
         public event Action OnConfirmRebirthExecute;
@@ -78,8 +79,15 @@ namespace SpartaGame.UI
 
         public void Show()
         {
-            if (modalRoot != null) modalRoot.SetActive(true);
-            else gameObject.SetActive(true);
+            if (modalRoot != null)
+            {
+                if (!modalRoot.activeSelf)
+                    modalRoot.SetActive(true);
+            }
+            else if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
             HideConfirm();
         }
 

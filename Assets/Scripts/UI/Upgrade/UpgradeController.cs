@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Progression;
@@ -9,29 +8,34 @@ using UnityEngine;
 namespace SpartaGame.UI
 {
     /// <summary>
-    /// UpgradeManager 단일 매니저 참조와 CurrencyChangedEvent 캐싱을 통해
+    /// UpgradeManager 단일 매니저 참조와 CurrencyChangedEvent 캐싱, ITickable 기반 쿨타임 갱신을 통해
     /// 보유 동료 슬롯의 레벨·강화 등급·경험치 바·실시간 쿨타임 표시와 강화/영입 입력을 제어하는 MVC 컨트롤러.
     /// </summary>
-    public sealed class UpgradeController : IDisposable
+    public sealed class UpgradeController : ITickable, IDisposable
     {
         private readonly UpgradeView _view;
         private readonly UpgradeManager _upgradeManager;
-        private readonly Action _openRecruitAction;
+        private readonly UIManager _uiManager;
+        private readonly TickManager _tickManager;
         private readonly Func<string, Sprite> _loadSprite;
         private readonly List<UpgradeView.RowDisplayData> _rowBuffer = new(8);
         private readonly List<float> _cooldownBuffer = new(8);
+        private readonly List<float> _lastCooldownBuffer = new(8);
+        private readonly EventScope _events = new();
         private double _currentGold;
         private bool _disposed;
 
         public UpgradeController(
             UpgradeView view,
             UpgradeManager upgradeManager,
-            Action openRecruitAction,
+            UIManager uiManager,
+            TickManager tickManager = null,
             Func<string, Sprite> loadSprite = null)
         {
             _view = view;
             _upgradeManager = upgradeManager;
-            _openRecruitAction = openRecruitAction;
+            _uiManager = uiManager;
+            _tickManager = tickManager;
             _loadSprite = loadSprite;
 
             if (_view != null)
@@ -40,20 +44,26 @@ namespace SpartaGame.UI
                 _view.OnRecruitButtonClicked += HandleRecruitClicked;
             }
 
-            EventManager.AddListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.AddListener<CompanionRecruitedEvent>(OnPartyChanged);
-            EventManager.AddListener<CompanionLevelUpEvent>(OnPartyChanged);
-            EventManager.AddListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
-            EventManager.AddListener<RebirthExecutedEvent>(OnRebirthExecuted);
+            _events
+                .Subscribe<CurrencyChangedEvent>(OnCurrencyChanged)
+                .Subscribe<CompanionRecruitedEvent>(OnPartyChanged)
+                .Subscribe<CompanionLevelUpEvent>(OnPartyChanged)
+                .Subscribe<PassiveUpgradedEvent>(OnPassiveUpgraded)
+                .Subscribe<RebirthExecutedEvent>(OnRebirthExecuted);
+
+            _tickManager?.Register(this);
 
             Refresh();
         }
+
+        public void OnTick(float deltaTime) => RefreshCooldowns();
 
         public void Refresh()
         {
             if (_disposed || _view == null || _upgradeManager == null) return;
 
             _rowBuffer.Clear();
+            _lastCooldownBuffer.Clear();
             var companions = _upgradeManager.ActiveCompanions;
             int expPerTier = _upgradeManager.ExpPerTier;
             int maxTier = _upgradeManager.MaxUpgradeTier;
@@ -98,11 +108,23 @@ namespace SpartaGame.UI
 
             _cooldownBuffer.Clear();
             var companions = _upgradeManager.ActiveCompanions;
+            bool changed = _lastCooldownBuffer.Count != companions.Count;
+
             for (int i = 0; i < companions.Count; i++)
             {
                 var actor = companions[i];
-                _cooldownBuffer.Add(actor != null ? actor.CooldownProgress : 0f);
+                float value = actor != null ? actor.CooldownProgress : 0f;
+                _cooldownBuffer.Add(value);
+
+                if (!changed && Mathf.Abs(value - _lastCooldownBuffer[i]) >= 0.002f)
+                    changed = true;
             }
+
+            if (!changed)
+                return;
+
+            _lastCooldownBuffer.Clear();
+            _lastCooldownBuffer.AddRange(_cooldownBuffer);
             _view.UpdateCooldowns(_cooldownBuffer);
         }
 
@@ -127,7 +149,7 @@ namespace SpartaGame.UI
             GameEventDispatcher.PublishUiSfx(upgraded ? UiSfxType.Confirm : UiSfxType.Error);
         }
 
-        private void HandleRecruitClicked() => _openRecruitAction?.Invoke();
+        private void HandleRecruitClicked() => _uiManager?.Open<CompanionPickController>();
 
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
@@ -146,17 +168,15 @@ namespace SpartaGame.UI
             if (_disposed) return;
             _disposed = true;
 
+            _tickManager?.Unregister(this);
+
             if (_view != null)
             {
                 _view.OnLevelUpRowClicked -= HandleLevelUpClicked;
                 _view.OnRecruitButtonClicked -= HandleRecruitClicked;
             }
 
-            EventManager.RemoveListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.RemoveListener<CompanionRecruitedEvent>(OnPartyChanged);
-            EventManager.RemoveListener<CompanionLevelUpEvent>(OnPartyChanged);
-            EventManager.RemoveListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
-            EventManager.RemoveListener<RebirthExecutedEvent>(OnRebirthExecuted);
+            _events.Dispose();
         }
     }
 }

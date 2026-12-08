@@ -1,6 +1,5 @@
 using System;
 using Cysharp.Threading.Tasks;
-using GameArch.EventBus;
 using SpartaGame.Core;
 
 namespace SpartaGame.Audio
@@ -14,6 +13,7 @@ namespace SpartaGame.Audio
         private readonly string _defaultAttackSoundKey;
         private readonly Func<int, string> _getCompanionAttackSoundKey;
         private readonly string[] _singleKeyBuffer = new string[1];
+        private readonly EventScope _events = new();
         private bool _disposed;
 
         public GameAudioController(
@@ -27,10 +27,11 @@ namespace SpartaGame.Audio
                 : defaultAttackSoundKey;
             _getCompanionAttackSoundKey = getCompanionAttackSoundKey;
 
-            EventManager.AddListener<UiSfxEvent>(OnUiSfx);
-            EventManager.AddListener<CompanionAttackedEvent>(OnCompanionAttacked);
-            EventManager.AddListener<StageChangedEvent>(OnStageChanged);
-            EventManager.AddListener<CompanionRecruitedEvent>(OnCompanionRecruited);
+            _events
+                .Subscribe<UiSfxEvent>(OnUiSfx)
+                .Subscribe<CompanionAttackedEvent>(OnCompanionAttacked)
+                .Subscribe<StageChangedEvent>(OnStageChanged)
+                .Subscribe<CompanionRecruitedEvent>(OnCompanionRecruited);
         }
 
         private void OnUiSfx(UiSfxEvent evt)
@@ -75,10 +76,7 @@ namespace SpartaGame.Audio
             if (_disposed) return;
             _disposed = true;
 
-            EventManager.RemoveListener<UiSfxEvent>(OnUiSfx);
-            EventManager.RemoveListener<CompanionAttackedEvent>(OnCompanionAttacked);
-            EventManager.RemoveListener<StageChangedEvent>(OnStageChanged);
-            EventManager.RemoveListener<CompanionRecruitedEvent>(OnCompanionRecruited);
+            _events.Dispose();
         }
     }
 }

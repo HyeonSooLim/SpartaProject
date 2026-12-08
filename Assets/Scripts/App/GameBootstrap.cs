@@ -41,7 +41,6 @@ namespace SpartaGame.App
 
         [Header("Sprite Atlases")]
         [SerializeField] private string[] preloadAtlasKeys = { "UI_Common", "UI_Icons" };
-        [SerializeField] private string iconAtlasKey = "UI_Icons";
 
         private ResourcePool _resourcePool;
         private TickablePoolHook _tickablePoolHook;
@@ -90,7 +89,7 @@ namespace SpartaGame.App
                 TickManager = new TickManager();
                 _tickablePoolHook = new TickablePoolHook(TickManager);
                 ObjectPool = new GameObjectPool(_resourcePool, lifecycleHook: _tickablePoolHook);
-                AtlasPool = new SpriteAtlasPool(_resourcePool, defaultAtlasKey: iconAtlasKey);
+                AtlasPool = new SpriteAtlasPool(_resourcePool);
                 AudioPool = new AudioSourcePool(_resourcePool);
                 VfxController = new CombatVfxController(ObjectPool);
 
@@ -245,7 +244,8 @@ namespace SpartaGame.App
                     FormationManager,
                     UpgradeManager,
                     PassiveManager,
-                    RebirthManager);
+                    RebirthManager,
+                    tickManager: TickManager);
             }
 
             CurrencyManager.BroadcastAll();

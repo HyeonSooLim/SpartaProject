@@ -39,6 +39,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: d47684c9cdf3cfb4cb1baebeac52faf9
+    m_Address: Assets/AddressableResources/Prefabs/Environment/Background_GrassMeadow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: da74c481ce5ce674da0e16168b4e92c8
     m_Address: Assets/AddressableResources/Prefabs/Monsters/Orc_01.prefab
     m_ReadOnly: 0

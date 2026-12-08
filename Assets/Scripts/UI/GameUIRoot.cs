@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using SpartaGame.Core;
+using SpartaGame.Data;
 using SpartaGame.Formation;
 using SpartaGame.Pool;
 using SpartaGame.Progression;
@@ -8,8 +10,8 @@ using UnityEngine;
 namespace SpartaGame.UI
 {
     /// <summary>
-    /// 씬 내 모든 MVC UI 뷰(기본 HUD, 동료 강화/영입, 3x3 진형, 환생, 동료 패시브)를
-    /// Addressables 프리팹으로 로드해 생성·연결·해제하는 루트 컴포넌트.
+    /// 씬 내 UI 레이어·상시 HUD 및 Lazy 팝업 팩토리를 UIManager에 등록하고
+    /// 공통 팝업 Open/Close SFX 및 수명주기를 연결하는 얇은 조립 루트 컴포넌트.
     /// </summary>
     public sealed class GameUIRoot : MonoBehaviour
     {
@@ -24,16 +26,9 @@ namespace SpartaGame.UI
         [SerializeField] private string rebirthAddress = "Assets/AddressableResources/Prefabs/UI/RebirthModal.prefab";
         [SerializeField] private string companionPassiveAddress = "Assets/AddressableResources/Prefabs/UI/CompanionPassiveModal.prefab";
 
-        private GameObjectPool _objectPool;
-        private readonly List<GameObject> _spawnedViews = new(6);
-
-        private HUDController _hudController;
-        private UpgradeController _upgradeController;
-        private CompanionPickController _companionPickController;
-        private FormationController _formationController;
-        private RebirthController _rebirthController;
-        private CompanionPassiveController _companionPassiveController;
         private string[] _prefabAddresses;
+
+        public UIManager UIManager { get; private set; }
 
         /// <summary>
         /// 부팅 시 비동기 프리로드를 위해 등록된 UI 프리팹 Addressables 키 목록을 반환함.
@@ -52,7 +47,7 @@ namespace SpartaGame.UI
         }
 
         /// <summary>
-        /// Addressables에서 UI 프리팹 6종을 순서대로 로드하고 각 MVC 컨트롤러를 초기화함.
+        /// 상시 HUD 뷰를 갱신 주기별 서브 Canvas 레이어에 생성하고, 팝업 팩토리를 Lazy 등록함.
         /// </summary>
         public void Initialize(
             GameObjectPool objectPool,
@@ -60,87 +55,75 @@ namespace SpartaGame.UI
             FormationManager formationManager,
             UpgradeManager upgradeManager,
             PassiveManager passiveManager,
-            RebirthManager rebirthManager)
+            RebirthManager rebirthManager,
+            TickManager tickManager = null,
+            Action returnToTitleAction = null)
         {
             DisposeControllers();
-            _objectPool = objectPool;
-            if (_objectPool == null) return;
+            if (objectPool == null) return;
 
             Transform parent = uiParent != null ? uiParent : transform;
-
-            var hudView = RentAndTrack<HUDView>(hudAddress, parent);
-            var upgradeView = RentAndTrack<UpgradeView>(upgradeAddress, parent);
-            var companionPickView = RentAndTrack<CompanionPickView>(companionPickAddress, parent);
-            var formationView = RentAndTrack<FormationView>(formationAddress, parent);
-            var rebirthView = RentAndTrack<RebirthView>(rebirthAddress, parent);
-            var companionPassiveView = RentAndTrack<CompanionPassiveView>(companionPassiveAddress, parent);
+            UIManager = new UIManager(parent, objectPool);
+            UIManager.OnPopupOpened += HandlePopupOpened;
+            UIManager.OnPopupClosed += HandlePopupClosed;
 
             Func<string, Sprite> loadSprite = atlasPool != null ? atlasPool.LoadSprite : null;
 
-            _companionPickController = new CompanionPickController(companionPickView, upgradeManager, loadSprite);
-            _formationController = new FormationController(formationView, formationManager, loadSprite);
-            _companionPassiveController = new CompanionPassiveController(companionPassiveView, passiveManager, loadSprite);
-            _rebirthController = new RebirthController(
-                rebirthView,
-                rebirthManager,
-                passiveManager,
-                openCompanionPassiveAction: () => _companionPassiveController.OpenGrid());
-            _upgradeController = new UpgradeController(
-                upgradeView,
-                upgradeManager,
-                openRecruitAction: () => _companionPickController.Open(),
-                loadSprite: loadSprite);
-            _hudController = new HUDController(
-                hudView,
-                openFormationAction: () => _formationController.Open(),
-                openRebirthAction: () => _rebirthController.Open());
-        }
+            var hudView = UIManager.SpawnView<HUDView>(hudAddress, UILayer.HUDStatic);
+            var upgradeView = UIManager.SpawnView<UpgradeView>(upgradeAddress, UILayer.HUDDynamic);
 
-        private T RentAndTrack<T>(string address, Transform parent) where T : Component
-        {
-            var view = _objectPool.RentUI<T>(address, parent);
-            if (view != null)
-                _spawnedViews.Add(view.gameObject);
-            return view;
+            UIManager.RegisterPersistent(new HUDController(hudView, UIManager, returnToTitleAction));
+            UIManager.RegisterPersistent(new UpgradeController(upgradeView, upgradeManager, UIManager, tickManager, loadSprite));
+
+            UIManager.RegisterPopup<FormationController, FormationView>(
+                formationAddress,
+                UILayer.Popup,
+                (view, ui) => new FormationController(view, formationManager, loadSprite, ui),
+                releaseOnClose: false);
+
+            UIManager.RegisterPopup<RebirthController, RebirthView>(
+                rebirthAddress,
+                UILayer.Popup,
+                (view, ui) => new RebirthController(view, rebirthManager, passiveManager, ui),
+                releaseOnClose: false);
+
+            UIManager.RegisterPopup<CompanionPickController, CompanionPickView>(
+                companionPickAddress,
+                UILayer.Modal,
+                (view, ui) => new CompanionPickController(view, upgradeManager, loadSprite, ui),
+                releaseOnClose: true);
+
+            UIManager.RegisterPopup<CompanionPassiveController, CompanionPassiveView>(
+                companionPassiveAddress,
+                UILayer.Modal,
+                (view, ui) => new CompanionPassiveController(view, passiveManager, loadSprite, ui),
+                releaseOnClose: false);
         }
 
         private void Update()
         {
-            _upgradeController?.RefreshCooldowns();
+            UIManager?.TickBackKey();
         }
 
         /// <summary>
-        /// 모든 UI 컨트롤러를 해제하고 대여한 UI 프리팹 인스턴스를 풀로 반납함.
+        /// UIManager와 등록된 모든 상시·팝업 컨트롤러 및 풀링된 뷰를 일괄 해제·반납함.
         /// </summary>
         public void DisposeControllers()
         {
-            _hudController?.Dispose();
-            _upgradeController?.Dispose();
-            _companionPickController?.Dispose();
-            _formationController?.Dispose();
-            _rebirthController?.Dispose();
-            _companionPassiveController?.Dispose();
-
-            _hudController = null;
-            _upgradeController = null;
-            _companionPickController = null;
-            _formationController = null;
-            _rebirthController = null;
-            _companionPassiveController = null;
-
-            for (int i = _spawnedViews.Count - 1; i >= 0; i--)
+            if (UIManager != null)
             {
-                var go = _spawnedViews[i];
-                if (go == null) continue;
-
-                if (_objectPool != null)
-                    _objectPool.Return(go);
-                else
-                    Destroy(go);
+                UIManager.OnPopupOpened -= HandlePopupOpened;
+                UIManager.OnPopupClosed -= HandlePopupClosed;
+                UIManager.Dispose();
+                UIManager = null;
             }
-            _spawnedViews.Clear();
-            _objectPool = null;
         }
+
+        private static void HandlePopupOpened(IUIPopup popup)
+            => GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
+
+        private static void HandlePopupClosed(IUIPopup popup)
+            => GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
 
         private void OnDestroy()
         {

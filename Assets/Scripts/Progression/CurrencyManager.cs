@@ -11,6 +11,7 @@ namespace SpartaGame.Progression
     /// </summary>
     public sealed class CurrencyManager : IDisposable
     {
+        private readonly EventScope _events = new();
         private bool _disposed;
 
         public double Gold { get; private set; }
@@ -20,7 +21,7 @@ namespace SpartaGame.Progression
 
         public CurrencyManager()
         {
-            EventManager.AddListener<MonsterDefeatedEvent>(OnMonsterDefeated);
+            _events.Subscribe<MonsterDefeatedEvent>(OnMonsterDefeated);
         }
 
         public void LoadFromSave(RunSaveData run, MetaSaveData meta)
@@ -122,7 +123,7 @@ namespace SpartaGame.Progression
         {
             if (_disposed) return;
             _disposed = true;
-            EventManager.RemoveListener<MonsterDefeatedEvent>(OnMonsterDefeated);
+            _events.Dispose();
         }
     }
 }

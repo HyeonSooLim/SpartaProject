@@ -1,5 +1,4 @@
 using System;
-using GameArch.EventBus;
 using SpartaGame.Core;
 
 namespace SpartaGame.UI
@@ -12,16 +11,18 @@ namespace SpartaGame.UI
     public sealed class LoadingController : IDisposable
     {
         private readonly LoadingView _view;
+        private readonly EventScope _events = new();
         private bool _disposed;
 
         public LoadingController(LoadingView view)
         {
             _view = view;
 
-            EventManager.AddListener<LoadingStartedEvent>(OnLoadingStarted);
-            EventManager.AddListener<LoadingProgressEvent>(OnLoadingProgress);
-            EventManager.AddListener<LoadingCompletedEvent>(OnLoadingCompleted);
-            EventManager.AddListener<LoadingFailedEvent>(OnLoadingFailed);
+            _events
+                .Subscribe<LoadingStartedEvent>(OnLoadingStarted)
+                .Subscribe<LoadingProgressEvent>(OnLoadingProgress)
+                .Subscribe<LoadingCompletedEvent>(OnLoadingCompleted)
+                .Subscribe<LoadingFailedEvent>(OnLoadingFailed);
         }
 
         private void OnLoadingStarted(LoadingStartedEvent evt)
@@ -54,10 +55,7 @@ namespace SpartaGame.UI
             if (_disposed) return;
             _disposed = true;
 
-            EventManager.RemoveListener<LoadingStartedEvent>(OnLoadingStarted);
-            EventManager.RemoveListener<LoadingProgressEvent>(OnLoadingProgress);
-            EventManager.RemoveListener<LoadingCompletedEvent>(OnLoadingCompleted);
-            EventManager.RemoveListener<LoadingFailedEvent>(OnLoadingFailed);
+            _events.Dispose();
         }
     }
 }

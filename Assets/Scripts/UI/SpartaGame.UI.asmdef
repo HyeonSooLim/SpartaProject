@@ -10,7 +10,8 @@
         "SpartaGame.Pool",
         "SpartaGame.Combat",
         "SpartaGame.Formation",
-        "SpartaGame.Progression"
+        "SpartaGame.Progression",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -19,6 +20,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "",
+            "define": "UNITY_INPUT_SYSTEM"
+        }
+    ],
     "noEngineReferences": false
 }

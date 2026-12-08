@@ -25,9 +25,13 @@ namespace SpartaGame.UI
         [Header("Bottom Navigation")]
         [SerializeField] private Button rebirthButton;
         [SerializeField] private TMP_Text rebirthButtonText;
+        [SerializeField] private Button titleButton;
+
+        public Button TitleButton => titleButton;
 
         public event Action OnFormationButtonClicked;
         public event Action OnRebirthButtonClicked;
+        public event Action OnTitleButtonClicked;
 
         private void Awake()
         {
@@ -35,6 +39,8 @@ namespace SpartaGame.UI
                 formationButton.onClick.AddListener(() => OnFormationButtonClicked?.Invoke());
             if (rebirthButton != null)
                 rebirthButton.onClick.AddListener(() => OnRebirthButtonClicked?.Invoke());
+            if (titleButton != null)
+                titleButton.onClick.AddListener(() => OnTitleButtonClicked?.Invoke());
         }
 
         public void Render(HUDModel model)

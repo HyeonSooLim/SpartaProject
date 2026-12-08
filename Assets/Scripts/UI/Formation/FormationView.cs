@@ -56,9 +56,14 @@ namespace SpartaGame.UI
         public void Show()
         {
             if (modalRoot != null)
-                modalRoot.SetActive(true);
-            else
+            {
+                if (!modalRoot.activeSelf)
+                    modalRoot.SetActive(true);
+            }
+            else if (!gameObject.activeSelf)
+            {
                 gameObject.SetActive(true);
+            }
         }
 
         public void Hide()

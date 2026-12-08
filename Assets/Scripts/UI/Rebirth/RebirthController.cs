@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Progression;
@@ -8,72 +7,76 @@ using SpartaGame.Progression;
 namespace SpartaGame.UI
 {
     /// <summary>
-    /// RebirthManager와 PassiveManager만 참조하고 재화 변동은 CurrencyChangedEvent로 캐싱해
+    /// RebirthManager와 PassiveManager만 참조하고 재화 변동은 CurrencyChangedEvent 및 초기 상태 동기화로 관리하며
     /// 환생 화면, 환생 확인 팝업, 플레이어 패시브 해금/강화를 제어하는 MVC 컨트롤러.
     /// </summary>
-    public sealed class RebirthController : IDisposable
+    public sealed class RebirthController : UIPopupBase<RebirthView>
     {
-        private readonly RebirthView _view;
         private readonly RebirthManager _rebirthManager;
         private readonly PassiveManager _passiveManager;
-        private readonly Action _openCompanionPassiveAction;
         private readonly List<RebirthView.PlayerPassiveDisplayData> _displayBuffer = new(4);
         private double _currentRebirthPoints;
-        private bool _isOpen;
-        private bool _disposed;
 
         public RebirthController(
             RebirthView view,
             RebirthManager rebirthManager,
             PassiveManager passiveManager,
-            Action openCompanionPassiveAction)
+            UIManager uiManager = null)
+            : base(view, uiManager)
         {
-            _view = view;
             _rebirthManager = rebirthManager;
             _passiveManager = passiveManager;
-            _openCompanionPassiveAction = openCompanionPassiveAction;
+            _currentRebirthPoints = _passiveManager != null ? _passiveManager.CurrentRebirthPoints : 0.0;
 
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnRequestRebirthConfirm += HandleRequestConfirm;
-                _view.OnConfirmRebirthExecute += HandleConfirmExecute;
-                _view.OnCancelRebirthConfirm += HandleCancelConfirm;
-                _view.OnUpgradePlayerPassiveClicked += HandleUpgradePassive;
-                _view.OnUnlockNextPassiveClicked += HandleUnlockNextPassive;
-                _view.OnOpenCompanionUpgradeClicked += HandleOpenCompanionUpgrade;
-                _view.OnCloseClicked += Close;
-                _view.Hide();
+                View.OnRequestRebirthConfirm += HandleRequestConfirm;
+                View.OnConfirmRebirthExecute += HandleConfirmExecute;
+                View.OnCancelRebirthConfirm += HandleCancelConfirm;
+                View.OnUpgradePlayerPassiveClicked += HandleUpgradePassive;
+                View.OnUnlockNextPassiveClicked += HandleUnlockNextPassive;
+                View.OnOpenCompanionUpgradeClicked += HandleOpenCompanionUpgrade;
+                View.OnCloseClicked += RequestClose;
             }
 
-            EventManager.AddListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.AddListener<StageChangedEvent>(OnStageChanged);
-            EventManager.AddListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
-            EventManager.AddListener<RebirthExecutedEvent>(OnRebirthExecuted);
+            Events
+                .Subscribe<CurrencyChangedEvent>(OnCurrencyChanged)
+                .Subscribe<StageChangedEvent>(OnStageChanged)
+                .Subscribe<PassiveUpgradedEvent>(OnPassiveUpgraded)
+                .Subscribe<RebirthExecutedEvent>(OnRebirthExecuted);
         }
 
-        public void Open()
+        protected override void OnOpen()
         {
-            if (_disposed || _view == null) return;
-            _isOpen = true;
-            _view.Show();
-            Refresh();
-            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
+            View.Show();
+            MarkDirty();
         }
 
-        public void Close()
+        protected override void OnClose()
         {
-            if (_isOpen)
+            if (View != null)
             {
-                _isOpen = false;
-                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
+                View.HideConfirm();
+                if (UIManager == null)
+                    View.Hide();
             }
-            if (_view != null)
-                _view.Hide();
         }
 
-        public void Refresh()
+        public override bool HandleBackKey()
         {
-            if (_disposed || _view == null || _passiveManager == null) return;
+            if (View != null && View.IsConfirmOpen)
+            {
+                HandleCancelConfirm();
+                return true;
+            }
+
+            return base.HandleBackKey();
+        }
+
+        protected override void OnRefresh()
+        {
+            if (IsDisposed || View == null || _passiveManager == null)
+                return;
 
             bool canRebirth = _rebirthManager != null && _rebirthManager.CanRebirth();
             double expectedRp = _rebirthManager != null ? _rebirthManager.GetExpectedRebirthPoints() : 0.0;
@@ -121,27 +124,27 @@ namespace SpartaGame.UI
             bool hasLocked = nextLocked != null;
             double unlockCost = hasLocked ? nextLocked.UnlockCost : 0.0;
 
-            _view.Render(_currentRebirthPoints, canRebirth, expectedRp, _displayBuffer, hasLocked, unlockCost, _currentRebirthPoints >= unlockCost);
+            View.Render(_currentRebirthPoints, canRebirth, expectedRp, _displayBuffer, hasLocked, unlockCost, _currentRebirthPoints >= unlockCost);
         }
 
         private void HandleRequestConfirm()
         {
             if (_rebirthManager == null || !_rebirthManager.CanRebirth()) return;
-            _view.ShowConfirm(_rebirthManager.GetExpectedRebirthPoints());
+            View.ShowConfirm(_rebirthManager.GetExpectedRebirthPoints());
             GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
         }
 
         private void HandleConfirmExecute()
         {
-            _view.HideConfirm();
+            View.HideConfirm();
             bool executed = _rebirthManager.TryExecuteRebirth();
             GameEventDispatcher.PublishUiSfx(executed ? UiSfxType.Confirm : UiSfxType.Error);
-            Refresh();
+            RequestRefresh();
         }
 
         private void HandleCancelConfirm()
         {
-            _view.HideConfirm();
+            View.HideConfirm();
             GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
         }
 
@@ -157,45 +160,37 @@ namespace SpartaGame.UI
             GameEventDispatcher.PublishUiSfx(ok ? UiSfxType.Confirm : UiSfxType.Error);
         }
 
-        private void HandleOpenCompanionUpgrade() => _openCompanionPassiveAction?.Invoke();
+        private void HandleOpenCompanionUpgrade() => UIManager?.Open<CompanionPassiveController>();
 
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
             if (evt.CurrencyType == CurrencyType.RebirthPoint)
             {
                 _currentRebirthPoints = evt.CurrentAmount;
-                Refresh();
+                RequestRefresh();
             }
             else if (evt.CurrencyType == CurrencyType.Gold)
             {
-                Refresh();
+                RequestRefresh();
             }
         }
 
-        private void OnStageChanged(StageChangedEvent evt) => Refresh();
-        private void OnPassiveUpgraded(PassiveUpgradedEvent evt) => Refresh();
-        private void OnRebirthExecuted(RebirthExecutedEvent evt) => Refresh();
+        private void OnStageChanged(StageChangedEvent evt) => RequestRefresh();
+        private void OnPassiveUpgraded(PassiveUpgradedEvent evt) => RequestRefresh();
+        private void OnRebirthExecuted(RebirthExecutedEvent evt) => RequestRefresh();
 
-        public void Dispose()
+        protected override void OnDispose()
         {
-            if (_disposed) return;
-            _disposed = true;
-
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnRequestRebirthConfirm -= HandleRequestConfirm;
-                _view.OnConfirmRebirthExecute -= HandleConfirmExecute;
-                _view.OnCancelRebirthConfirm -= HandleCancelConfirm;
-                _view.OnUpgradePlayerPassiveClicked -= HandleUpgradePassive;
-                _view.OnUnlockNextPassiveClicked -= HandleUnlockNextPassive;
-                _view.OnOpenCompanionUpgradeClicked -= HandleOpenCompanionUpgrade;
-                _view.OnCloseClicked -= Close;
+                View.OnRequestRebirthConfirm -= HandleRequestConfirm;
+                View.OnConfirmRebirthExecute -= HandleConfirmExecute;
+                View.OnCancelRebirthConfirm -= HandleCancelConfirm;
+                View.OnUpgradePlayerPassiveClicked -= HandleUpgradePassive;
+                View.OnUnlockNextPassiveClicked -= HandleUnlockNextPassive;
+                View.OnOpenCompanionUpgradeClicked -= HandleOpenCompanionUpgrade;
+                View.OnCloseClicked -= RequestClose;
             }
-
-            EventManager.RemoveListener<CurrencyChangedEvent>(OnCurrencyChanged);
-            EventManager.RemoveListener<StageChangedEvent>(OnStageChanged);
-            EventManager.RemoveListener<PassiveUpgradedEvent>(OnPassiveUpgraded);
-            EventManager.RemoveListener<RebirthExecutedEvent>(OnRebirthExecuted);
         }
     }
 }

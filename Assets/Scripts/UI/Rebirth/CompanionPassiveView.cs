@@ -83,8 +83,15 @@ namespace SpartaGame.UI
 
         public void ShowGrid()
         {
-            if (gridModalRoot != null) gridModalRoot.SetActive(true);
-            else gameObject.SetActive(true);
+            if (gridModalRoot != null)
+            {
+                if (!gridModalRoot.activeSelf)
+                    gridModalRoot.SetActive(true);
+            }
+            else if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
             HideDetail();
         }
 

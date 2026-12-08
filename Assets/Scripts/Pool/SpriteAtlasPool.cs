@@ -23,15 +23,13 @@ namespace SpartaGame.Pool
         private readonly Dictionary<string, Sprite> _standaloneSpriteCache = new(StringComparer.Ordinal);
         private bool _disposed;
 
-        public string DefaultAtlasKey { get; set; }
         public int LoadedAtlasCount => _atlases.Count;
         public int CachedSpriteCount => _spriteCache.Count;
         public int StandaloneSpriteCount => _standaloneSpriteCache.Count;
 
-        public SpriteAtlasPool(ResourcePool resourcePool, string defaultAtlasKey = null)
+        public SpriteAtlasPool(ResourcePool resourcePool)
         {
             _resourcePool = resourcePool ?? throw new ArgumentNullException(nameof(resourcePool));
-            DefaultAtlasKey = defaultAtlasKey;
             SpriteAtlasLateBinding.AttachPool(this);
         }
 
@@ -135,6 +133,31 @@ namespace SpartaGame.Pool
             return TryGetSprite(atlasKey, spriteName, out var sprite) ? sprite : null;
         }
 
+        public bool TryGetSpriteByAddress(string assetAddress, out Sprite sprite)
+        {
+            if (_disposed || string.IsNullOrEmpty(assetAddress) || _atlases.Count == 0)
+            {
+                sprite = null;
+                return false;
+            }
+
+            string spriteName = Path.GetFileNameWithoutExtension(assetAddress);
+            if (string.IsNullOrEmpty(spriteName))
+            {
+                sprite = null;
+                return false;
+            }
+
+            foreach (var atlasKey in _atlases.Keys)
+            {
+                if (TryGetSprite(atlasKey, spriteName, out sprite))
+                    return true;
+            }
+
+            sprite = null;
+            return false;
+        }
+
         public bool TryGetSpriteByAddress(string atlasKey, string assetAddress, out Sprite sprite)
         {
             if (_disposed || string.IsNullOrEmpty(atlasKey) || string.IsNullOrEmpty(assetAddress))
@@ -154,8 +177,7 @@ namespace SpartaGame.Pool
 
             ct.ThrowIfCancellationRequested();
 
-            if (!string.IsNullOrEmpty(DefaultAtlasKey) &&
-                TryGetSpriteByAddress(DefaultAtlasKey, address, out _))
+            if (TryGetSpriteByAddress(address, out _))
             {
                 return true;
             }
@@ -210,8 +232,7 @@ namespace SpartaGame.Pool
             if (_disposed || string.IsNullOrEmpty(address))
                 return null;
 
-            if (!string.IsNullOrEmpty(DefaultAtlasKey) &&
-                TryGetSpriteByAddress(DefaultAtlasKey, address, out var atlasSprite))
+            if (TryGetSpriteByAddress(address, out var atlasSprite))
             {
                 return atlasSprite;
             }
@@ -228,6 +249,22 @@ namespace SpartaGame.Pool
 
             _standaloneSpriteCache[address] = sprite;
             return sprite;
+        }
+
+        public void ReleaseSprite(string address)
+        {
+            if (string.IsNullOrEmpty(address))
+                return;
+
+            if (_standaloneSpriteCache.Remove(address))
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
+        }
+
+        public void ClearStandaloneSprites()
+        {
+            foreach (var address in _standaloneSpriteCache.Keys)
+                _resourcePool.Unload(new ResourcePool.Key(address, typeof(Sprite)), suppressErrorLog: true);
+            _standaloneSpriteCache.Clear();
         }
 
         public void ReleaseAtlas(string atlasKey)

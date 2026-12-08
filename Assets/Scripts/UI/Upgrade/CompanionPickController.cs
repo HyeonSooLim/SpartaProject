@@ -10,41 +10,48 @@ namespace SpartaGame.UI
     /// <summary>
     /// 동료 영입 팝업(2택1)을 열고 선택 결과를 UpgradeManager로 전달하는 MVC 컨트롤러.
     /// </summary>
-    public sealed class CompanionPickController : IDisposable
+    public sealed class CompanionPickController : UIPopupBase<CompanionPickView>
     {
-        private readonly CompanionPickView _view;
         private readonly UpgradeManager _upgradeManager;
         private readonly Func<string, Sprite> _loadSprite;
         private readonly List<CompanionData> _currentOffers = new(2);
         private readonly List<CompanionPickView.OfferDisplayData> _displayBuffer = new(2);
-        private bool _isOpen;
-        private bool _disposed;
 
         public CompanionPickController(
             CompanionPickView view,
             UpgradeManager upgradeManager,
-            Func<string, Sprite> loadSprite = null)
+            Func<string, Sprite> loadSprite = null,
+            UIManager uiManager = null)
+            : base(view, uiManager)
         {
-            _view = view;
             _upgradeManager = upgradeManager;
             _loadSprite = loadSprite;
 
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnOfferSelected += HandleOfferSelected;
-                _view.OnCancelClicked += Close;
-                _view.Hide();
+                View.OnOfferSelected += HandleOfferSelected;
+                View.OnCancelClicked += RequestClose;
             }
         }
 
-        public void Open()
+        public override bool CanOpen()
+            => base.CanOpen() && _upgradeManager != null && _upgradeManager.CanAffordRecruit();
+
+        protected override void OnOpen()
         {
-            if (_disposed || _view == null || _upgradeManager == null) return;
-            if (!_upgradeManager.CanAffordRecruit()) return;
+            if (_upgradeManager == null)
+            {
+                RequestClose();
+                return;
+            }
 
             _currentOffers.Clear();
             _currentOffers.AddRange(_upgradeManager.GenerateRecruitOffers());
-            if (_currentOffers.Count == 0) return;
+            if (_currentOffers.Count == 0)
+            {
+                RequestClose();
+                return;
+            }
 
             _displayBuffer.Clear();
             for (int i = 0; i < _currentOffers.Count; i++)
@@ -62,45 +69,33 @@ namespace SpartaGame.UI
                 });
             }
 
-            _view.Show(_displayBuffer);
-            _isOpen = true;
-            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
+            View.Show(_displayBuffer);
         }
 
-        public void Close()
+        protected override void OnClose()
         {
-            if (_isOpen)
-                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
-            HideInternal();
-        }
-
-        private void HideInternal()
-        {
-            _isOpen = false;
-            if (_view != null)
-                _view.Hide();
             _currentOffers.Clear();
+            if (UIManager == null && View != null)
+                View.Hide();
         }
 
         private void HandleOfferSelected(int index)
         {
-            if (index < 0 || index >= _currentOffers.Count) return;
+            if (index < 0 || index >= _currentOffers.Count)
+                return;
 
             var chosen = _currentOffers[index];
             bool recruited = _upgradeManager.TryRecruitCompanion(chosen.Id, out _);
             GameEventDispatcher.PublishUiSfx(recruited ? UiSfxType.Confirm : UiSfxType.Error);
-            HideInternal();
+            RequestClose();
         }
 
-        public void Dispose()
+        protected override void OnDispose()
         {
-            if (_disposed) return;
-            _disposed = true;
-
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnOfferSelected -= HandleOfferSelected;
-                _view.OnCancelClicked -= Close;
+                View.OnOfferSelected -= HandleOfferSelected;
+                View.OnCancelClicked -= RequestClose;
             }
         }
     }

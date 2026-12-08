@@ -24,10 +24,12 @@ namespace SpartaGame.Progression
 
         private readonly List<PlayerPassiveData> _orderedPlayerPassives = new();
         private readonly List<CompanionData> _orderedCompanions = new();
+        private readonly EventScope _events = new();
 
         private bool _disposed;
 
         public int BaseCompanionSlots { get; }
+        public double CurrentRebirthPoints => _currencyManager != null ? _currencyManager.RebirthPoints : 0.0;
 
         public PassiveManager(
             GameDataManager dataManager,
@@ -46,7 +48,7 @@ namespace SpartaGame.Progression
             BuildOrderedCaches();
             InitializeDefaultStates(defaultCompanionId);
 
-            EventManager.AddListener<CompanionRecruitedEvent>(OnCompanionRecruited);
+            _events.Subscribe<CompanionRecruitedEvent>(OnCompanionRecruited);
         }
 
         public bool TryGetCompanion(int companionId, out CompanionData data)
@@ -389,7 +391,7 @@ namespace SpartaGame.Progression
         {
             if (_disposed) return;
             _disposed = true;
-            EventManager.RemoveListener<CompanionRecruitedEvent>(OnCompanionRecruited);
+            _events.Dispose();
         }
     }
 }

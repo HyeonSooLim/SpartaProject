@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Formation;
@@ -11,9 +10,8 @@ namespace SpartaGame.UI
     /// <summary>
     /// 3x3 진형 UI 터치 입력(빈칸↔동료 이동, 동료↔동료 교체, 중앙 고정 칸 제한)을 제어하는 MVC 컨트롤러.
     /// </summary>
-    public sealed class FormationController : IDisposable
+    public sealed class FormationController : UIPopupBase<FormationView>
     {
-        private readonly FormationView _view;
         private readonly FormationManager _formationManager;
         private readonly Func<string, Sprite> _loadSprite;
         private readonly List<FormationView.CellDisplayData> _cellBuffer = new(9);
@@ -21,56 +19,48 @@ namespace SpartaGame.UI
         private int _selectedRow = -1;
         private int _selectedCol = -1;
         private string _statusHint = "칸을 터치해 동료를 이동하거나 교체하세요 (중앙 용사 고정)";
-        private bool _isOpen;
-        private bool _disposed;
 
         public FormationController(
             FormationView view,
             FormationManager formationManager,
-            Func<string, Sprite> loadSprite = null)
+            Func<string, Sprite> loadSprite = null,
+            UIManager uiManager = null)
+            : base(view, uiManager)
         {
-            _view = view;
             _formationManager = formationManager;
             _loadSprite = loadSprite;
 
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnCellClicked += HandleCellClicked;
-                _view.OnCloseClicked += Close;
-                _view.Hide();
+                View.OnCellClicked += HandleCellClicked;
+                View.OnCloseClicked += RequestClose;
             }
 
-            EventManager.AddListener<FormationChangedEvent>(OnFormationOrPartyChanged);
-            EventManager.AddListener<CompanionRecruitedEvent>(OnFormationOrPartyChanged);
-            EventManager.AddListener<CompanionLevelUpEvent>(OnFormationOrPartyChanged);
+            Events
+                .Subscribe<FormationChangedEvent>(OnFormationOrPartyChanged)
+                .Subscribe<CompanionRecruitedEvent>(OnFormationOrPartyChanged)
+                .Subscribe<CompanionLevelUpEvent>(OnFormationOrPartyChanged);
         }
 
-        public void Open()
+        protected override void OnOpen()
         {
-            if (_disposed || _view == null) return;
             ClearSelection();
             _statusHint = "빈칸→동료, 동료→빈칸, 동료→동료 터치로 배치 변경 (중앙 고정)";
-            _isOpen = true;
-            _view.Show();
-            Refresh();
-            GameEventDispatcher.PublishUiSfx(UiSfxType.Open);
+            View.Show();
+            MarkDirty();
         }
 
-        public void Close()
+        protected override void OnClose()
         {
             ClearSelection();
-            if (_isOpen)
-            {
-                _isOpen = false;
-                GameEventDispatcher.PublishUiSfx(UiSfxType.Close);
-            }
-            if (_view != null)
-                _view.Hide();
+            if (UIManager == null && View != null)
+                View.Hide();
         }
 
-        public void Refresh()
+        protected override void OnRefresh()
         {
-            if (_disposed || _view == null || _formationManager == null) return;
+            if (IsDisposed || View == null || _formationManager == null)
+                return;
 
             _cellBuffer.Clear();
             var grid = _formationManager.Grid;
@@ -101,19 +91,23 @@ namespace SpartaGame.UI
                 }
             }
 
-            _view.Render(_cellBuffer, _statusHint);
+            View.Render(_cellBuffer, _statusHint);
         }
 
         private void HandleCellClicked(int row, int col)
         {
+            if (_formationManager == null)
+                return;
+
             var grid = _formationManager.Grid;
-            if (!grid.IsValidCell(row, col)) return;
+            if (!grid.IsValidCell(row, col))
+                return;
 
             if (grid.IsPlayerFixedCell(row, col))
             {
                 _statusHint = "중앙(1,1) 용사는 고정 위치이므로 이동할 수 없습니다.";
                 GameEventDispatcher.PublishUiSfx(UiSfxType.Error);
-                Refresh();
+                RequestRefresh();
                 return;
             }
 
@@ -126,7 +120,7 @@ namespace SpartaGame.UI
                     ? $"'{firstActor.Data.Name}' 선택됨 → 이동할 빈칸 또는 교체할 동료를 터치하세요."
                     : "빈칸 선택됨 → 이동시킬 동료를 터치하세요.";
                 GameEventDispatcher.PublishUiSfx(UiSfxType.Click);
-                Refresh();
+                RequestRefresh();
                 return;
             }
 
@@ -135,7 +129,7 @@ namespace SpartaGame.UI
                 ClearSelection();
                 _statusHint = "선택이 취소되었습니다.";
                 GameEventDispatcher.PublishUiSfx(UiSfxType.Click);
-                Refresh();
+                RequestRefresh();
                 return;
             }
 
@@ -145,7 +139,7 @@ namespace SpartaGame.UI
                 ? "진형이 변경되었습니다."
                 : "빈칸끼리는 이동할 수 없습니다. 동료를 포함한 칸을 선택하세요.";
             GameEventDispatcher.PublishUiSfx(moved ? UiSfxType.Confirm : UiSfxType.Error);
-            Refresh();
+            RequestRefresh();
         }
 
         private void ClearSelection()
@@ -154,24 +148,17 @@ namespace SpartaGame.UI
             _selectedCol = -1;
         }
 
-        private void OnFormationOrPartyChanged(FormationChangedEvent evt) => Refresh();
-        private void OnFormationOrPartyChanged(CompanionRecruitedEvent evt) => Refresh();
-        private void OnFormationOrPartyChanged(CompanionLevelUpEvent evt) => Refresh();
+        private void OnFormationOrPartyChanged(FormationChangedEvent evt) => RequestRefresh();
+        private void OnFormationOrPartyChanged(CompanionRecruitedEvent evt) => RequestRefresh();
+        private void OnFormationOrPartyChanged(CompanionLevelUpEvent evt) => RequestRefresh();
 
-        public void Dispose()
+        protected override void OnDispose()
         {
-            if (_disposed) return;
-            _disposed = true;
-
-            if (_view != null)
+            if (View != null)
             {
-                _view.OnCellClicked -= HandleCellClicked;
-                _view.OnCloseClicked -= Close;
+                View.OnCellClicked -= HandleCellClicked;
+                View.OnCloseClicked -= RequestClose;
             }
-
-            EventManager.RemoveListener<FormationChangedEvent>(OnFormationOrPartyChanged);
-            EventManager.RemoveListener<CompanionRecruitedEvent>(OnFormationOrPartyChanged);
-            EventManager.RemoveListener<CompanionLevelUpEvent>(OnFormationOrPartyChanged);
         }
     }
 }

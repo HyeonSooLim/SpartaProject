@@ -1,5 +1,4 @@
 using System;
-using GameArch.EventBus;
 using SpartaGame.Core;
 using SpartaGame.Data;
 using SpartaGame.Pool;
@@ -14,14 +13,16 @@ namespace SpartaGame.Combat
     public sealed class CombatVfxController : IDisposable
     {
         private readonly GameObjectPool _objectPool;
+        private readonly EventScope _events = new();
         private bool _disposed;
 
         public CombatVfxController(GameObjectPool objectPool)
         {
             _objectPool = objectPool ?? throw new ArgumentNullException(nameof(objectPool));
-            EventManager.AddListener<CompanionAttackedEvent>(OnCompanionAttacked);
-            EventManager.AddListener<MonsterDamagedEvent>(OnMonsterDamaged);
-            EventManager.AddListener<MonsterDefeatedEvent>(OnMonsterDefeated);
+            _events
+                .Subscribe<CompanionAttackedEvent>(OnCompanionAttacked)
+                .Subscribe<MonsterDamagedEvent>(OnMonsterDamaged)
+                .Subscribe<MonsterDefeatedEvent>(OnMonsterDefeated);
         }
 
         private void OnCompanionAttacked(CompanionAttackedEvent evt)
@@ -60,9 +61,7 @@ namespace SpartaGame.Combat
             if (_disposed) return;
             _disposed = true;
 
-            EventManager.RemoveListener<CompanionAttackedEvent>(OnCompanionAttacked);
-            EventManager.RemoveListener<MonsterDamagedEvent>(OnMonsterDamaged);
-            EventManager.RemoveListener<MonsterDefeatedEvent>(OnMonsterDefeated);
+            _events.Dispose();
         }
     }
 }
