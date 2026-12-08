@@ -687,7 +687,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: GAMEARCH_MINIEXCEL
+    Android: GAMEARCH_MINIEXCEL;GAMEARCH_MESSAGEPACK
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

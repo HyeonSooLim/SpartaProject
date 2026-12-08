@@ -36,6 +36,9 @@ namespace SpartaGame.App
         [SerializeField] private GameUIRoot uiRoot;
         [SerializeField] private float loadingFadeOutDuration = 0.3f;
 
+        [Header("Data")]
+        [SerializeField] bool useJsonData = true;
+
         private ResourcePool _resourcePool;
         private TickablePoolHook _tickablePoolHook;
         private CancellationToken _destroyToken;
@@ -123,7 +126,8 @@ namespace SpartaGame.App
 
         private async UniTask LoadMasterDataAndBuildManagersAsync()
         {
-            await DataManager.ReadDataAsync(useJson: true);
+            GameDataManager.IsJsonLoaded = useJsonData;
+            await DataManager.ReadDataAsync(GameDataManager.IsJsonLoaded);
             _destroyToken.ThrowIfCancellationRequested();
 
             if (!DataManager.IsLoaded)

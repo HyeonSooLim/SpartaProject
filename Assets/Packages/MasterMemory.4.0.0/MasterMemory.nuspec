@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>MasterMemory</id>
+    <version>4.0.0</version>
+    <authors>Cysharp</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/Cysharp/MasterMemory</projectUrl>
+    <description>Embedded Typed Readonly In-Memory Document Database for .NET Core and Unity.</description>
+    <copyright>© Cysharp, Inc.</copyright>
+    <tags>database, embedded, inmemory, unity</tags>
+    <repository type="git" url="https://github.com/Cysharp/MasterMemory" commit="df74860c2394e8845f0b3217a8ebf613ba67c04c" />
+    <dependencies>
+      <group targetFramework="net9.0">
+        <dependency id="MessagePack" version="4.0.0" include="All" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="MessagePack" version="4.0.0" include="All" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="MessagePack" version="4.0.0" include="All" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

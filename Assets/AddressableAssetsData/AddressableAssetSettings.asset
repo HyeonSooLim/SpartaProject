@@ -64,6 +64,7 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 8a5cdd67112a57646a7f24c096b990d0, type: 2}
   - {fileID: 11400000, guid: 9be95090e64163f42b04fa3e5f348c33, type: 2}
   - {fileID: 11400000, guid: 3fadfe25c5d347a40b59eb3ec2defead, type: 2}
   - {fileID: 11400000, guid: 49243e6cbd3029045bec03e44bb66288, type: 2}
@@ -115,6 +116,7 @@ MonoBehaviour:
     - default
     - JsonData
     - Remote
+    - MessagePackData
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 863e202c01e719047801077fb73a10d3, type: 2}

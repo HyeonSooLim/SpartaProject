@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: MessagePackData
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: MessagePackData
+  m_GUID: 003457ce9deb38044be9fe81c34750ae
+  m_SerializeEntries:
+  - m_GUID: 4126459a22f1d7047acb77abd9ab540c
+    m_Address: Assets/AddressableResources/Data/Binary/StageData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6bc1d18836e51b94484560633a53d0dc
+    m_Address: Assets/AddressableResources/Data/Binary/PlayerPassiveData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 87a9465234eb3e54cba263a958cf0b8c
+    m_Address: Assets/AddressableResources/Data/Binary/StagePatternData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a6a3f1b52a6c5fb438c2fd1e8a8ad2c1
+    m_Address: Assets/AddressableResources/Data/Binary/SoundData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b6cf461cd4f29274c912c0de0c9f2d02
+    m_Address: Assets/AddressableResources/Data/Binary/CompanionPassiveData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3475a586736e4940be6f4c6c139ecfa
+    m_Address: Assets/AddressableResources/Data/Binary/SlotUnlockCostData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db27a48060fc64a48b6903bf5062576b
+    m_Address: Assets/AddressableResources/Data/Binary/MonsterData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f642958294826d5409579689e1f7d2d2
+    m_Address: Assets/AddressableResources/Data/Binary/CompanionData.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MessagePackData
+    - Remote
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eb841d7ea420b641bca1f7858154ed8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4ee5322e716c64744942ab07347d666d, type: 2}
+    - {fileID: 11400000, guid: e0ca5a14ebf412c4392f620b27989a4e, type: 2}
+    m_SchemaDisplayOrder:
+    - MessagePackData_BundledAssetGroupSchema
+    - MessagePackData_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

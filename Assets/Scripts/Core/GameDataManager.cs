@@ -9,6 +9,8 @@ namespace SpartaGame.Core
     /// </summary>
     public sealed class GameDataManager : BaseDataManager
     {
+        public static bool IsJsonLoaded = true;
+
         public SingleData<int, CompanionData> Companions { get; } = new();
         public SingleData<int, MonsterData> Monsters { get; } = new();
         public SingleData<int, StageData> Stages { get; } = new();
@@ -20,14 +22,28 @@ namespace SpartaGame.Core
 
         protected override void RegisterTables()
         {
-            RegisterTable("CompanionData", null, json => Companions.ReadDataAsync(json));
-            RegisterTable("MonsterData", null, json => Monsters.ReadDataAsync(json));
-            RegisterTable("StageData", null, json => Stages.ReadDataAsync(json));
-            RegisterTable("StagePatternData", null, json => StagePatterns.ReadDataAsync(json));
-            RegisterTable("CompanionPassiveData", null, json => CompanionPassives.ReadDataAsync(json));
-            RegisterTable("PlayerPassiveData", null, json => PlayerPassives.ReadDataAsync(json));
-            RegisterTable("SlotUnlockCostData", null, json => SlotUnlockCosts.ReadDataAsync(json));
-            RegisterTable("SoundData", null, json => Sounds.ReadDataAsync(json));
+            if (IsJsonLoaded)
+            {
+                RegisterTable("CompanionData", null, json => Companions.ReadDataAsync(json));
+                RegisterTable("MonsterData", null, json => Monsters.ReadDataAsync(json));
+                RegisterTable("StageData", null, json => Stages.ReadDataAsync(json));
+                RegisterTable("StagePatternData", null, json => StagePatterns.ReadDataAsync(json));
+                RegisterTable("CompanionPassiveData", null, json => CompanionPassives.ReadDataAsync(json));
+                RegisterTable("PlayerPassiveData", null, json => PlayerPassives.ReadDataAsync(json));
+                RegisterTable("SlotUnlockCostData", null, json => SlotUnlockCosts.ReadDataAsync(json));
+                RegisterTable("SoundData", null, json => Sounds.ReadDataAsync(json));
+            }
+            else 
+            {
+                RegisterTable("CompanionData", messagePack => Companions.ReadDataAsync(messagePack));
+                RegisterTable("MonsterData", messagePack => Monsters.ReadDataAsync(messagePack));
+                RegisterTable("StageData", messagePack => Stages.ReadDataAsync(messagePack));
+                RegisterTable("StagePatternData", messagePack => StagePatterns.ReadDataAsync(messagePack));
+                RegisterTable("CompanionPassiveData", messagePack => CompanionPassives.ReadDataAsync(messagePack));
+                RegisterTable("PlayerPassiveData", messagePack => PlayerPassives.ReadDataAsync(messagePack));
+                RegisterTable("SlotUnlockCostData", messagePack => SlotUnlockCosts.ReadDataAsync(messagePack));
+                RegisterTable("SoundData", messagePack => Sounds.ReadDataAsync(messagePack));
+            }
         }
     }
 }

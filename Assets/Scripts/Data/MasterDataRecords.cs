@@ -1,9 +1,15 @@
 using GameArch.Data;
+#if GAMEARCH_MESSAGEPACK
+using MessagePack;
+#endif
 using Newtonsoft.Json;
 
 namespace SpartaGame.Data
 {
     [DataTable("CompanionData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record CompanionData(
         int Id,
         string Name,
@@ -30,6 +36,9 @@ namespace SpartaGame.Data
     }
 
     [DataTable("MonsterData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record MonsterData(
         int Id,
         string Name,
@@ -46,6 +55,9 @@ namespace SpartaGame.Data
     }
 
     [DataTable("StageData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record StageData(
         int StageId,
         int WorldIndex,
@@ -68,6 +80,9 @@ namespace SpartaGame.Data
     }
 
     [DataTable("StagePatternData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record StagePatternData(
         int PatternId,
         int SlotIndex,
@@ -89,6 +104,9 @@ namespace SpartaGame.Data
     /// 시트 행 순서대로 1회씩 순차 개방·강화하는 동료 패시브 노드 마스터 데이터.
     /// </summary>
     [DataTable("CompanionPassiveData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record CompanionPassiveData(
         int PassiveId,
         int CompanionId,
@@ -107,6 +125,9 @@ namespace SpartaGame.Data
     }
 
     [DataTable("PlayerPassiveData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record PlayerPassiveData(
         int PassiveId,
         PlayerPassiveType PassiveType,
@@ -126,6 +147,9 @@ namespace SpartaGame.Data
     }
 
     [DataTable("SlotUnlockCostData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record SlotUnlockCostData(
         int SlotNumber,
         double GoldCost) : IDataKey<int>
@@ -142,6 +166,9 @@ namespace SpartaGame.Data
     /// 동일 SoundKey에 VariationIndex를 달리해 여러 행을 두면 무작위 베리에이션으로 재생됨.
     /// </summary>
     [DataTable("SoundData")]
+#if GAMEARCH_MESSAGEPACK
+    [MessagePackObject(true)]
+#endif
     public record SoundData(
         string SoundKey,
         int VariationIndex,
