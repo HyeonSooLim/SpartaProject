@@ -21,7 +21,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "93e4754eeafb3338903c09f233ef67dce796af25"
+      "hash": "e2f184eaab533c0a074a8f5633597ad9d9e772f8"
     },
     "com.gamearch.ui": {
       "version": "https://github.com/HyeonSooLim/GameArchDev.git?path=Packages/com.gamearch.ui",
@@ -30,7 +30,7 @@
       "dependencies": {
         "com.gamearch.core": "1.1.0"
       },
-      "hash": "93e4754eeafb3338903c09f233ef67dce796af25"
+      "hash": "e2f184eaab533c0a074a8f5633597ad9d9e772f8"
     },
     "com.github-glitchenzo.nugetforunity": {
       "version": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
