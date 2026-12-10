@@ -1,6 +1,9 @@
 {
   "dependencies": {
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.gamearch.audio": "https://github.com/HyeonSooLim/GameArchDev.git?path=Packages/com.gamearch.audio",
+    "com.gamearch.core": "https://github.com/HyeonSooLim/GameArchDev.git?path=Packages/com.gamearch.core",
+    "com.gamearch.ui": "https://github.com/HyeonSooLim/GameArchDev.git?path=Packages/com.gamearch.ui",
     "com.github-glitchenzo.nugetforunity": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
     "com.unity.2d.animation": "13.0.6",
     "com.unity.2d.aseprite": "3.0.2",
