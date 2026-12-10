@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using GameArch.Core;
 using SpartaGame.Combat;
 using SpartaGame.Core;
 using SpartaGame.Formation;
@@ -142,9 +143,7 @@ namespace SpartaGame.App
                 keys.Add(defaultCompanion.AttackSoundKey);
             }
 
-            string defaultAttackKey = app.AudioSettingsConfig != null
-                ? app.AudioSettingsConfig.defaultAttackSoundKey
-                : "SFX_Attack_Default";
+            string defaultAttackKey = "SFX_Attack_Default";
             if (!string.IsNullOrEmpty(defaultAttackKey))
                 keys.Add(defaultAttackKey);
 

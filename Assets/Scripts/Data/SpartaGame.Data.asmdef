@@ -2,7 +2,8 @@
     "name": "SpartaGame.Data",
     "rootNamespace": "SpartaGame.Data",
     "references": [
-        "GameArch.Core"
+        "GameArch.Core",
+        "GameArch.Audio"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

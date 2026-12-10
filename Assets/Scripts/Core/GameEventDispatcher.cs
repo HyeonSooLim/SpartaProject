@@ -1,6 +1,6 @@
 using System;
+using GameArch.Audio;
 using GameArch.EventBus;
-using SpartaGame.Data;
 
 namespace SpartaGame.Core
 {

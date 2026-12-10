@@ -1,0 +1,18 @@
+{
+  "name": "com.gamearch.ui",
+  "version": "1.0.0",
+  "displayName": "GameArch UI",
+  "description": "Reusable Unity UGUI framework: UIManager (sub-Canvas isolation, lazy popup stack, back-key handling), UIPopupBase, RecycledScrollView, SafeAreaFitter, and Loading UI.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.gamearch.core": "1.1.0"
+  },
+  "keywords": [
+    "ui",
+    "ugui",
+    "popup",
+    "scrollview",
+    "safearea",
+    "loading"
+  ]
+}

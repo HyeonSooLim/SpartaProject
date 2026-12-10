@@ -56,5 +56,7 @@ namespace GameArch.Editor
         public const string AutoAddressableAsset = "AutoAddressable_Asset";
         public const string AutoAddressableLabel = "AutoAddressable_Label";
         public const string AutoAddressableSchema = "AutoAddressable_Schema";
+        public const string BootSceneEnabled = "BootScene_Enabled";
+        public const string BootScenePath = "BootScene_Path";
     }
 }

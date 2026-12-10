@@ -1,7 +1,8 @@
 using System;
+using GameArch.EventBus;
+using GameArch.Pool;
 using SpartaGame.Core;
 using SpartaGame.Data;
-using SpartaGame.Pool;
 using UnityEngine;
 
 namespace SpartaGame.Combat

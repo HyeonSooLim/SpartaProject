@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2912bb7a388fe94ea506c14de3bff97, type: 3}
+  m_Name: SpriteAtlasAutomationSetting
+  m_EditorClassIdentifier: GameArch.Core.Editor::GameArch.Editor.SpriteAtlasAutomationSetting
+  recipes:
+  - atlasName: UI_Common
+    outputFolder: Assets/AddressableResources/Atlases
+    sources:
+    - {fileID: 102900000, guid: 65e8fb3f150532c47b9cfede70fb50a3, type: 3}
+    excludeFolders: []
+    addressablesGroupName: UI
+    packSeparatelyInGroup: 0
+    filterMode: 1
+    padding: 4
+    enableAlphaDilation: 1
+    maxTextureSize: 2048
+    includeInBuild: 0

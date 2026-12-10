@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using SpartaGame.Pool;
+using GameArch.Pool;
+using GameArch.UI;
 using UnityEngine;
 
 namespace SpartaGame.UI

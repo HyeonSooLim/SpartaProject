@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SpartaGame.Core;
+using GameArch.Core;
 using SpartaGame.UI;
 using UnityEngine;
 

@@ -15,8 +15,36 @@ namespace GameArch.Data
     /// </summary>
     public abstract class BaseDataManager
     {
+        public const string UseJsonDataPrefKey = "GameArch_UseJsonData";
+
         private readonly Dictionary<string, Func<string, UniTask>> _jsonLoaders = new(StringComparer.Ordinal);
         private readonly Dictionary<string, Func<byte[], UniTask>> _binaryLoaders = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// 에디터에서 GAMEARCH_MESSAGEPACK 활성 시 DeviceRepository 설정을 따르고(기본 true),
+        /// 실기 빌드에서는 GAMEARCH_MESSAGEPACK 활성이면 false(MessagePack), 비활성이면 true(JSON)를 반환함.
+        /// </summary>
+        public static bool UseJsonData
+        {
+            get
+            {
+#if GAMEARCH_MESSAGEPACK
+#if UNITY_EDITOR
+                return DeviceRepository.LoadBool(UseJsonDataPrefKey, defaultValue: true);
+#else
+                return false;
+#endif
+#else
+                return true;
+#endif
+            }
+            set
+            {
+#if GAMEARCH_MESSAGEPACK && UNITY_EDITOR
+                DeviceRepository.SaveBool(UseJsonDataPrefKey, value);
+#endif
+            }
+        }
 
         public bool IsLoaded { get; private set; }
 
@@ -37,6 +65,8 @@ namespace GameArch.Data
         protected abstract void RegisterTables();
 
         protected virtual UniTask PostLoadDataAsync() => UniTask.CompletedTask;
+
+        public UniTask ReadDataAsync() => ReadDataAsync(UseJsonData);
 
         public virtual UniTask ReadDataAsync(bool useJson = false)
         {

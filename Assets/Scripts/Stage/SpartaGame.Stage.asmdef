@@ -6,7 +6,6 @@
         "UniTask",
         "SpartaGame.Data",
         "SpartaGame.Core",
-        "SpartaGame.Pool",
         "SpartaGame.Combat"
     ],
     "includePlatforms": [],

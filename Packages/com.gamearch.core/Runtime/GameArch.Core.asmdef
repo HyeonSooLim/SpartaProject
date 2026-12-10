@@ -2,6 +2,7 @@
   "name": "GameArch.Core",
   "rootNamespace": "GameArch",
   "references": [
+    "UnityEngine.UI",
     "Unity.Addressables",
     "Unity.ResourceManager",
     "UniTask",

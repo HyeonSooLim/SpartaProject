@@ -3,6 +3,7 @@
     "rootNamespace": "SpartaGame.Core",
     "references": [
         "GameArch.Core",
+        "GameArch.Audio",
         "UniTask",
         "SpartaGame.Data"
     ],

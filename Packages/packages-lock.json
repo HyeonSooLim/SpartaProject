@@ -7,11 +7,27 @@
       "dependencies": {},
       "hash": "a77a1b4a89824fb6df293099de3060daf2a432c1"
     },
+    "com.gamearch.audio": {
+      "version": "file:com.gamearch.audio",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.gamearch.core": "1.1.0"
+      }
+    },
     "com.gamearch.core": {
       "version": "file:com.gamearch.core",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}
+    },
+    "com.gamearch.ui": {
+      "version": "file:com.gamearch.ui",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.gamearch.core": "1.1.0"
+      }
     },
     "com.github-glitchenzo.nugetforunity": {
       "version": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",

@@ -1,8 +1,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using GameArch.Core;
 using GameArch.Pool;
-using SpartaGame.Core;
-using SpartaGame.Pool;
 using UnityEngine;
 
 namespace SpartaGame.App

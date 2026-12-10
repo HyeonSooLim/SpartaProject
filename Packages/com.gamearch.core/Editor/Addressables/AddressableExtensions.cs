@@ -82,11 +82,8 @@ namespace GameArch.Editor
             }
         }
 
-        public static HashSet<string> GetAddressableAssetLabels(this Object source)
-        {
-            var labels = source.GetAddressableAssetEntry()?.labels;
-            return labels != null ? new HashSet<string>(labels) : null;
-        }
+        public static ISet<string> GetAddressableAssetLabels(this Object source)
+            => source.GetAddressableAssetEntry()?.labels;
 
         public static string GetAddressableAssetPath(this Object source)
             => source.GetAddressableAssetEntry()?.address ?? string.Empty;

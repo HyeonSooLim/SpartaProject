@@ -5,6 +5,7 @@ using System.IO;
 using System.Text;
 using GameArch.Editor.UIToolkit;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Debug = UnityEngine.Debug;
@@ -20,6 +21,7 @@ namespace GameArch.Editor
             AutomationAddressable,
             AutomationBuild,
             SheetToDataTool,
+            SpriteAtlasAutomation,
         }
 
         private static readonly string[] s_TabNames =
@@ -27,7 +29,8 @@ namespace GameArch.Editor
             "프로젝트 세팅",
             "어드레서블",
             "빌드",
-            "데이터 시트 자동화"
+            "데이터 시트 자동화",
+            "스프라이트 아틀라스 자동화"
         };
 
         private const string MenuItemPath = "Tools/GameArch/종합 툴 (Core)";
@@ -35,6 +38,8 @@ namespace GameArch.Editor
         private AutomationAddressableSetting _automationAddressableSetting;
         private IntegratedToolSetting _integratedToolSetting;
         private SheetImporterSettings _sheetImporterSettings;
+        private SpriteAtlasAutomationSetting _spriteAtlasAutomationSetting;
+        private string _lastAtlasCheckReport;
 
         [SerializeField] private List<Object> _incorrectAddressablePathObjects = new();
 
@@ -88,6 +93,7 @@ namespace GameArch.Editor
             _automationAddressableSetting ??= EditorToolHelper.FindAsset<AutomationAddressableSetting>();
             _integratedToolSetting ??= EditorToolHelper.FindAsset<IntegratedToolSetting>();
             _sheetImporterSettings ??= EditorToolHelper.FindAsset<SheetImporterSettings>();
+            _spriteAtlasAutomationSetting ??= EditorToolHelper.FindAsset<SpriteAtlasAutomationSetting>();
         }
 
         private void BuildLeftNavigation()
@@ -137,6 +143,9 @@ namespace GameArch.Editor
                 case DrawForm.SheetToDataTool:
                     DrawSheetToDataPanel();
                     break;
+                case DrawForm.SpriteAtlasAutomation:
+                    DrawSpriteAtlasAutomationPanel();
+                    break;
             }
         }
 
@@ -160,6 +169,72 @@ namespace GameArch.Editor
             {
                 _automationAddressableSetting = evt.newValue as AutomationAddressableSetting;
             }));
+            scroll.Add(UtilityUIElement.CreateObjectField(_spriteAtlasAutomationSetting, "Sprite Atlas Automation Setting", evt =>
+            {
+                _spriteAtlasAutomationSetting = evt.newValue as SpriteAtlasAutomationSetting;
+            }));
+
+            AddSectionHeader(scroll, "Play Mode 부트 씬 설정");
+            scroll.Add(UtilityUIElement.CreateToggle(PlayModeBootSceneSetter.IsEnabled, "항상 지정 Boot 씬부터 플레이", evt =>
+            {
+                PlayModeBootSceneSetter.IsEnabled = evt.newValue;
+            }));
+            var currentBootScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(PlayModeBootSceneSetter.BootScenePath);
+            scroll.Add(UtilityUIElement.CreateObjectField(currentBootScene, "Boot Scene 에셋", evt =>
+            {
+                if (evt.newValue is SceneAsset sceneAsset)
+                    PlayModeBootSceneSetter.BootScenePath = AssetDatabase.GetAssetPath(sceneAsset);
+                else if (evt.newValue == null)
+                    PlayModeBootSceneSetter.BootScenePath = string.Empty;
+            }));
+
+            AddSectionHeader(scroll, "서드파티(NuGet) 스크립팅 심볼 관리");
+            bool miniExcelChecked = DefineSymbolEditor.IsSymbolAlreadyDefined("GAMEARCH_MINIEXCEL");
+            bool messagePackChecked = DefineSymbolEditor.IsSymbolAlreadyDefined("GAMEARCH_MESSAGEPACK");
+
+            var miniExcelToggle = UtilityUIElement.CreateToggle(miniExcelChecked, "GAMEARCH_MINIEXCEL (MiniExcel 엑셀 시트 변환)", evt =>
+            {
+                miniExcelChecked = evt.newValue;
+            });
+            var messagePackToggle = UtilityUIElement.CreateToggle(messagePackChecked, "GAMEARCH_MESSAGEPACK (MessagePack 바이너리 데이터)", evt =>
+            {
+                messagePackChecked = evt.newValue;
+            });
+            scroll.Add(miniExcelToggle);
+            scroll.Add(messagePackToggle);
+            scroll.Add(UtilityUIElement.CreateButton("심볼 적용 (Scripting Define Symbols)", () =>
+            {
+                bool changed = DefineSymbolEditor.SetDefineSymbols(new[]
+                {
+                    ("GAMEARCH_MINIEXCEL", miniExcelToggle.value),
+                    ("GAMEARCH_MESSAGEPACK", messagePackToggle.value)
+                });
+                if (!changed)
+                    Debug.Log("[IntegratedToolWindow] 변경된 심볼이 없습니다.");
+                else
+                    Debug.Log("[IntegratedToolWindow] 심볼이 적용되었습니다. 컴파일 완료 후 반영됩니다.");
+            }));
+
+            AddSectionHeader(scroll, "마스터 데이터 로드 모드");
+#if GAMEARCH_MESSAGEPACK
+            bool useJsonInEditor = GameArch.Utilities.DeviceRepository.LoadBool("GameArch_UseJsonData", defaultValue: true);
+            scroll.Add(UtilityUIElement.CreateToggle(useJsonInEditor, "에디터에서 JSON 데이터 로드 사용 (UseJsonData)", evt =>
+            {
+                GameArch.Utilities.DeviceRepository.SaveBool("GameArch_UseJsonData", evt.newValue);
+            }));
+            scroll.Add(UtilityUIElement.CreateLabel("※ 실기(Non-Editor) 빌드에서는 GAMEARCH_MESSAGEPACK 활성 시 자동으로 MessagePack(.bytes)을 로드합니다."));
+#else
+            scroll.Add(UtilityUIElement.CreateLabel("[안내] GAMEARCH_MESSAGEPACK 심볼 비활성 상태입니다. 에디터·실기 모두 JSON으로 로드됩니다."));
+#endif
+        }
+
+        private static void AddSectionHeader(VisualElement parent, string title)
+        {
+            var label = UtilityUIElement.CreateLabel(title);
+            label.style.marginTop = 14;
+            label.style.marginBottom = 4;
+            label.style.unityFontStyleAndWeight = FontStyle.Bold;
+            parent.Add(label);
         }
 
         #endregion
@@ -547,6 +622,75 @@ namespace GameArch.Editor
             }
         }
 #endif
+
+        #endregion
+
+        #region Sprite Atlas Automation Panel
+
+        private void DrawSpriteAtlasAutomationPanel()
+        {
+            var scroll = new ScrollView();
+            _rightPanel.Add(scroll);
+
+            scroll.Add(UtilityUIElement.CreateLabel("폴더·프리팹·스프라이트를 드래그 앤 드롭으로 지정해 SpriteAtlas V2(.spriteatlasv2) 생성 및 어드레서블 그룹 등록을 수동 실행합니다."));
+
+            scroll.Add(UtilityUIElement.CreateObjectField(_spriteAtlasAutomationSetting, "아틀라스 자동화 세팅", evt =>
+            {
+                _spriteAtlasAutomationSetting = evt.newValue as SpriteAtlasAutomationSetting;
+                Refresh();
+            }));
+
+            if (_spriteAtlasAutomationSetting == null)
+            {
+                scroll.Add(UtilityUIElement.CreateLabel("SpriteAtlasAutomationSetting 에셋이 필요합니다. 아래 버튼으로 생성하거나 기존 에셋을 할당해 주세요."));
+                scroll.Add(UtilityUIElement.CreateButton("새 설정 에셋 생성", () =>
+                {
+                    string savePath = EditorUtility.SaveFilePanelInProject(
+                        "Create SpriteAtlasAutomationSetting",
+                        "SpriteAtlasAutomationSetting",
+                        "asset",
+                        "저장할 위치를 선택하세요.");
+                    if (string.IsNullOrEmpty(savePath))
+                        return;
+
+                    var created = CreateInstance<SpriteAtlasAutomationSetting>();
+                    AssetDatabase.CreateAsset(created, savePath);
+                    AssetDatabase.SaveAssets();
+                    _spriteAtlasAutomationSetting = created;
+                    Refresh();
+                }));
+                return;
+            }
+
+            var serializedSetting = new SerializedObject(_spriteAtlasAutomationSetting);
+            var recipesProp = serializedSetting.FindProperty("recipes");
+            if (recipesProp != null)
+            {
+                var recipesField = new PropertyField(recipesProp, "아틀라스 레시피 목록");
+                recipesField.Bind(serializedSetting);
+                scroll.Add(recipesField);
+            }
+
+            scroll.Add(UtilityUIElement.CreateButton("전체 아틀라스 생성 및 어드레서블 등록", () =>
+            {
+                SpriteAtlasAutomationService.GenerateAll(_spriteAtlasAutomationSetting);
+            }));
+
+#if GAMEARCH_ADDRESSABLES
+            scroll.Add(UtilityUIElement.CreateButton("어드레서블 중복 번들 검사 (CheckBundleDupeDependencies)", () =>
+            {
+                _lastAtlasCheckReport = SpriteAtlasAutomationService.RunDuplicateBundleCheck();
+                Refresh();
+            }));
+
+            if (!string.IsNullOrEmpty(_lastAtlasCheckReport))
+            {
+                var reportLabel = UtilityUIElement.CreateLabel(_lastAtlasCheckReport);
+                reportLabel.style.marginTop = 6;
+                scroll.Add(reportLabel);
+            }
+#endif
+        }
 
         #endregion
 

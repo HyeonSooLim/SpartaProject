@@ -3,10 +3,11 @@
     "rootNamespace": "SpartaGame.App",
     "references": [
         "GameArch.Core",
+        "GameArch.Audio",
+        "GameArch.UI",
         "UniTask",
         "SpartaGame.Data",
         "SpartaGame.Core",
-        "SpartaGame.Pool",
         "SpartaGame.Progression",
         "SpartaGame.Combat",
         "SpartaGame.Stage",

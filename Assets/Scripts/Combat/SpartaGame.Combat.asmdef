@@ -4,8 +4,7 @@
     "references": [
         "GameArch.Core",
         "SpartaGame.Data",
-        "SpartaGame.Core",
-        "SpartaGame.Pool"
+        "SpartaGame.Core"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

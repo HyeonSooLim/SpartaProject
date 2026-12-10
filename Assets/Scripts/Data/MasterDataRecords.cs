@@ -1,3 +1,4 @@
+using GameArch.Audio;
 using GameArch.Data;
 #if GAMEARCH_MESSAGEPACK
 using MessagePack;
@@ -177,7 +178,7 @@ namespace SpartaGame.Data
         float Volume,
         float MinPitch,
         float MaxPitch,
-        float MinInterval) : IDataKey<string>
+        float MinInterval) : IDataKey<string>, ISoundData
     {
         [TablePrimaryKey(0)]
         public string SoundKey { get; } = SoundKey;

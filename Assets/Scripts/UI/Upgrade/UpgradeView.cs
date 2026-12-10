@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GameArch.UI;
 using UnityEngine;
 
 namespace SpartaGame.UI

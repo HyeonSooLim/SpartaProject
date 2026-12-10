@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using GameArch.Audio;
+using GameArch.Core;
 using GameArch.Pool;
 using SpartaGame.Audio;
 using SpartaGame.Core;
 using SpartaGame.Data;
-using SpartaGame.Pool;
 using UnityEngine;
 
 namespace SpartaGame.App
@@ -24,9 +25,6 @@ namespace SpartaGame.App
         [Header("Scene Flow")]
         [SerializeField] private string initialSceneName = SceneNames.Title;
         [SerializeField] private float loadingFadeOutDuration = 0.3f;
-
-        [Header("Data")]
-        [SerializeField] private bool useJsonData = true;
 
         [Header("Global Sprite Atlases")]
         [SerializeField] private string[] globalAtlasKeys = { "UI_Common" };
@@ -114,14 +112,16 @@ namespace SpartaGame.App
 
         private async UniTask LoadMasterDataAndAudioAsync()
         {
-            GameDataManager.IsJsonLoaded = useJsonData;
-            await Context.DataManager.ReadDataAsync(GameDataManager.IsJsonLoaded);
+            await Context.DataManager.ReadDataAsync();
             _destroyToken.ThrowIfCancellationRequested();
 
             if (!Context.DataManager.IsLoaded)
                 throw new InvalidOperationException("게임 데이터를 불러오지 못했습니다.");
 
-            var audioManager = new AudioManager(Context.AudioPool, Context.DataManager.Sounds, audioSettingsConfig);
+            var audioManager = new AudioManager(
+                Context.AudioPool,
+                key => Context.DataManager.Sounds.TryGet(key, out var list) ? list : null,
+                audioSettingsConfig);
             Context.SetAudioManager(audioManager);
 
             var audioController = new GameAudioController(

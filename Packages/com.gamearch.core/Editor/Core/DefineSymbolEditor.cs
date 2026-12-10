@@ -57,5 +57,30 @@ namespace GameArch.Editor
                 PlayerSettings.SetScriptingDefineSymbols(target, defines.ToArray());
             }
         }
+
+        /// <summary>
+        /// 여러 심볼의 활성/비활성 상태를 한 번의 PlayerSettings 호출로 일괄 반영함(중복 도메인 리로드 방지).
+        /// </summary>
+        public static bool SetDefineSymbols(IEnumerable<(string symbol, bool enabled)> changes)
+        {
+            if (changes == null) return false;
+
+            var target = GetCurrentNamedBuildTarget();
+            var defines = GetDefineSymbols();
+            bool modified = false;
+
+            foreach (var (rawSymbol, enabled) in changes)
+            {
+                if (string.IsNullOrWhiteSpace(rawSymbol)) continue;
+                string symbol = rawSymbol.Trim();
+                bool changed = enabled ? defines.Add(symbol) : defines.Remove(symbol);
+                if (changed) modified = true;
+            }
+
+            if (modified)
+                PlayerSettings.SetScriptingDefineSymbols(target, defines.ToArray());
+
+            return modified;
+        }
     }
 }

@@ -1,5 +1,7 @@
 using System;
 using Cysharp.Threading.Tasks;
+using GameArch.Audio;
+using GameArch.EventBus;
 using SpartaGame.Core;
 
 namespace SpartaGame.Audio
