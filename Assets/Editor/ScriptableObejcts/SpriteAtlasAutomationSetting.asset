@@ -16,7 +16,13 @@ MonoBehaviour:
   - atlasName: UI_Common
     outputFolder: Assets/AddressableResources/Atlases
     sources:
-    - {fileID: 102900000, guid: 65e8fb3f150532c47b9cfede70fb50a3, type: 3}
+    - {fileID: 2002504389174391061, guid: a585607192d7fc1428004411d4b517a9, type: 3}
+    - {fileID: 2618663950202594668, guid: 3367b3d8b0aea2a40af94bf22bc72de2, type: 3}
+    - {fileID: 4975254500850835886, guid: 7837bc9a701f7e942808d32baa967c8e, type: 3}
+    - {fileID: 808189598511100339, guid: 16be705739eb2114eb755a1dbe47670e, type: 3}
+    - {fileID: 7445038150739470368, guid: c365d4e35a0b0e746baa12f7bbdfa823, type: 3}
+    - {fileID: 4129717561476575128, guid: 1c6cffc591430c640ae0d3b8c14f410d, type: 3}
+    - {fileID: 2900593054784783602, guid: b45378323235918489c1863d5cb63024, type: 3}
     excludeFolders: []
     addressablesGroupName: UI
     packSeparatelyInGroup: 0
