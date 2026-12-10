@@ -7,7 +7,8 @@
 ## 🛠 개발 환경
 
 - **Engine**: Unity `6000.3.29f1` (URP 2D)
-- **Packages & Tech**: uGUI, TextMeshPro (`Galmuri SDF`), Addressables, UniTask, Input System
+- **Packages & Tech**: uGUI, TextMeshPro (`Galmuri SDF`), Addressables (`5.0.0`), SpriteAtlas V2, UniTask, MessagePack, Input System
+- **공용 UPM 패키지** ([GameArchDev](https://github.com/HyeonSooLim/GameArchDev)): `com.gamearch.core`, `com.gamearch.audio`, `com.gamearch.ui` (Git URL 연동)
 
 ---
 
@@ -29,13 +30,16 @@
 
 ## 🏗 아키텍처 & 최적화 포인트
 
-- **데이터 주도 설계**: `CompanionData`, `MonsterData`, `StageData`, `PlayerPassiveData`, `CompanionPassiveData`를 JSON 테이블로 분리해 `GameDataManager`에서 `UniTask` 비동기 로드하며, 밸런스 상수는 `GameBalanceConfigSO`로 관리합니다.
-- **Strategy + Factory 전투 패턴**: `ICompanionAttackStrategy`와 `CompanionAttackStrategyFactory`로 역할별 공격 로직을 분리해 신규 직업·특수 효과 확장에 유연하게 대응합니다.
-- **MVC + EventBus**: `GameUIRoot`가 Addressables UI 프리팹을 로드해 View·Controller를 연결하고, `EventManager`를 통해 UI를 단방향 갱신합니다.
+- **멀티씬 & 비동기 로딩**: 상주 `BaseScene` 위에 `TitleScene` / `BattleScene`을 Additive 전환하며, 비-Addressables `LoadingCanvas`와 가중치 기반 `LoadingService` 비동기 프리로드로 실기기 초기 검은 화면을 해소했습니다.
+- **데이터 주도 설계**: 8개 마스터 테이블(`SoundData` 포함)을 에디터에서는 JSON, 빌드에서는 `MessagePack` 바이너리로 비동기 로드하며, 밸런스 상수는 `GameBalanceConfigSO`로 관리합니다.
+- **전투 · UI · 오디오 아키텍처**:
+  - **Strategy + Factory**: `ICompanionAttackStrategy`로 역할별 공격 로직을 분리
+  - **MVC + EventBus (`EventScope`)**: 5계층 서브 캔버스(`UIManager`)와 이벤트 구독 일괄 해제로 씬 전환 시 리스너 누수 0건 유지
+  - **채널별 오디오 시스템**: Addressables 기반 BGM(Streaming/Vorbis)·UI/전투 SFX 풀링, 채널별 볼륨/음소거, 다중 타격 스로틀링(`MinInterval`) 및 피치 변주 적용
 - **리소스 · 렌더링 최적화**:
-  - `GameObjectPool`: Addressables 기반 오브젝트·UI 프리팹 풀링 및 `LoadSprite` 1회 로드·공유 캐싱
-  - `RecycledScrollView`: 가변 목록/그리드 UI 셀 재활용
-  - `TextMeshPro` 단일 폰트/공유 머티리얼 적용 및 `SafeAreaFitter` 모바일 노치·펀치홀 대응
+  - **Addressables 중복 제거 & 캐릭터 사전 베이크**: `PixelHeroCharacterBaker` 에디터 툴로 8종 캐릭터를 정적 시트·`SpriteLibrary`로 사전 베이크(미사용 파츠 428장 빌드 제외, 중복 의존성 `900+ → 0`)
+  - **폰트 경량화**: 미사용 원본 `.ttc` 2종(`36.2 MB`) 번들 제거 및 `Galmuri SDF` 단일 Static 아틀라스(2,481자) 적용
+  - **UI 배칭 & 레이캐스트 최적화**: `SpriteAtlas V2`(Global/Scene 2계층, 중복 `22 → 0`), `raycastTarget` `81 → 45`(-44.4%), 단색 이미지(`UI_White`) 통합, 투명 터치 영역 메시 컬링, `RecycledScrollView` 셀 재활용 및 `SafeAreaFitter` 노치 대응
 
 ---
 
@@ -43,21 +47,23 @@
 
 ```text
 Assets/
-├── AddressableResources/   # JSON 데이터, UI/캐릭터/몬스터/이펙트 프리팹, 아이콘
+├── AddressableResources/   # Atlases, Audio, Data(JSON/Bytes), Icons, Prefabs, SpriteLibrary, Sprites, VFX
 ├── Art/                    # 도트 배경 등 아트 에셋
-├── Font/                   # Galmuri SDF 폰트 에셋
-├── Scenes/                 # SampleScene.unity
+├── Data/                   # GameBalanceConfigSO, AudioSettingsConfigSO, 엑셀 마스터 시트
+├── Font/                   # Galmuri SDF Static 폰트 에셋
+├── Prefabs/UI/             # 비-Addressables LoadingCanvas 프리팹
+├── Scenes/                 # BaseScene, TitleScene, BattleScene (Additive 멀티씬)
 └── Scripts/
-    ├── App/                # GameBootstrap (초기화 및 의존성 조립)
-    ├── Combat/             # Actor, DamageCalculator, Strategies
-    ├── Core/               # GameBalanceConfigSO, Event definitions, GameSpeed
-    ├── Data/               # GameDataManager 및 테이블 데이터 모델
-    ├── Editor/             # PixelFX 임포터 및 아이콘 추출 에디터 툴
+    ├── App/                # AppBootstrap, AppContext, Scene/ (SceneTransitionService, Title/BattleSceneEntry)
+    ├── Audio/              # GameAudioController (오디오 엔진은 com.gamearch.audio UPM)
+    ├── Combat/             # Actor, DamageCalculator, Strategies, CombatVfxController
+    ├── Core/               # GameDataManager, GameEvents, GameEventDispatcher
+    ├── Data/               # MasterDataRecords, GameBalanceConfigSO, SaveData
+    ├── Editor/             # PixelFX 임포터, PixelHeroCharacterBaker, CompanionIconExporter
     ├── Formation/          # 3x3 진형 그리드/매니저
-    ├── Pool/               # GameObjectPool (ResourcePool 캡슐화)
     ├── Progression/        # Currency, Upgrade, Passive, Rebirth 매니저
     ├── Stage/              # 웨이브/스테이지 진행 및 스폰
-    └── UI/                 # MVC View/Controller, RecycledScrollView, SafeAreaFitter
+    └── UI/                 # GameUIRoot, Title/HUD/Upgrade/Formation/Rebirth MVC (공용 UI/로딩은 com.gamearch.ui UPM)
 ```
 
 ---
